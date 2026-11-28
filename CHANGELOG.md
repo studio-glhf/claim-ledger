@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+- Site: each claim's evidence is now grouped into "Independent attempts" and "Related evidence"; claims with no independent attempt (CL-0005) say so explicitly. The task, setup and author-overlap notes moved behind a details toggle.
+
+
 ## 2026-11-28
 - Added CL-0007 (Diffusion Policy Push-T state CNN, partially replicated), sourced from the paper's official experiment logs (0.946 max test mean score) and the independent LeRobot port (0.955 avg max overlap, 65.4% strict success; original-code model in the same harness 0.957 / 64.2%). The summary states the setup differences: 3-run best-checkpoint aggregation vs a single-seed 175k-step checkpoint.
 
