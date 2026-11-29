@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 (CL-0008 fix)
+- CL-0008: split the 62% vs 32% emergent-skill comparison from the roughly 6,000 evaluation trajectories, which the paper describes as its total across conditions, not that comparison's sample.
+
+
 ## 2026-11-29 (entry)
 - Added CL-0008 (RT-2 emergent-skill generalization 62% vs 32%, untested). The weights were never released and the protocol ran on Google's robots, so the figure is single-team evidence; the OpenVLA paper's alpha-API evaluation of RT-2-X is listed as adjacent (different tasks, shared author, model owners' API).
 
