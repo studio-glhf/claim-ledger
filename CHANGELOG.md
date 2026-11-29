@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-29 (entry)
+- Added CL-0008 (RT-2 emergent-skill generalization 62% vs 32%, untested). The weights were never released and the protocol ran on Google's robots, so the figure is single-team evidence; the OpenVLA paper's alpha-API evaluation of RT-2-X is listed as adjacent (different tasks, shared author, model owners' API).
+
 ## 2026-11-29
 - Site: each claim's evidence is now grouped into "Independent attempts" and "Related evidence"; claims with no independent attempt (CL-0005) say so explicitly. The task, setup and author-overlap notes moved behind a details toggle.
 

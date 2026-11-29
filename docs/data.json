@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "claims": [
     {
       "id": "CL-0001",
@@ -274,6 +274,41 @@
         "task_match": "Same Push-T task; LeRobot evaluates in gym-pusht with its own conversion of the demonstration data (lerobot/pusht), state-based input like the cited low_dim config.",
         "setup": "Paper: 3 training runs, best-checkpoint (max) aggregation. LeRobot: single seed (100000), 175k-step checkpoint, 500 eval episodes. Comparable but not like-for-like.",
         "author_overlap": "None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors."
+      }
+    },
+    {
+      "id": "CL-0008",
+      "title": "RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)",
+      "claim": "On emergent-skill evaluations of previously unseen scenarios (symbol understanding, reasoning and human recognition), RT-2 models average 62% success versus RT-1's 32%, while retaining seen-task performance, measured over more than 6,000 real-robot evaluation trials (RT-2 paper, Fig. 5; Google DeepMind blog).",
+      "method": "RT-2 (PaLI-X-55B and PaLM-E-12B VLA)",
+      "benchmark": "Google robot emergent-skill evaluation",
+      "source": {
+        "label": "RT-2 paper (arXiv:2307.15818) and Google DeepMind RT-2 blog",
+        "url": "https://arxiv.org/abs/2307.15818"
+      },
+      "paper": "https://arxiv.org/abs/2307.15818",
+      "status": "untested",
+      "summary": "No independent reproduction exists. RT-2's weights were never released and the evaluation ran on Google's own robots and protocol, so the 62% emergent-skills figure is single-team evidence. The nearest outside measurement is the OpenVLA paper (arXiv:2406.09246), which evaluated RT-2-X on its own Google-robot and BridgeData V2 task suites through Google DeepMind's alpha RT-2-X inference API and found OpenVLA comparable on Google-robot tasks and ahead on BridgeData V2. That is adjacent context, not a rerun: it tests different tasks, shares an author with RT-2 (Pertsch), and runs through the model owners' API, and the RT-2 paper's emergent-skill protocol itself has no public checkpoint or evaluation route.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "OpenVLA paper (arXiv:2406.09246): outside evaluation of RT-2-X via Google DeepMind's alpha API on different tasks; shares an author with RT-2",
+          "url": "https://arxiv.org/abs/2406.09246",
+          "role": "adjacent"
+        },
+        {
+          "type": "other",
+          "label": "Google DeepMind RT-2 blog: emergent-skill average from RT-1's 32% to 62%, over 6,000 robotic trials",
+          "url": "https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action/",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-29",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper's emergent-skill protocol.",
+        "setup": "RT-2 results ran on Google's robots with closed weights; OpenVLA's RT-2-X numbers came from Google DeepMind's alpha inference API, which does not support fine-tuning.",
+        "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
       }
     }
   ]
