@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "claims": [
     {
       "id": "CL-0001",
@@ -159,7 +159,7 @@
       },
       "paper": "https://arxiv.org/abs/2405.12213",
       "status": "untested",
-      "summary": "No independent reproduction of this exact three-setup comparison was found. The nearest follow-up is SIMPLER (arXiv:2405.05941), a paired sim-and-real evaluation benchmark, but it shares authors with Octo (Pertsch, Mees, Walke, Levine, Finn, Vuong, Xiao appear on both papers) and evaluates different tasks, so it is not an independent rerun. The real numbers it aggregates for four BridgeV2 WidowX tasks (Octo-Base 33.3% / 25.0% / 0% / 25.0% vs RT-1-X 0% on all four) re-cite the original teams' own evaluations, and its simulated scores for the released Octo checkpoints fall far below the real numbers (e.g. Google robot move-near 4.2% sim vs 35.0% real), a real-to-sim gap the SIMPLER authors document. Independent attempts adjacent to the claim: one user's pre-training rerun at batch 128 vs 2048 reported much worse SIMPLER scores (issue #151, unanswered); another user's custom-sim fine-tune got 60% success with language goals but 0% with image goals, while the paper reports goal images ahead of language by 25% on WidowX tasks (issue #157, custom environment). Neither re-runs the paper's real-robot protocol.",
+      "summary": "No independent reproduction of this exact three-setup comparison was found. The nearest follow-up is SIMPLER (arXiv:2405.05941), a paired sim-and-real evaluation benchmark, but it shares authors with Octo (Pertsch, Mees, Walke, Levine, Finn, Vuong, Xiao appear on both papers) and evaluates different tasks, so it is not an independent rerun. The real numbers it aggregates for four BridgeV2 WidowX tasks (Octo-Base 33.3% / 25.0% / 0% / 25.0% vs RT-1-X 0% on all four) re-cite the original teams' own evaluations, and its simulated scores for the released Octo checkpoints fall far below the real numbers (e.g. Google robot move-near 4.2% sim vs 35.0% real), a real-to-sim gap the SIMPLER authors document. Independent attempts adjacent to the claim: one user's pre-training rerun at batch 128 vs 2048 reported much worse SIMPLER scores (issue #151, unanswered); another user's custom-sim fine-tune got 60% success with language goals but 0% with image goals, while the paper reports goal images ahead of language by 25% on WidowX tasks (issue #157, custom environment). Neither re-runs the paper's real-robot protocol. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) independently ran the released Octo checkpoint zero-shot in a new Unity simulation on a Franka Panda and observed no meaningful behavior; its tasks and embodiment differ from the paper's three setups, so it does not test this claim directly.",
       "evidence": [
         {
           "type": "paper",
@@ -190,9 +190,15 @@
           "label": "octo-models/octo: released checkpoints and training pipeline",
           "url": "https://github.com/octo-models/octo",
           "role": "adjacent"
+        },
+        {
+          "type": "paper",
+          "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): released Octo checkpoint zero-shot in a new Unity sim, no meaningful behavior; different tasks and robot than the paper's setups",
+          "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
+          "role": "adjacent"
         }
       ],
-      "last_checked": "2026-11-26",
+      "last_checked": "2026-11-30",
       "checked_by": "Claim Ledger agent, reviewed against the cited pages",
       "checks": {
         "task_match": "No attempt found on the same three-setup comparison; SIMPLER uses different tasks.",
@@ -309,6 +315,47 @@
         "task_match": "The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper's emergent-skill protocol.",
         "setup": "RT-2 results ran on Google's robots with closed weights; OpenVLA's RT-2-X numbers came from Google DeepMind's alpha inference API, which does not support fine-tuning.",
         "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
+      }
+    },
+    {
+      "id": "CL-0009",
+      "title": "Octo fine-tunes to new robot setups with small target datasets",
+      "claim": "Octo can be adapted to new robot setups, sensory inputs and action spaces by adding adapters and fine-tuning with a small target-domain dataset (about 100 demonstrations per setup in the paper's experiments) and an accessible compute budget (Octo paper, Section III-C).",
+      "method": "Octo (Octo-Small / Octo-Base)",
+      "benchmark": "Fine-tuning to new setups (paper: real-robot targets)",
+      "source": {
+        "label": "Octo paper (arXiv:2405.12213), fine-tuning claim and experiments",
+        "url": "https://arxiv.org/abs/2405.12213"
+      },
+      "paper": "https://arxiv.org/abs/2405.12213",
+      "status": "partially_replicated",
+      "summary": "Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Franka Panda using the authors' released script and default hyperparameters: with 200 demonstrations of a pick-cube task, success rose from 20% at the first checkpoint to over 90% after about 10k steps and reached 100% at 100k steps (50 rollouts per checkpoint). A separate user's custom-sim fine-tune (octo-models/octo issue #157) reached 60% success with language goals but 0% with image goals. Both attempts are single runs in simulation on different robots than the paper's real-robot fine-tuning setups, so they support the recipe working, not the paper's exact results.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): Octo-Small fine-tuned with the released script on 200 demos, 20% to over 90% success by 10k steps, 100% at 100k steps",
+          "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "octo-models/octo issue #157: custom-sim fine-tune, 60% success with language goals, 0% with image goals",
+          "url": "https://github.com/octo-models/octo/issues/157",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "octo-models/octo: released fine-tuning script and default configuration used by both attempts",
+          "url": "https://github.com/octo-models/octo",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-30",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Fine-tuning to a new task and robot is the claim's subject; both attempts are simulation setups, not the paper's real-robot targets.",
+        "setup": "Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors' script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.",
+        "author_overlap": "None identified: TU Darmstadt and the issue reporter are independent of the Octo authors."
       }
     }
   ]

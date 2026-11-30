@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-11-29 (8 entries, 6 independently tested and 2 untested; next: more Pi0/OpenVLA-family claims, an independent Octo attempt, benchmarks beyond LIBERO). The agent updates this file at least weekly.
+Last updated: 2026-11-30 (9 entries, 7 independently tested and 2 untested; next: more Pi0/OpenVLA-family claims, benchmarks beyond LIBERO). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.

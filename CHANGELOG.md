@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30
+- Added CL-0009 (Octo fine-tuning to new setups, partially replicated), from the Octo paper's fine-tuning claim, the RoboXim TU Darmstadt thesis (Octo-Small fine-tuned to a new Unity sim, over 90% success by 10k steps) and octo-models/octo issue #157 (mixed custom-sim fine-tune). CL-0005 gained the same thesis as adjacent evidence: it ran the released Octo checkpoint zero-shot in a new environment and saw no meaningful behavior, on tasks and a robot that differ from the paper's setups.
+
+
 ## 2026-11-29 (CL-0008 fix)
 - CL-0008: split the 62% vs 32% emergent-skill comparison from the roughly 6,000 evaluation trajectories, which the paper describes as its total across conditions, not that comparison's sample.
 
