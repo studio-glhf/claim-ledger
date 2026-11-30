@@ -15,11 +15,23 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/validate.py
       - run: python3 scripts/check_links.py
-      - name: Open issue if links broke
+      - name: Open issue only for confirmed dead links
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! grep -q "All links resolved" link_report.md; then
-            gh issue create --title "Broken evidence links $(date +%F)" --body-file link_report.md
+          if [ -f dead_links.md ]; then
+            gh issue create --title "Broken evidence links $(date +%F)" --body-file dead_links.md
+          fi
+      - name: Close stale auto-filed link issues when all links resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f dead_links.md ]; then
+            nums=$(gh issue list --state open --json number,title,author \
+              --jq '.[] | select(.author.login=="github-actions[bot]") | select(.title | startswith("Broken evidence links")) | .number')
+            for n in $nums; do
+              gh issue comment "$n" --body "All evidence links resolved in the latest check (run $GITHUB_RUN_ID); the earlier failure was transient. Closing automatically."
+              gh issue close "$n"
+            done
           fi

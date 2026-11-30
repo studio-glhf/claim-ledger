@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 (link check hardening)
+- check_links.py now retries each failing URL (3 attempts, 3s apart) and classifies failures as confirmed dead (repeated 404/410), transient (429/5xx/timeout) or other. The weekly workflow opens an issue only for confirmed dead links, writes transient findings to the run summary instead, and closes stale auto-filed link issues once all links resolve.
+
+
 ## 2026-11-30
 - Added CL-0009 (Octo fine-tuning to new setups, partially replicated), from the Octo paper's fine-tuning claim, the RoboXim TU Darmstadt thesis (Octo-Small fine-tuned to a new Unity sim, over 90% success by 10k steps) and octo-models/octo issue #157 (mixed custom-sim fine-tune). CL-0005 gained the same thesis as adjacent evidence: it ran the released Octo checkpoint zero-shot in a new environment and saw no meaningful behavior, on tasks and a robot that differ from the paper's setups.
 

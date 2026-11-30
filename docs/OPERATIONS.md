@@ -5,7 +5,7 @@
 2. Scan issues, forums and later papers for replication attempts of tracked claims.
 3. Draft new or updated entries in `docs/data.json`. Run `python3 scripts/validate.py`.
 4. Open a pull request for new entries; merge small evidence updates directly. Process correction issues.
-5. The `weekly` workflow validates, link-checks and opens an issue if links broke; Pages serves docs/ from main directly.
+5. The `weekly` workflow validates and link-checks. Transient errors (429, 5xx, timeouts) are retried and reported in the run summary only; an issue is opened only for links dead on repeated attempts (404/410), and stale auto-filed link issues are closed once all links resolve. Pages serves docs/ from main directly.
 6. Send the owner a short weekly summary: entries added, corrections handled, page views.
 
 ## What is automated today
