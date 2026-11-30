@@ -29,7 +29,7 @@ jobs:
         run: |
           if [ ! -f dead_links.md ]; then
             nums=$(gh issue list --state open --json number,title,author \
-              --jq '.[] | select(.author.login=="github-actions[bot]") | select(.title | startswith("Broken evidence links")) | .number')
+              --jq '.[] | select(.author.login=="app/github-actions" or .author.login=="github-actions[bot]") | select(.title | startswith("Broken evidence links")) | .number')
             for n in $nums; do
               gh issue comment "$n" --body "All evidence links resolved in the latest check (run $GITHUB_RUN_ID); the earlier failure was transient. Closing automatically."
               gh issue close "$n"
