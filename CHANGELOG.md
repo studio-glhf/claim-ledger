@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01
+- Discoverability package. Every claim now has a static, crawlable page at claims/CL-000N.html (full claim, status, grouped evidence and checks as plain HTML, with canonical URL, Open Graph and JSON-LD), plus a static claims index. Feeds now link the static pages. Added sitemap.xml, robots.txt and llms.txt; Open Graph/Twitter/JSON-LD metadata on the home page and a noscript path to the static pages. README gained a "Claims covered" section (auto-synced by build.py), model and benchmark keywords, and badges. Repo description, homepage and topics set on GitHub.
+
+
 ## 2026-11-30 (link check hardening)
 - check_links.py now retries each failing URL (3 attempts, 3s apart) and classifies failures as confirmed dead (repeated 404/410), transient (429/5xx/timeout) or other. The weekly workflow opens an issue only for confirmed dead links, writes transient findings to the run summary instead, and closes stale auto-filed link issues once all links resolve.
 

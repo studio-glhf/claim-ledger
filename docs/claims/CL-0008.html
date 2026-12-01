@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0008: RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%) | Claim Ledger</title>
+<meta name="description" content="No independent reproduction exists. RT-2&#x27;s weights were never released and the evaluation ran on Google&#x27;s own robots and protocol, so the 62%...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0008: RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)">
+<meta property="og:description" content="No independent reproduction exists. RT-2&#x27;s weights were never released and the evaluation ran on Google&#x27;s own robots and protocol, so the 62%...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)", "description": "No independent reproduction exists. RT-2's weights were never released and the evaluation ran on Google's own robots and protocol, so the 62% emergent-skills figure is single-team evidence. The neares", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html", "dateModified": "2026-11-29", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0008</p>
+  <article class="card" id="CL-0008">
+    <div class="meta"><span class="pill untested">Untested</span> CL-0008 &middot; RT-2 (PaLI-X-55B and PaLM-E-12B VLA) &middot; Google robot emergent-skill evaluation</div>
+    <h1 class="claim-title">RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)</h1>
+    <p class="claim"><b>Claim:</b> On the authors&#x27; emergent-skill evaluations of previously unseen scenarios (symbol understanding, reasoning and human recognition), RT-2 models average 62% success versus RT-1&#x27;s 32%, while retaining seen-task performance (RT-2 paper, Fig. 5; Google DeepMind blog). Across all of its experiments the paper reports about 6,000 evaluation trajectories in a variety of conditions; the 62% vs 32% comparison is one part of that evaluation, not its full sample. <a href="https://arxiv.org/abs/2307.15818" rel="noopener">(RT-2 paper (arXiv:2307.15818) and Google DeepMind RT-2 blog)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> No independent reproduction exists. RT-2&#x27;s weights were never released and the evaluation ran on Google&#x27;s own robots and protocol, so the 62% emergent-skills figure is single-team evidence. The nearest outside measurement is the OpenVLA paper (arXiv:2406.09246), which evaluated RT-2-X on its own Google-robot and BridgeData V2 task suites through Google DeepMind&#x27;s alpha RT-2-X inference API and found OpenVLA comparable on Google-robot tasks and ahead on BridgeData V2. That is adjacent context, not a rerun: it tests different tasks, shares an author with RT-2 (Pertsch), and runs through the model owners&#x27; API, and the RT-2 paper&#x27;s emergent-skill protocol itself has no public checkpoint or evaluation route.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2406.09246" rel="noopener">OpenVLA paper (arXiv:2406.09246): outside evaluation of RT-2-X via Google DeepMind&#x27;s alpha API on different tasks; shares an author with RT-2</a></li>
+    <li><a href="https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action/" rel="noopener">Google DeepMind RT-2 blog: emergent-skill average from RT-1&#x27;s 32% to 62%; the paper&#x27;s roughly 6,000 trajectories are its total across conditions</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper&#x27;s emergent-skill protocol.</li>
+    <li><b>Setup:</b> RT-2 results ran on Google&#x27;s robots with closed weights; OpenVLA&#x27;s RT-2-X numbers came from Google DeepMind&#x27;s alpha inference API, which does not support fine-tuning.</li>
+    <li><b>Author overlap:</b> OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner&#x27;s own publication.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0008](https://studio-glhf.github.io/claim-ledger/badges/CL-0008.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html)</code>
+    <p class="meta">Last checked 2026-11-29. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

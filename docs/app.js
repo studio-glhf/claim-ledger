@@ -9,7 +9,8 @@ function render(){
   const list=document.getElementById("list");list.replaceChildren();
   for(const c of rows){
     const card=el("article","card");card.id=c.id;
-    const top=el("div","meta");top.append(el("span","pill "+c.status,LABEL[c.status])," ",c.id+" · "+c.method+" · "+c.benchmark);
+    const top=el("div","meta");top.append(el("span","pill "+c.status,LABEL[c.status])," ",c.id+" · "+c.method+" · "+c.benchmark+" ");
+    const pl=link("claims/"+c.id+".html","permalink");pl.className="meta";top.append(pl);
     card.append(top,el("h3",null,c.title));
     const cl=el("p","claim");cl.append(el("b",null,"Claim: "),c.claim+" ");cl.append(link(c.source.url,"("+c.source.label+")"));card.append(cl);
     const sm=el("p","claim");sm.append(el("b",null,"What independent attempts found: "),c.summary);card.append(sm);

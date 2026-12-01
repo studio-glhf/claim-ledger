@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0009: Octo fine-tunes to new robot setups with small target datasets | Claim Ledger</title>
+<meta name="description" content="Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master&#x27;s thesis (RoboXim, Jacobs 2025) fine-tuned the released...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0009: Octo fine-tunes to new robot setups with small target datasets">
+<meta property="og:description" content="Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master&#x27;s thesis (RoboXim, Jacobs 2025) fine-tuned the released...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Octo fine-tunes to new robot setups with small target datasets", "description": "Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Frank", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0009</p>
+  <article class="card" id="CL-0009">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0009 &middot; Octo (Octo-Small / Octo-Base) &middot; Fine-tuning to new setups (paper: real-robot targets)</div>
+    <h1 class="claim-title">Octo fine-tunes to new robot setups with small target datasets</h1>
+    <p class="claim"><b>Claim:</b> Octo can be adapted to new robot setups, sensory inputs and action spaces by adding adapters and fine-tuning with a small target-domain dataset (about 100 demonstrations per setup in the paper&#x27;s experiments) and an accessible compute budget (Octo paper, Section III-C). <a href="https://arxiv.org/abs/2405.12213" rel="noopener">(Octo paper (arXiv:2405.12213), fine-tuning claim and experiments)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master&#x27;s thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Franka Panda using the authors&#x27; released script and default hyperparameters: with 200 demonstrations of a pick-cube task, success rose from 20% at the first checkpoint to over 90% after about 10k steps and reached 100% at 100k steps (50 rollouts per checkpoint). A separate user&#x27;s custom-sim fine-tune (octo-models/octo issue #157) reached 60% success with language goals but 0% with image goals. Both attempts are single runs in simulation on different robots than the paper&#x27;s real-robot fine-tuning setups, so they support the recipe working, not the paper&#x27;s exact results.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf" rel="noopener">TU Darmstadt master&#x27;s thesis (RoboXim, Jacobs 2025): Octo-Small fine-tuned with the released script on 200 demos, 20% to over 90% success by 10k steps, 100% at 100k steps</a></li>
+    <li><a href="https://github.com/octo-models/octo/issues/157" rel="noopener">octo-models/octo issue #157: custom-sim fine-tune, 60% success with language goals, 0% with image goals</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/octo-models/octo" rel="noopener">octo-models/octo: released fine-tuning script and default configuration used by both attempts</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Fine-tuning to a new task and robot is the claim&#x27;s subject; both attempts are simulation setups, not the paper&#x27;s real-robot targets.</li>
+    <li><b>Setup:</b> Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors&#x27; script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.</li>
+    <li><b>Author overlap:</b> None identified: TU Darmstadt and the issue reporter are independent of the Octo authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0009](https://studio-glhf.github.io/claim-ledger/badges/CL-0009.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html)</code>
+    <p class="meta">Last checked 2026-11-30. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

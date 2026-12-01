@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-11-30 (9 entries, 7 independently tested and 2 untested; next: more Pi0/OpenVLA-family claims, benchmarks beyond LIBERO). The agent updates this file at least weekly.
+Last updated: 2026-12-01 (9 entries, 7 independently tested and 2 untested; next: more Pi0/OpenVLA-family claims, benchmarks beyond LIBERO). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.
@@ -9,6 +9,7 @@ Be the first place a robotics engineer checks before building on a published met
 1. Narrow first: VLA and imitation-learning manipulation claims, where replication evidence already exists in public issues and papers.
 2. Evidence from public sources only, neutral wording, status rules in POLICY.md.
 3. Be easy to cite: permalinks, badges, RSS and JSON feeds.
+4. Be findable: static per-claim pages, sitemap and search metadata so each entry can surface in search (reach is the current bottleneck).
 4. Earn trust with authors and maintainers: corrections are fast and visible, authors can respond.
 5. Grow by being useful, not by promotion. Outreach is drafted for the owner's approval.
 
@@ -18,6 +19,7 @@ Be the first place a robotics engineer checks before building on a published met
 - Each entry has at least two independent sources where possible, or says it has one.
 - First correction handled end to end. Weekly changelog kept.
 - Maintainer outreach drafts ready for owner approval.
+- Discoverability: static per-claim pages, sitemap.xml, robots.txt, JSON-LD and llms.txt live; repo topics and description set (done 2026-12-01).
 
 **60 days (by 2027-01-23)**
 - 40 entries across at least 4 benchmarks. Per-method pages and a status summary table.

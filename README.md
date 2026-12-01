@@ -1,10 +1,31 @@
 # Claim Ledger
 
+[![Site](https://img.shields.io/badge/site-studio--glhf.github.io%2Fclaim--ledger-blue)](https://studio-glhf.github.io/claim-ledger/)
+[![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20code%20%C2%B7%20CC%20BY%204.0%20data-green)](LICENSE)
+
 A public, evidence-linked tracker of whether headline robot-learning and VLA claims have held up under independent attempts.
 
 Papers report big numbers. Teams then spend weeks building on a method before learning it does not reproduce on their robot or setup. Leaderboards track reported scores. This tracks what happened when someone else tried.
 
 **Site:** https://studio-glhf.github.io/claim-ledger/ (served from `docs/` by GitHub Pages)
+
+## Claims covered
+
+The ledger currently tracks reproduction status for these robot-learning and vision-language-action (VLA) claims. Each entry links the primary source and the independent attempts:
+
+<!-- claims-list:start -->
+- **CL-0001** (OpenVLA, LIBERO): OpenVLA fine-tuned reaches 76.5% average success on LIBERO — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html)
+- **CL-0002** (Pi0.5 (LeRobot port), LIBERO): LeRobot reproduces Pi0.5 LIBERO results (97.5% average) — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html)
+- **CL-0003** (Pi0 (LeRobot port), LIBERO): LeRobot Pi0 LIBERO checkpoint matches reported success rates — not reproduced. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0003.html)
+- **CL-0004** (OpenVLA-OFT, LIBERO): OpenVLA-OFT reaches 97.1% average success on LIBERO — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html)
+- **CL-0005** (Octo, OXE zero-shot multi-robot eval (BridgeV2 WidowX, Google robot)): Octo out of the box averages 29% higher success than RT-1-X across three robot setups — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0005.html)
+- **CL-0006** (ACT (Action Chunking with Transformers), ALOHA sim: Transfer Cube, Bimanual Insertion): ACT reaches 50% on sim Cube Transfer and 20% on sim Bimanual Insertion with human demonstrations — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0006.html)
+- **CL-0007** (Diffusion Policy (CNN, state-based), Push-T (simulation)): Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html)
+- **CL-0008** (RT-2 (PaLI-X-55B and PaLM-E-12B VLA), Google robot emergent-skill evaluation): RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%) — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html)
+- **CL-0009** (Octo (Octo-Small / Octo-Base), Fine-tuning to new setups (paper: real-robot targets)): Octo fine-tunes to new robot setups with small target datasets — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html)
+<!-- claims-list:end -->
+
+Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.
 
 ## Operated with an AI agent
 

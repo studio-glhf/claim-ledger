@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0007: Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score | Claim Ledger</title>
+<meta name="description" content="An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0007: Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score">
+<meta property="og:description" content="An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score", "description": "An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a 65.4% success rate (episodes reaching 95% overlap)", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html", "dateModified": "2026-11-28", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0007</p>
+  <article class="card" id="CL-0007">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0007 &middot; Diffusion Policy (CNN, state-based) &middot; Push-T (simulation)</div>
+    <h1 class="claim-title">Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score</h1>
+    <p class="claim"><b>Claim:</b> Diffusion Policy (state-based CNN variant) reports a max test mean score of about 0.946 on the Push-T simulation task, taken from the &#x27;max&#x27; aggregation over 3 training runs in the authors&#x27; published experiment logs (the basis of the paper&#x27;s Push-T table). <a href="https://arxiv.org/abs/2303.04137" rel="noopener">(Diffusion Policy paper (Chi et al.) and official experiment logs for low_dim/pusht/diffusion_policy_cnn)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a 65.4% success rate (episodes reaching 95% overlap) over 500 evaluation episodes, against the authors&#x27; reported 0.946 max test mean score. A model trained with the original Diffusion Policy code and evaluated in the same LeRobot harness scored 0.957 average max overlap and 64.2% success, so the port matches the original implementation within about a point on both metrics. Limits: the paper&#x27;s number is the best evaluation over training (max key over 3 runs), while the LeRobot numbers come from a single seed at a fixed 175k-step checkpoint; the 95%-overlap success rate has no direct counterpart in the paper&#x27;s Push-T table; the training data is LeRobot&#x27;s own conversion of the Push-T demonstrations. The paper&#x27;s real-robot Push-T results are untested here.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/lerobot/diffusion_pusht" rel="noopener">huggingface.co/lerobot/diffusion_pusht model card: 0.955 avg max overlap and 65.4% success (500 episodes); original-code model in the same harness 0.957 / 64.2%</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/metrics/logs.json.txt" rel="noopener">Official experiment logs (low_dim/pusht/diffusion_policy_cnn, 3-run metrics): final max/test_mean_score 0.9456</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same Push-T task; LeRobot evaluates in gym-pusht with its own conversion of the demonstration data (lerobot/pusht), state-based input like the cited low_dim config.</li>
+    <li><b>Setup:</b> Paper: 3 training runs, best-checkpoint (max) aggregation. LeRobot: single seed (100000), 175k-step checkpoint, 500 eval episodes. Comparable but not like-for-like.</li>
+    <li><b>Author overlap:</b> None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0007](https://studio-glhf.github.io/claim-ledger/badges/CL-0007.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html)</code>
+    <p class="meta">Last checked 2026-11-28. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

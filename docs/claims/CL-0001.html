@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0001: OpenVLA fine-tuned reaches 76.5% average success on LIBERO | Claim Ledger</title>
+<meta name="description" content="Third-party runs land close on some suites and far off on others. One user&#x27;s single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0001: OpenVLA fine-tuned reaches 76.5% average success on LIBERO">
+<meta property="og:description" content="Third-party runs land close on some suites and far off on others. One user&#x27;s single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVLA fine-tuned reaches 76.5% average success on LIBERO", "description": "Third-party runs land close on some suites and far off on others. One user's single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate single-seed, 100-rollout-per-suite run using the offici", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html", "dateModified": "2026-11-24", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0001</p>
+  <article class="card" id="CL-0001">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0001 &middot; OpenVLA &middot; LIBERO</div>
+    <h1 class="claim-title">OpenVLA fine-tuned reaches 76.5% average success on LIBERO</h1>
+    <p class="claim"><b>Claim:</b> OpenVLA fine-tuned per suite scores 84.7% (Spatial), 88.4% (Object), 79.2% (Goal), 53.7% (Long), 76.5% average, as a mean over 3 seeds. <a href="https://github.com/openvla/openvla" rel="noopener">(OpenVLA README, LIBERO section)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> Third-party runs land close on some suites and far off on others. One user&#x27;s single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate single-seed, 100-rollout-per-suite run using the official checkpoints averaged 67.0%, with Object at 60.0% against 88.4% reported, while Long (53.0%) and Goal (77.0%) were near the reported numbers. Neither run is a full 3-seed, 50-episode replication, so differences may be noise, hardware or rendering. Not enough to call the claim wrong.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/openvla/openvla/issues/142" rel="noopener">openvla/openvla issue #142: single-trial retrain, 73.75% average</a></li>
+    <li><a href="https://github.com/lz-googlefycy/openvla-libero" rel="noopener">lz-googlefycy/openvla-libero: official checkpoints, 100 rollouts per suite, 67.0% average</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same LIBERO suites as the claim; one run used the released checkpoints, one retrained.</li>
+    <li><b>Setup:</b> Retrain with a single trial; separate run with 100 rollouts per suite. Neither is 3 seeds x 50 episodes.</li>
+    <li><b>Author overlap:</b> None identified: both attempts are by third-party GitHub users.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0001](https://studio-glhf.github.io/claim-ledger/badges/CL-0001.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html)</code>
+    <p class="meta">Last checked 2026-11-24. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
