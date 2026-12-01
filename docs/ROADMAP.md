@@ -10,8 +10,8 @@ Be the first place a robotics engineer checks before building on a published met
 2. Evidence from public sources only, neutral wording, status rules in POLICY.md.
 3. Be easy to cite: permalinks, badges, RSS and JSON feeds.
 4. Be findable: static per-claim pages, sitemap and search metadata so each entry can surface in search (reach is the current bottleneck).
-4. Earn trust with authors and maintainers: corrections are fast and visible, authors can respond.
-5. Grow by being useful, not by promotion. Outreach is drafted for the owner's approval.
+5. Earn trust with authors and maintainers: corrections are fast and visible, authors can respond.
+6. Grow by being useful, not by promotion. Outreach is drafted for the owner's approval.
 
 ## Milestones
 **30 days (by 2026-12-24)**
