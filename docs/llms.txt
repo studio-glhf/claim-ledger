@@ -19,6 +19,7 @@
 - [CL-0007: Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score](https://studio-glhf.github.io/claim-ledger/claims/CL-0007.html): Partially replicated
 - [CL-0008: RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)](https://studio-glhf.github.io/claim-ledger/claims/CL-0008.html): Untested
 - [CL-0009: Octo fine-tunes to new robot setups with small target datasets](https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html): Partially replicated
+- [CL-0010: openpi Pi0.5 LIBERO checkpoint reaches 96.85% average](https://studio-glhf.github.io/claim-ledger/claims/CL-0010.html): Replicated
 
 ## Corrections
 

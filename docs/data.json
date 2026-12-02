@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "claims": [
     {
       "id": "CL-0001",
@@ -356,6 +356,41 @@
         "task_match": "Fine-tuning to a new task and robot is the claim's subject; both attempts are simulation setups, not the paper's real-robot targets.",
         "setup": "Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors' script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.",
         "author_overlap": "None identified: TU Darmstadt and the issue reporter are independent of the Octo authors."
+      }
+    },
+    {
+      "id": "CL-0010",
+      "title": "openpi Pi0.5 LIBERO checkpoint reaches 96.85% average",
+      "claim": "The openpi pi05_libero checkpoint (Pi0.5 fine-tuned on LIBERO for 30k steps) reaches 96.85% average success across the four LIBERO suites (Spatial 98.8, Object 98.2, Goal 98.0, LIBERO-10 92.4), per the openpi LIBERO example README.",
+      "method": "Pi0.5 (openpi)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "openpi examples/libero README results table",
+        "url": "https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/README.md"
+      },
+      "paper": "https://arxiv.org/abs/2504.16054",
+      "status": "replicated",
+      "summary": "An independent reproduction (Jinfeng50/openpi-libero-reproduction) evaluated the official pi05_libero checkpoint with the openpi LIBERO client at 50 episodes per task, seed 7: Spatial 98.2%, Object 98.8%, Goal 96.8%, LIBERO-10 92.6%, average 96.60% against the reported 96.85%, a near-exact match across all four suites. The same team fine-tuned pi05_base on LIBERO for 30k steps on their own hardware and reached 96.35%, matching the recipe's ballpark. Separately, a different evaluator measured the LeRobot re-implementation of Pi0.5 at 96.75% after following the documented settings (lerobot issue #2114, tracked as CL-0002); that run tests a re-implementation, not this checkpoint, so it is adjacent here. The replicated status rests on one independent reproduction of the official checkpoint.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "Jinfeng50/openpi-libero-reproduction: official pi05_libero checkpoint measured 96.60% average (500 episodes per suite, seed 7); own pi05_base fine-tune 96.35%",
+          "url": "https://github.com/Jinfeng50/openpi-libero-reproduction",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2114: LeRobot re-implementation of Pi0.5 measured 96.75% (tracked as CL-0002); different checkpoint, adjacent here",
+          "url": "https://github.com/huggingface/lerobot/issues/2114",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-02",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same four LIBERO suites and the same openpi evaluation client as the reported table.",
+        "setup": "Independent run: 50 episodes per task, seed 7, official checkpoint, own hardware; openpi reference numbers per the README table.",
+        "author_overlap": "None identified: the reproduction repository is unaffiliated with Physical Intelligence."
       }
     }
   ]

@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0010",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0010.html",
+   "title": "[replicated] openpi Pi0.5 LIBERO checkpoint reaches 96.85% average",
+   "content_text": "An independent reproduction (Jinfeng50/openpi-libero-reproduction) evaluated the official pi05_libero checkpoint with the openpi LIBERO client at 50 episodes per task, seed 7: Spatial 98.2%, Object 98.8%, Goal 96.8%, LIBERO-10 92.6%, average 96.60% against the reported 96.85%, a near-exact match across all four suites. The same team fine-tuned pi05_base on LIBERO for 30k steps on their own hardware and reached 96.35%, matching the recipe's ballpark. Separately, a different evaluator measured the LeRobot re-implementation of Pi0.5 at 96.75% after following the documented settings (lerobot issue #2114, tracked as CL-0002); that run tests a re-implementation, not this checkpoint, so it is adjacent here. The replicated status rests on one independent reproduction of the official checkpoint.",
+   "date_modified": "2026-12-02T00:00:00Z"
+  },
+  {
    "id": "CL-0005",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0005.html",
    "title": "[untested] Octo out of the box averages 29% higher success than RT-1-X across three robot setups",

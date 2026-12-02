@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02
+- Added CL-0010 (openpi Pi0.5 LIBERO checkpoint, replicated): the openpi README reports 96.85% average, and an independent reproduction (Jinfeng50/openpi-libero-reproduction, 500 episodes per suite, seed 7) measured 96.60%, with a matching 96.35% from its own fine-tuning run. First entry from the awesome-list paper sweep. Also: the homepage now links the claims index visibly from the header, and OPERATIONS documents that the sitemap is published but not auto-submitted.
+
+
 ## 2026-12-01
 - Discoverability package. Every claim now has a static, crawlable page at claims/CL-000N.html (full claim, status, grouped evidence and checks as plain HTML, with canonical URL, Open Graph and JSON-LD), plus a static claims index. Feeds now link the static pages. Added sitemap.xml, robots.txt and llms.txt; Open Graph/Twitter/JSON-LD metadata on the home page and a noscript path to the static pages. README gained a "Claims covered" section (auto-synced by build.py), model and benchmark keywords, and badges. Repo description, homepage and topics set on GitHub.
 
