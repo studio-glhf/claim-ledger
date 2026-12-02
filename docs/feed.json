@@ -12,6 +12,13 @@
    "date_modified": "2026-12-02T00:00:00Z"
   },
   {
+   "id": "CL-0011",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html",
+   "title": "[partial] SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
+   "content_text": "Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper's Table 2 numbers, with the gap concentrated in LIBERO-Long. A carefully pinned third-party evaluation (zuoxingdong/smolvla-libero-eval, MuJoCo 3.3.2, OSMesa, pinned checkpoint revision, 200 matched episodes on LIBERO-Spatial) measured 81.5% on Spatial against the reported 90, after tuning eval settings; the official-style default settings scored about 6 points lower still. In the consolidated lerobot reproduction thread (#2354), one evaluator reported Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76), and others reported similar or lower figures, including Long-suite scores of 45-56% at 10-50 episodes per task (issues #3264, #3628). Object-suite results (93-96) come closest to the reported 96. Two documented eval-protocol issues can shift scores independently of the policy: a batch-size bug that caps how many unique initial states are sampled (lerobot #2850) and a MuJoCo 3.4.0+ regression that moves LIBERO-Spatial task 5 alone from 80% to 28% (lerobot #4390). LeRobot maintainers acknowledged the reports by consolidating them into issue #2354. No independent run located so far matches the full reported table; the correspondence between the released checkpoint and the paper's Table 2 training runs is not documented.",
+   "date_modified": "2026-12-02T00:00:00Z"
+  },
+  {
    "id": "CL-0005",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0005.html",
    "title": "[untested] Octo out of the box averages 29% higher success than RT-1-X across three robot setups",

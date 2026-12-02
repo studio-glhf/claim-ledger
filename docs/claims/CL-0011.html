@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0011: SmolVLA paper reports 87.3% average LIBERO success (0.45B model) | Claim Ledger</title>
+<meta name="description" content="Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper&#x27;s Table 2 numbers, with the gap...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0011: SmolVLA paper reports 87.3% average LIBERO success (0.45B model)">
+<meta property="og:description" content="Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper&#x27;s Table 2 numbers, with the gap...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SmolVLA paper reports 87.3% average LIBERO success (0.45B model)", "description": "Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper's Table 2 numbers, with the gap concentrated in LIBERO-Long. A carefully pinned third-par", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html", "dateModified": "2026-12-02", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0011</p>
+  <article class="card" id="CL-0011">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0011 &middot; SmolVLA (LeRobot) &middot; LIBERO</div>
+    <h1 class="claim-title">SmolVLA paper reports 87.3% average LIBERO success (0.45B model)</h1>
+    <p class="claim"><b>Claim:</b> The SmolVLA paper (Table 2) reports 87.3% average success across the four LIBERO suites for the 0.45B model trained without robotics pretraining (Spatial 90, Object 96, Goal 92, Long 71). Hugging Face released the HuggingFaceVLA/smolvla_libero checkpoint alongside an official LIBERO leaderboard. <a href="https://arxiv.org/abs/2506.01844" rel="noopener">(SmolVLA paper (arXiv:2506.01844), Table 2)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper&#x27;s Table 2 numbers, with the gap concentrated in LIBERO-Long. A carefully pinned third-party evaluation (zuoxingdong/smolvla-libero-eval, MuJoCo 3.3.2, OSMesa, pinned checkpoint revision, 200 matched episodes on LIBERO-Spatial) measured 81.5% on Spatial against the reported 90, after tuning eval settings; the official-style default settings scored about 6 points lower still. In the consolidated lerobot reproduction thread (#2354), one evaluator reported Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76), and others reported similar or lower figures, including Long-suite scores of 45-56% at 10-50 episodes per task (issues #3264, #3628). Object-suite results (93-96) come closest to the reported 96. Two documented eval-protocol issues can shift scores independently of the policy: a batch-size bug that caps how many unique initial states are sampled (lerobot #2850) and a MuJoCo 3.4.0+ regression that moves LIBERO-Spatial task 5 alone from 80% to 28% (lerobot #4390). LeRobot maintainers acknowledged the reports by consolidating them into issue #2354. No independent run located so far matches the full reported table; the correspondence between the released checkpoint and the paper&#x27;s Table 2 training runs is not documented.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/zuoxingdong/smolvla-libero-eval" rel="noopener">zuoxingdong/smolvla-libero-eval: pinned third-party eval of the official checkpoint; 81.5% on LIBERO-Spatial over 200 matched episodes vs 90 reported; documents MuJoCo/render/control sensitivity</a></li>
+    <li><a href="https://github.com/huggingface/lerobot/issues/2354" rel="noopener">huggingface/lerobot issue #2354: maintainer-consolidated reproduction thread; multiple evaluators report 5-15 points below the paper table, e.g. Spatial 83 / Object 96 / Goal 87 / Long 38 (avg 76)</a></li>
+    <li><a href="https://github.com/huggingface/lerobot/issues/3264" rel="noopener">huggingface/lerobot issue #3264: official checkpoint, lerobot 0.5.1, 10 episodes per task: Object 93, Goal 81, Spatial 63, Long 56 (avg 73.25); closed as a duplicate of #2354</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/huggingface/lerobot/issues/4390" rel="noopener">huggingface/lerobot issue #4390: MuJoCo 3.4.0+ silently degrades LIBERO-Spatial task 5 (80% to 28%), a policy-independent eval axis that affects comparisons</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same four LIBERO suites and the official HuggingFaceVLA/smolvla_libero checkpoint via the LeRobot eval harness; episode counts vary across attempts (10-50 per task; 200 matched episodes in the pinned Spatial eval).</li>
+    <li><b>Setup:</b> Several independent evaluators on lerobot 0.4.x-0.5.2, MuJoCo 3.3.2; known eval-protocol bugs (init-state sampling #2850, MuJoCo 3.4.0+ regression #4390) affect comparability and are documented in the summary.</li>
+    <li><b>Author overlap:</b> None identified: the pinned eval repo and the issue reporters are unaffiliated with the SmolVLA authors; the reports live on the authors&#x27; own repository, which the maintainers use to consolidate them (#2354).</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0011](https://studio-glhf.github.io/claim-ledger/badges/CL-0011.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html)</code>
+    <p class="meta">Last checked 2026-12-02. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
