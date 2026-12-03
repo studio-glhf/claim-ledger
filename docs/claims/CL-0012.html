@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0012: GR00T N1 fine-tuned on LIBERO reaches about 97% average success | Claim Ledger</title>
+<meta name="description" content="An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA&#x27;s recipe starting from the released nvidia/GR00T-N1.6-3B base model:...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0012: GR00T N1 fine-tuned on LIBERO reaches about 97% average success">
+<meta property="og:description" content="An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA&#x27;s recipe starting from the released nvidia/GR00T-N1.6-3B base model:...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GR00T N1 fine-tuned on LIBERO reaches about 97% average success", "description": "An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA's recipe starting from the released nvidia/GR00T-N1.6-3B base model: Spatial 98.5%, Object 100%, Goal 97.0%, LIBERO-Lo", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html", "dateModified": "2026-12-03", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0012</p>
+  <article class="card" id="CL-0012">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0012 &middot; GR00T N1 (Isaac-GR00T) &middot; LIBERO</div>
+    <h1 class="claim-title">GR00T N1 fine-tuned on LIBERO reaches about 97% average success</h1>
+    <p class="claim"><b>Claim:</b> NVIDIA&#x27;s Isaac-GR00T LIBERO example README reports that GR00T N1 fine-tuned on each LIBERO suite (20K steps, global batch 640, state dropout 0.2) reaches Spatial 195/200 (97.65%), Goal 195/200 (97.5%), Object 197/200 (98.45%) and LIBERO-Long 189/200 (94.35%), about 97.0% average. The table first appeared with the N1.6 release and is retained unchanged for N1.7. <a href="https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/LIBERO/README.md" rel="noopener">(NVIDIA Isaac-GR00T examples/LIBERO README results table)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA&#x27;s recipe starting from the released nvidia/GR00T-N1.6-3B base model: Spatial 98.5%, Object 100%, Goal 97.0%, LIBERO-Long 95.5%, average 97.8% (782/800 episodes) against the published 97.0% average, and released the four fine-tuned checkpoints on Hugging Face. Separately, the allenai vla-evaluation-harness measured NVIDIA&#x27;s official GR00T-N1.7 LIBERO-Object checkpoint (the LeRobot eval-ready conversion) at 99.0% over 100 episodes against the reported 98.45, consistent within noise. Two LeRobot-integration reports failed to reproduce GR00T results (issue #3228: GR00T-N1.5 under 7% on all suites; issue #3633: unofficial Hugging Face checkpoints jitter in place), but they cover a different model version and stack; the official N1.7 LeRobot-converted checkpoint reproduced in the allenai harness, so those failures appear specific to the versions and checkpoints tried. The replicated status rests mainly on one independent full-table fine-tune reproduction; single reproductions are limited evidence, and independent coverage of the N1.7 checkpoints themselves extends only to the Object suite.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/tj-chen-1209/Libero_GR00T" rel="noopener">tj-chen-1209/Libero_GR00T: independent fine-tune of nvidia/GR00T-N1.6-3B with NVIDIA&#x27;s recipe - 97.8% average (782/800) vs 97.0 published; fine-tuned checkpoints released on Hugging Face</a></li>
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md" rel="noopener">allenai/vla-evaluation-harness: official GR00T-N1.7 LIBERO-Object checkpoint measured 99.0% (100 episodes, seed 7) vs 98.45 reported</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/huggingface/lerobot/issues/3228" rel="noopener">huggingface/lerobot issue #3228: GR00T-N1.5 via the LeRobot integration under 7% on all LIBERO suites (unresolved; different model version and stack)</a></li>
+    <li><a href="https://github.com/huggingface/lerobot/issues/3633" rel="noopener">huggingface/lerobot issue #3633: unofficial Hugging Face GR00T checkpoints fail on LIBERO via LeRobot (jitter in place); the official N1.7 LeRobot conversion reproduced per the allenai harness</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> tj-chen ran all four LIBERO suites through NVIDIA&#x27;s own Isaac-GR00T eval harness at 200 episodes per suite, matching the README protocol; allenai ran LIBERO Object only (10 tasks x 10 episodes, seed 7) through its own harness in the standard libero container.</li>
+    <li><b>Setup:</b> tj-chen fine-tuned the released nvidia/GR00T-N1.6-3B base model on their own hardware (about 100 GPU hours on 8 GPUs) following NVIDIA&#x27;s recipe and published the resulting checkpoints; allenai evaluated NVIDIA&#x27;s official N1.7 Object checkpoint (LeRobot conversion nvidia/gr00t17-lerobot-libero_object-640) on one H100.</li>
+    <li><b>Author overlap:</b> None identified: tj-chen-1209 lists no NVIDIA affiliation, and the allenai harness (AI2) is unaffiliated with NVIDIA.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0012](https://studio-glhf.github.io/claim-ledger/badges/CL-0012.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html)</code>
+    <p class="meta">Last checked 2026-12-03. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

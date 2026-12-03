@@ -5,17 +5,24 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0011",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html",
+   "title": "[partial] SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
+   "content_text": "Independent evaluations of the official smolvla_libero checkpoint land below the paper's Table 2 numbers, and the size of the gap depends heavily on eval configuration. A 500-episode-per-setting evaluation in the allenai vla-evaluation-harness (LIBERO Spatial, seed 7, lerobot 0.6.0) reached 85.4% (Wilson CI 82.0-88.2) against the reported 90 once settings matched the paper protocol (chunk_size 1, no antipodal flip on the state quaternion); the checkpoint's shipped defaults scored 30.0% on the same 500 initial states, a +55.4-point configuration effect (McNemar p about 1e-71). A separately pinned third-party eval (zuoxingdong/smolvla-libero-eval, 200 matched episodes, MuJoCo 3.3.2) reached 81.5% on Spatial after tuning, +6.0 points over the official-style default. In the maintainer-consolidated lerobot thread (#2354) and its duplicates (#3264, #3628), community evaluators report suite averages of roughly 73-83% with LIBERO-Long collapsing to 38-56%; most of those runs used the shipped defaults the allenai ablation identifies as the main problem. Two further policy-independent eval issues affect comparability: an init-state sampling bug (#2850) and a MuJoCo 3.4.0+ regression that moves Spatial task 5 alone from 80% to 28% (#4390). No independent run located so far evaluates all four suites with paper-matched settings, and the correspondence between the released checkpoint and the paper's Table 2 training runs is not documented.",
+   "date_modified": "2026-12-03T00:00:00Z"
+  },
+  {
+   "id": "CL-0012",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html",
+   "title": "[replicated] GR00T N1 fine-tuned on LIBERO reaches about 97% average success",
+   "content_text": "An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA's recipe starting from the released nvidia/GR00T-N1.6-3B base model: Spatial 98.5%, Object 100%, Goal 97.0%, LIBERO-Long 95.5%, average 97.8% (782/800 episodes) against the published 97.0% average, and released the four fine-tuned checkpoints on Hugging Face. Separately, the allenai vla-evaluation-harness measured NVIDIA's official GR00T-N1.7 LIBERO-Object checkpoint (the LeRobot eval-ready conversion) at 99.0% over 100 episodes against the reported 98.45, consistent within noise. Two LeRobot-integration reports failed to reproduce GR00T results (issue #3228: GR00T-N1.5 under 7% on all suites; issue #3633: unofficial Hugging Face checkpoints jitter in place), but they cover a different model version and stack; the official N1.7 LeRobot-converted checkpoint reproduced in the allenai harness, so those failures appear specific to the versions and checkpoints tried. The replicated status rests mainly on one independent full-table fine-tune reproduction; single reproductions are limited evidence, and independent coverage of the N1.7 checkpoints themselves extends only to the Object suite.",
+   "date_modified": "2026-12-03T00:00:00Z"
+  },
+  {
    "id": "CL-0010",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0010.html",
    "title": "[replicated] openpi Pi0.5 LIBERO checkpoint reaches 96.85% average",
    "content_text": "An independent reproduction (Jinfeng50/openpi-libero-reproduction) evaluated the official pi05_libero checkpoint with the openpi LIBERO client at 50 episodes per task, seed 7: Spatial 98.2%, Object 98.8%, Goal 96.8%, LIBERO-10 92.6%, average 96.60% against the reported 96.85%, a near-exact match across all four suites. The same team fine-tuned pi05_base on LIBERO for 30k steps on their own hardware and reached 96.35%, matching the recipe's ballpark. Separately, a different evaluator measured the LeRobot re-implementation of Pi0.5 at 96.75% after following the documented settings (lerobot issue #2114, tracked as CL-0002); that run tests a re-implementation, not this checkpoint, so it is adjacent here. The replicated status rests on one independent reproduction of the official checkpoint.",
-   "date_modified": "2026-12-02T00:00:00Z"
-  },
-  {
-   "id": "CL-0011",
-   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html",
-   "title": "[partial] SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
-   "content_text": "Multiple independent evaluations of the official HuggingFaceVLA/smolvla_libero checkpoint land below the paper's Table 2 numbers, with the gap concentrated in LIBERO-Long. A carefully pinned third-party evaluation (zuoxingdong/smolvla-libero-eval, MuJoCo 3.3.2, OSMesa, pinned checkpoint revision, 200 matched episodes on LIBERO-Spatial) measured 81.5% on Spatial against the reported 90, after tuning eval settings; the official-style default settings scored about 6 points lower still. In the consolidated lerobot reproduction thread (#2354), one evaluator reported Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76), and others reported similar or lower figures, including Long-suite scores of 45-56% at 10-50 episodes per task (issues #3264, #3628). Object-suite results (93-96) come closest to the reported 96. Two documented eval-protocol issues can shift scores independently of the policy: a batch-size bug that caps how many unique initial states are sampled (lerobot #2850) and a MuJoCo 3.4.0+ regression that moves LIBERO-Spatial task 5 alone from 80% to 28% (lerobot #4390). LeRobot maintainers acknowledged the reports by consolidating them into issue #2354. No independent run located so far matches the full reported table; the correspondence between the released checkpoint and the paper's Table 2 training runs is not documented.",
    "date_modified": "2026-12-02T00:00:00Z"
   },
   {

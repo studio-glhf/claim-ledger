@@ -21,6 +21,7 @@
 - [CL-0009: Octo fine-tunes to new robot setups with small target datasets](https://studio-glhf.github.io/claim-ledger/claims/CL-0009.html): Partially replicated
 - [CL-0010: openpi Pi0.5 LIBERO checkpoint reaches 96.85% average](https://studio-glhf.github.io/claim-ledger/claims/CL-0010.html): Replicated
 - [CL-0011: SmolVLA paper reports 87.3% average LIBERO success (0.45B model)](https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html): Partially replicated
+- [CL-0012: GR00T N1 fine-tuned on LIBERO reaches about 97% average success](https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html): Replicated
 
 ## Corrections
 
