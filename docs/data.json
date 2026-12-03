@@ -396,7 +396,7 @@
   {
    "id": "CL-0011",
    "title": "SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
-   "claim": "The SmolVLA paper (Table 2) reports 87.3% average success across the four LIBERO suites for the 0.45B model trained without robotics pretraining (Spatial 90, Object 96, Goal 92, Long 71). Hugging Face released the HuggingFaceVLA/smolvla_libero checkpoint alongside an official LIBERO leaderboard.",
+   "claim": "The SmolVLA paper (Table 2) reports 87.3% average success across the four LIBERO suites for the 0.45B model trained from scratch with VLM-only initialization (Spatial 90, Object 96, Goal 92, Long 71). Hugging Face also released the HuggingFaceVLA/smolvla_libero checkpoint, which is a different model from the paper's Table 2 runs and has no published reference score (as noted in the allenai vla-evaluation-harness reproduction report).",
    "method": "SmolVLA (LeRobot)",
    "benchmark": "LIBERO",
    "source": {
@@ -405,31 +405,37 @@
    },
    "paper": "https://arxiv.org/abs/2506.01844",
    "status": "partially_replicated",
-   "summary": "Independent evaluations of the official smolvla_libero checkpoint land below the paper's Table 2 numbers, and the size of the gap depends heavily on eval configuration. A 500-episode-per-setting evaluation in the allenai vla-evaluation-harness (LIBERO Spatial, seed 7, lerobot 0.6.0) reached 85.4% (Wilson CI 82.0-88.2) against the reported 90 once settings matched the paper protocol (chunk_size 1, no antipodal flip on the state quaternion); the checkpoint's shipped defaults scored 30.0% on the same 500 initial states, a +55.4-point configuration effect (McNemar p about 1e-71). A separately pinned third-party eval (zuoxingdong/smolvla-libero-eval, 200 matched episodes, MuJoCo 3.3.2) reached 81.5% on Spatial after tuning, +6.0 points over the official-style default. In the maintainer-consolidated lerobot thread (#2354) and its duplicates (#3264, #3628), community evaluators report suite averages of roughly 73-83% with LIBERO-Long collapsing to 38-56%; most of those runs used the shipped defaults the allenai ablation identifies as the main problem. Two further policy-independent eval issues affect comparability: an init-state sampling bug (#2850) and a MuJoCo 3.4.0+ regression that moves Spatial task 5 alone from 80% to 28% (#4390). No independent run located so far evaluates all four suites with paper-matched settings, and the correspondence between the released checkpoint and the paper's Table 2 training runs is not documented.",
+   "summary": "The paper's Table 2 numbers come from models trained from scratch (VLM-only initialization); evaluations of the released smolvla_libero checkpoint do not directly test them, because that checkpoint is a different model with no published reference score (per the allenai reproduction report: the paper's Spatial 90 model was initialized from the VLM only and trained 4x longer at twice the batch size). Comparable independent evidence - from-scratch training attempts - is community-grade: a self-trained reproduction reported in lerobot #2354 reached Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76) against the reported 90/96/92/71, so Object matches, Spatial and Goal come within a few points, and Long is far off; issue #1369 reports another from-scratch run that could not match the paper, and the maintainer response redirected to the released checkpoint rather than providing training details. Evaluations of the released checkpoint (adjacent evidence, different artifact) land at 81.5-85.4% on Spatial with corrected settings: 85.4% over 500 episodes in the allenai harness and 81.5% over 200 matched episodes in zuoxingdong/smolvla-libero-eval; four-suite community runs of the checkpoint average about 73-83% (#3264, #3628, #2354). The allenai ablation shows eval configuration moves the checkpoint's score by tens of points (30.0% with the checkpoint's shipped defaults vs 85.4% with paper-style settings on the same 500 initial states, McNemar p about 1e-71), so low community scores on the checkpoint largely reflect configuration; they do not measure the paper's model and are not direct evidence about the claim. Policy-independent eval bugs (#2850 init-state sampling, #4390 MuJoCo 3.4.0+ regression) further affect comparability. Status: partially_replicated, resting on community-grade from-scratch attempts that match part of the table (Object) but not the full claim; no rigorous independent from-scratch reproduction of the paper protocol located.",
    "evidence": [
     {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness: 500-episode LIBERO Spatial eval of lerobot/smolvla_libero - 85.4% with paper-matched settings (chunk_size 1, no antipodal flip) vs 90 reported; shipped defaults score 30.0% on the same 500 states, isolating eval config as the main driver of low community scores",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "zuoxingdong/smolvla-libero-eval: pinned third-party eval of the official checkpoint; 81.5% on LIBERO-Spatial over 200 matched episodes vs 90 reported; documents MuJoCo/render/control sensitivity",
-     "url": "https://github.com/zuoxingdong/smolvla-libero-eval",
-     "role": "independent_attempt"
-    },
-    {
      "type": "issue",
-     "label": "huggingface/lerobot issue #2354: maintainer-consolidated reproduction thread; multiple evaluators report 5-15 points below the paper table, e.g. Spatial 83 / Object 96 / Goal 87 / Long 38 (avg 76)",
+     "label": "huggingface/lerobot issue #2354: maintainer-consolidated reproduction thread; a from-scratch training attempt reports Spatial 83 / Object 96 / Goal 87 / Long 38 (avg 76) vs the paper's 90/96/92/71 - Object matches, Long far off (checkpoint-based reports in the same thread are adjacent)",
      "url": "https://github.com/huggingface/lerobot/issues/2354",
      "role": "independent_attempt"
     },
     {
      "type": "issue",
-     "label": "huggingface/lerobot issue #3264: official checkpoint, lerobot 0.5.1, 10 episodes per task: Object 93, Goal 81, Spatial 63, Long 56 (avg 73.25); closed as a duplicate of #2354",
-     "url": "https://github.com/huggingface/lerobot/issues/3264",
+     "label": "huggingface/lerobot issue #1369: from-scratch SmolVLA training on LIBERO could not match the paper; maintainer response pointed to the released checkpoint rather than training details",
+     "url": "https://github.com/huggingface/lerobot/issues/1369",
      "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness: 500-episode LIBERO Spatial eval of the released checkpoint - 85.4% with paper-style settings vs 30.0% with shipped defaults on the same 500 states (+55.4 pp configuration effect); the report states the checkpoint has no published score and the paper's Spatial 90 is a different model (VLM-only init, 4x training, 2x batch). Adjacent: tests the released checkpoint, not the paper's model",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "zuoxingdong/smolvla-libero-eval: pinned third-party eval of the released checkpoint; 81.5% on LIBERO Spatial over 200 matched episodes; documents MuJoCo/render/control sensitivity. Adjacent: tests the released checkpoint",
+     "url": "https://github.com/zuoxingdong/smolvla-libero-eval",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "huggingface/lerobot issue #3264: released checkpoint, lerobot 0.5.1, 10 episodes per task: Object 93, Goal 81, Spatial 63, Long 56 (avg 73.25); closed as a duplicate of #2354. Adjacent: tests the released checkpoint",
+     "url": "https://github.com/huggingface/lerobot/issues/3264",
+     "role": "adjacent"
     },
     {
      "type": "issue",
@@ -441,8 +447,8 @@
    "last_checked": "2026-12-03",
    "checked_by": "Claim Ledger agent, reviewed against the cited pages",
    "checks": {
-    "task_match": "Same four LIBERO suites and the official HuggingFaceVLA/smolvla_libero checkpoint via the LeRobot eval harness; episode counts vary across attempts (10-50 per task; 200 matched episodes in the pinned Spatial eval).",
-    "setup": "Several independent evaluators on lerobot 0.4.x-0.6.0, MuJoCo 3.2.3-3.3.2; the allenai harness ran 500 episodes per setting with Wilson intervals and paired statistics, zuoxingdong pinned MuJoCo 3.3.2/OSMesa with 200 matched episodes; known eval-protocol bugs (init-state sampling #2850, MuJoCo 3.4.0+ regression #4390, shipped-default action-chunk/state-quaternion settings) affect comparability and are documented in the summary.",
+    "task_match": "Comparable attempts for the paper claim are from-scratch training runs on the same four LIBERO suites (#2354 comments, #1369). The allenai, zuoxingdong and issue-based checkpoint evaluations all test the released smolvla_libero checkpoint, which the allenai report identifies as a different model from the paper's Table 2 runs; they are listed as adjacent.",
+    "setup": "From-scratch reports are uncontrolled community runs (varying lerobot versions and hyperparameters, single seeds). Checkpoint evals: allenai 500 episodes per setting with Wilson intervals and paired statistics (lerobot 0.6.0, MuJoCo 3.2.3, chunk_size 1, no antipodal flip); zuoxingdong 200 matched episodes (MuJoCo 3.3.2, pinned checkpoint revision). Policy-independent eval bugs (#2850, #4390) affect comparability.",
     "author_overlap": "None identified: the pinned eval repo and the issue reporters are unaffiliated with the SmolVLA authors; the reports live on the authors' own repository, which the maintainers use to consolidate them (#2354)."
    }
   },

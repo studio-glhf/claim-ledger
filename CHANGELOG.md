@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 (correction)
+- Revised CL-0011 (SmolVLA) after review: the paper's Table 2 numbers come from models trained from scratch (VLM-only init), while the released smolvla_libero checkpoint is a different model with no published reference score (per the allenai vla-evaluation-harness reproduction report). The entry now distinguishes the paper claim from checkpoint evaluations; the allenai 85.4%/30.0% ablation, zuoxingdong's 81.5% and issue #3264 are re-labeled adjacent (they test the released checkpoint, not the paper's model). Status stays partially_replicated, now resting explicitly on the community-grade from-scratch attempts (#2354, #1369).
+
 ## 2026-12-03
 - Added CL-0012 (GR00T N1 LIBERO, replicated): NVIDIA's Isaac-GR00T LIBERO README reports about 97.0% average; an independent fine-tune reproduction reached 97.8% (tj-chen-1209/Libero_GR00T, 782/800 episodes) and the allenai vla-evaluation-harness measured the official N1.7 Object checkpoint at 99.0% vs 98.45 reported. LeRobot-integration failures (#3228, #3633) noted as adjacent, different version/stack.
 - Updated CL-0011 (SmolVLA): added the allenai harness's 500-episode LIBERO Spatial evaluation (85.4% with paper-matched settings vs 90 reported; shipped checkpoint defaults score 30.0% on the same states, isolating eval config as the main driver of low community scores). Status stays partially_replicated; summary and setup notes revised.
