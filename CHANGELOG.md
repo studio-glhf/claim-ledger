@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-04 (correction)
+- Revised CL-0013 (CogACT) wording after review: the independent evaluator published one measured result (38.89% vs 50.9% on Open Top Drawer and Place Apple); the other seven tasks were described qualitatively as good without published scores. The entry no longer states that seven tasks or the 74.8% average were reproduced; the status stays tentatively partially_replicated with qualitative support, and says so.
+
 ## 2026-12-04
 - Added CL-0013 (CogACT SIMPLER, partially_replicated): the paper reports 74.8% average on SIMPLER Google Robot Visual Matching; an independent run (microsoft/CogACT issue #48) reproduced 7 of 8 task scores, with Open Top Drawer and Place Apple at 38.9% vs 50.9% reported. The authors re-verified 50.9% and agreed 39% is unusually low; the issue is open. Tentative status resting on a single community run. Third entry from the awesome-list paper sweep.
 

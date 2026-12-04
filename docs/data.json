@@ -511,11 +511,11 @@
    },
    "paper": "https://arxiv.org/abs/2411.19650",
    "status": "partially_replicated",
-   "summary": "One independent run (microsoft/CogACT issue #48) following the official evaluation instructions reproduced 7 of the 8 reported Google Robot task scores ('the other 7 tasks are good'), but measured Open Top Drawer and Place Apple under Visual Matching at 38.9% against the reported 50.9%, more than 10 points behind. A CogACT author re-verified 50.9% on their side, attributed a few percentage points of variation to simulator versions and random seeds, and agreed that 39% is unusually low; the issue remains open with the discrepancy unresolved. If the other seven scores matched as reported, this single-task gap would pull the Visual Matching average to about 71.8% against the claimed 74.8%. Adjacent evidence: the allenai vla-evaluation-harness reproduced DB-CogACT, a third-party re-training of CogACT by Dexmal, at 63.5% on SIMPLER WidowX against that model's own 69.5% reference - a different model, so adjacent here; the Dexmal model card quotes CogACT's 51.3% paper average as its baseline. The partially_replicated status rests on a single community run and is tentative; episode counts and environment versions were not pinned in the report.",
+   "summary": "An independent run (microsoft/CogACT issue #48) following the official evaluation instructions published one measured mismatch: Open Top Drawer and Place Apple under Visual Matching at 38.89% against the reported 50.9%, more than 10 points behind. The evaluator described the other seven Google Robot task results qualitatively as 'good' without publishing scores, so their agreement with the paper is asserted, not measured. A CogACT author re-verified 50.9% on their side, attributed a few percentage points of variation to simulator versions and random seeds, and agreed that 39% is unusually low; the issue remains open with the discrepancy unresolved. Even if all other task scores matched exactly, the single measured mismatch would pull the Visual Matching average below the claimed 74.8%. Adjacent evidence: the allenai vla-evaluation-harness reproduced DB-CogACT, a third-party re-training of CogACT by Dexmal, at 63.5% on SIMPLER WidowX against that model's own 69.5% reference - a different model, so adjacent here; the Dexmal model card quotes CogACT's 51.3% paper average as its baseline. The partially_replicated status rests on one measured task result plus qualitative support for the other seven from a single community run, and is tentative; episode counts and environment versions were not pinned in the report.",
    "evidence": [
     {
      "type": "issue",
-     "label": "microsoft/CogACT issue #48: independent run reproduced 7 of 8 Google Robot task scores; Open Top Drawer and Place Apple (Visual Matching) measured 38.9% vs 50.9% reported; author re-verified 50.9% and called 39% unusually low; open",
+     "label": "microsoft/CogACT issue #48: independent run measured Open Top Drawer and Place Apple (Visual Matching) at 38.89% vs 50.9% reported, and described the other seven task results qualitatively as good without publishing scores; author re-verified 50.9% and called 39% unusually low; open",
      "url": "https://github.com/microsoft/CogACT/issues/48",
      "role": "independent_attempt"
     },
@@ -529,7 +529,7 @@
    "last_checked": "2026-12-04",
    "checked_by": "Claim Ledger agent, reviewed against the cited pages",
    "checks": {
-    "task_match": "Same SIMPLER Google Robot tasks evaluated through the authors' official scripts and released checkpoints; episode counts and environment versions were not stated in the report.",
+    "task_match": "Same SIMPLER Google Robot tasks evaluated through the authors' official scripts and released checkpoints. The evaluator published exactly one score (38.89% on Open Top Drawer and Place Apple, Visual Matching); the other seven tasks are qualitative reports only. Episode counts and environment versions were not stated.",
     "setup": "Single community run following the repo instructions; the authors note sensitivity to simulator versions and random seeds of a few percentage points, which does not account for the 12-point single-task gap.",
     "author_overlap": "None identified: the issue reporter (Boltzmachine) shows no affiliation with the CogACT authors; the responding maintainer (arnoldland) is a CogACT author and their re-verification is the claim side, not independent evidence."
    }
