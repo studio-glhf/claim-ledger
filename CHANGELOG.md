@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-04
+- Added CL-0013 (CogACT SIMPLER, partially_replicated): the paper reports 74.8% average on SIMPLER Google Robot Visual Matching; an independent run (microsoft/CogACT issue #48) reproduced 7 of 8 task scores, with Open Top Drawer and Place Apple at 38.9% vs 50.9% reported. The authors re-verified 50.9% and agreed 39% is unusually low; the issue is open. Tentative status resting on a single community run. Third entry from the awesome-list paper sweep.
+
+
 ## 2026-12-03 (correction)
 - Revised CL-0011 (SmolVLA) after review: the paper's Table 2 numbers come from models trained from scratch (VLM-only init), while the released smolvla_libero checkpoint is a different model with no published reference score (per the allenai vla-evaluation-harness reproduction report). The entry now distinguishes the paper claim from checkpoint evaluations; the allenai 85.4%/30.0% ablation, zuoxingdong's 81.5% and issue #3264 are re-labeled adjacent (they test the released checkpoint, not the paper's model). Status stays partially_replicated, now resting explicitly on the community-grade from-scratch attempts (#2354, #1369).
 

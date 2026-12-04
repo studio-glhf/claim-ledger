@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0013",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0013.html",
+   "title": "[partial] CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching)",
+   "content_text": "One independent run (microsoft/CogACT issue #48) following the official evaluation instructions reproduced 7 of the 8 reported Google Robot task scores ('the other 7 tasks are good'), but measured Open Top Drawer and Place Apple under Visual Matching at 38.9% against the reported 50.9%, more than 10 points behind. A CogACT author re-verified 50.9% on their side, attributed a few percentage points of variation to simulator versions and random seeds, and agreed that 39% is unusually low; the issue remains open with the discrepancy unresolved. If the other seven scores matched as reported, this single-task gap would pull the Visual Matching average to about 71.8% against the claimed 74.8%. Adjacent evidence: the allenai vla-evaluation-harness reproduced DB-CogACT, a third-party re-training of CogACT by Dexmal, at 63.5% on SIMPLER WidowX against that model's own 69.5% reference - a different model, so adjacent here; the Dexmal model card quotes CogACT's 51.3% paper average as its baseline. The partially_replicated status rests on a single community run and is tentative; episode counts and environment versions were not pinned in the report.",
+   "date_modified": "2026-12-04T00:00:00Z"
+  },
+  {
    "id": "CL-0011",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html",
    "title": "[partial] SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",

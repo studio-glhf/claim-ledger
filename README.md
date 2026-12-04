@@ -26,6 +26,7 @@ The ledger currently tracks reproduction status for these robot-learning and vis
 - **CL-0010** (Pi0.5 (openpi), LIBERO): openpi Pi0.5 LIBERO checkpoint reaches 96.85% average — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0010.html)
 - **CL-0011** (SmolVLA (LeRobot), LIBERO): SmolVLA paper reports 87.3% average LIBERO success (0.45B model) — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html)
 - **CL-0012** (GR00T N1 (Isaac-GR00T), LIBERO): GR00T N1 fine-tuned on LIBERO reaches about 97% average success — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html)
+- **CL-0013** (CogACT, SIMPLER): CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching) — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0013.html)
 <!-- claims-list:end -->
 
 Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.
