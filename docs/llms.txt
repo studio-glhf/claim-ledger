@@ -23,6 +23,7 @@
 - [CL-0011: SmolVLA paper reports 87.3% average LIBERO success (0.45B model)](https://studio-glhf.github.io/claim-ledger/claims/CL-0011.html): Partially replicated
 - [CL-0012: GR00T N1 fine-tuned on LIBERO reaches about 97% average success](https://studio-glhf.github.io/claim-ledger/claims/CL-0012.html): Replicated
 - [CL-0013: CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching)](https://studio-glhf.github.io/claim-ledger/claims/CL-0013.html): Partially replicated
+- [CL-0014: X-VLA reports 98.1% average success on LIBERO](https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html): Replicated
 
 ## Corrections
 

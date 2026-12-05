@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0014",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html",
+   "title": "[replicated] X-VLA reports 98.1% average success on LIBERO",
+   "content_text": "The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1% over 2000 episodes (4 suites x 10 tasks x 50 episodes; per-suite Spatial 97.8 vs 98.2, Object 98.6 vs 98.6, Goal 98.0 vs 97.8, Long 95.2 vs 97.6), with an 18-item pipeline audit showing no discrepancies. The same report reproduced the other headline benchmarks within small margins: CALVIN ABC-to-D average length 4.30 vs 4.43 (1000 sequences), SimplerEnv WidowX 94.8% vs 95.8%, RoboTwin-2.0 Easy 67.2% vs 67.15 for the released checkpoint (the paper's 70.0 was not matched task by task). One discrepancy is documented on SimplerEnv Google Robot: the harness measured 100% (VM) and 80.8% (VA) against the GitHub README's self-reported best rollouts of 98.3 and 84.0, while the paper's Table 2 reports lower aggregate values (VM 80.4, VA 75.7); the paper and repo numbers differ from each other, and the harness result straddles them. The report also records a sensitivity pitfall: feeding observation states instead of controller states drops LIBERO to about 42%, since the coordinate frames differ by roughly 90 degrees. The replicated status rests on one independent evaluation pipeline; it is rigorous and multi-benchmark but remains a single evaluator.",
+   "date_modified": "2026-12-05T00:00:00Z"
+  },
+  {
    "id": "CL-0013",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0013.html",
    "title": "[partial] CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching)",

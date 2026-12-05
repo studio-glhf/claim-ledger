@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0014: X-VLA reports 98.1% average success on LIBERO | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1%...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0014: X-VLA reports 98.1% average success on LIBERO">
+<meta property="og:description" content="The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1%...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "X-VLA reports 98.1% average success on LIBERO", "description": "The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1% over 2000 episodes (4 suites x 10 tasks x 50 epis", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0014</p>
+  <article class="card" id="CL-0014">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0014 &middot; X-VLA (soft-prompt VLA, 0.9B) &middot; LIBERO</div>
+    <h1 class="claim-title">X-VLA reports 98.1% average success on LIBERO</h1>
+    <p class="claim"><b>Claim:</b> The X-VLA paper (Table 2) reports 98.1% average success across the four LIBERO suites for the 0.9B model (Spatial 98.2, Object 98.6, Goal 97.8, Long 97.6), plus SimplerEnv WidowX 95.8, CALVIN ABC-to-D average length 4.43, and RoboTwin-2.0 Easy 70.0. Official checkpoints are released on Hugging Face (2toINF). <a href="https://arxiv.org/abs/2510.10274" rel="noopener">(X-VLA paper (arXiv:2510.10274), Table 2)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1% over 2000 episodes (4 suites x 10 tasks x 50 episodes; per-suite Spatial 97.8 vs 98.2, Object 98.6 vs 98.6, Goal 98.0 vs 97.8, Long 95.2 vs 97.6), with an 18-item pipeline audit showing no discrepancies. The same report reproduced the other headline benchmarks within small margins: CALVIN ABC-to-D average length 4.30 vs 4.43 (1000 sequences), SimplerEnv WidowX 94.8% vs 95.8%, RoboTwin-2.0 Easy 67.2% vs 67.15 for the released checkpoint (the paper&#x27;s 70.0 was not matched task by task). One discrepancy is documented on SimplerEnv Google Robot: the harness measured 100% (VM) and 80.8% (VA) against the GitHub README&#x27;s self-reported best rollouts of 98.3 and 84.0, while the paper&#x27;s Table 2 reports lower aggregate values (VM 80.4, VA 75.7); the paper and repo numbers differ from each other, and the harness result straddles them. The report also records a sensitivity pitfall: feeding observation states instead of controller states drops LIBERO to about 42%, since the coordinate frames differ by roughly 90 degrees. The replicated status rests on one independent evaluation pipeline; it is rigorous and multi-benchmark but remains a single evaluator.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/xvla.md" rel="noopener">allenai/vla-evaluation-harness X-VLA reproduction report: LIBERO 97.4% vs 98.1% (2000 episodes, 18-item pipeline audit clean); CALVIN 4.30 vs 4.43; SimplerEnv WidowX 94.8% vs 95.8%; RoboTwin Easy 67.2% vs 67.15 (checkpoint); documents Google Robot VM/VA paper-vs-repo discrepancy and the controller-states pitfall</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same four LIBERO suites with the official shared-weights checkpoint, 50 episodes per task (2000 total), matching the paper&#x27;s protocol; the harness&#x27;s 18-item pipeline audit found no discrepancies with the official evaluation path.</li>
+    <li><b>Setup:</b> Independent evaluator (allenai vla-evaluation-harness) running the official 2toINF/X-VLA-Libero checkpoint in its own harness and containers; per-episode results archived in the repository (data/xvla-libero/).</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness (AI2) is unaffiliated with the X-VLA authors (2toinf).</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0014](https://studio-glhf.github.io/claim-ledger/badges/CL-0014.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html)</code>
+    <p class="meta">Last checked 2026-12-05. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
