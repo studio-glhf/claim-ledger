@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (update)
+- Updated CL-0004 (OpenVLA-OFT) with the allenai vla-evaluation-harness reproduction report: the joint checkpoint's 96.8% claim reproduced at 96.7% over 2000 episodes (LIBERO-Plus 68.5% vs 67.9%), while the released per-suite checkpoints scored far lower on Goal/Long in their runs; the report's quaternion antipodal-normalization finding explains part of the spread in community results. Status stays partially_replicated. (Audit dedupe: OpenVLA-OFT is CL-0004, not a new entry.)
+
 ## 2026-12-05
 - Added CL-0014 (X-VLA LIBERO, replicated): the paper reports 98.1% average on LIBERO; the allenai vla-evaluation-harness reproduced the official checkpoint at 97.4% over 2000 episodes with a clean 18-item pipeline audit, and also reproduced CALVIN (4.30 vs 4.43), SimplerEnv WidowX (94.8 vs 95.8) and RoboTwin Easy (67.2 vs 67.15 for the checkpoint). Documents the SimplerEnv Google Robot paper-vs-repo discrepancy and the controller-states pitfall (~42% if misused). Fourth entry from the awesome-list paper sweep.
 

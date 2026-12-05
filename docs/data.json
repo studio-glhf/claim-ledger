@@ -118,8 +118,14 @@
    },
    "paper": null,
    "status": "partially_replicated",
-   "summary": "Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite against 97.1% in the paper (before a precision fix the port's author notes). In issue #150, one user ran 50 episodes per task with seed 7 on an RTX 4090 and got 95.8% average, with Spatial at 93.2% against 97.6%; another commenter reported reaching about 99% on Spatial after reinstalling with mujoco==3.3.2. In issue #128, users evaluating the released checkpoints reported much lower Spatial results (56.6% and 58.0%) and the thread discusses the MuJoCo version, which one commenter says changes floor rendering. This ledger did not read the thread through to a confirmed resolution. Taken together: the headline is approached by some independent runs and missed badly by others, and results appear sensitive to the simulator version. All figures here come from user reports and a port's README, not controlled replications.",
+   "summary": "Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10) at 96.7% average against the paper's 96.8% for a single policy trained on all four suites (2000 episodes, 50 per task), and reproduced LIBERO-Plus at 68.5% vs 67.9% over 10,030 perturbed episodes. For the 97.1% headline (task-specific policies), evidence remains mixed: a third-party LeRobot port evaluated released checkpoints at 96.85% average over 500 episodes per suite; in issue #150 one user reached 95.8% average (Spatial 93.2%) and a commenter about 99% on Spatial after pinning mujoco 3.3.2; but the allenai harness scored the released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%), which it attributes to insufficient training of those checkpoints, and issue #128 reported Spatial at 56.6-58.0%. Two sensitivity mechanisms are now documented: the allenai report isolates a quaternion-to-axis-angle antipodal-normalization difference that moved Goal from 83.4% to 97.4% and Long from 55.8% to 95.4% when aligned with the robosuite convention, and issue #128 discusses a MuJoCo version effect on floor rendering. Taken together: the joint-policy claim is replicated; the per-suite headline is approached by some independent runs and missed badly by others, with results sensitive to state-quaternion handling, simulator version and checkpoint choice. Status stays partially_replicated; figures come from user reports, a port's README, and one controlled harness run.",
    "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness OpenVLA-OFT reproduction report: joint checkpoint 96.7% vs 96.8% (2000 episodes) and LIBERO-Plus 68.5% vs 67.9% (10,030 episodes); released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%) in their runs; isolates a quaternion antipodal-normalization fix worth +14 points on Goal",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/oft.md",
+     "role": "independent_attempt"
+    },
     {
      "type": "repo",
      "label": "tc-huang/lerobot-policy-openvla-oft: 96.85% average vs 97.1% in the paper, 500 episodes per suite",
@@ -139,11 +145,11 @@
      "role": "independent_attempt"
     }
    ],
-   "last_checked": "2026-11-25",
+   "last_checked": "2026-12-05",
    "checked_by": "Claim Ledger agent, reviewed against the cited pages",
    "checks": {
     "task_match": "Same LIBERO suites as the authors' LIBERO.md.",
-    "setup": "Port to LeRobot and user runs on released checkpoints; setups differ from the authors' own.",
+    "setup": "Controlled harness runs (allenai: 50 episodes per task, joint and per-suite released checkpoints) plus a LeRobot port (500 episodes per suite) and community runs; results are sensitive to quaternion axis-angle convention, MuJoCo version and which released checkpoint is used.",
     "author_overlap": "None identified: attempts are by third-party users and a third-party port."
    }
   },

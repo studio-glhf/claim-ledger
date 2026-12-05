@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0004",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html",
+   "title": "[partial] OpenVLA-OFT reaches 97.1% average success on LIBERO",
+   "content_text": "Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10) at 96.7% average against the paper's 96.8% for a single policy trained on all four suites (2000 episodes, 50 per task), and reproduced LIBERO-Plus at 68.5% vs 67.9% over 10,030 perturbed episodes. For the 97.1% headline (task-specific policies), evidence remains mixed: a third-party LeRobot port evaluated released checkpoints at 96.85% average over 500 episodes per suite; in issue #150 one user reached 95.8% average (Spatial 93.2%) and a commenter about 99% on Spatial after pinning mujoco 3.3.2; but the allenai harness scored the released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%), which it attributes to insufficient training of those checkpoints, and issue #128 reported Spatial at 56.6-58.0%. Two sensitivity mechanisms are now documented: the allenai report isolates a quaternion-to-axis-angle antipodal-normalization difference that moved Goal from 83.4% to 97.4% and Long from 55.8% to 95.4% when aligned with the robosuite convention, and issue #128 discusses a MuJoCo version effect on floor rendering. Taken together: the joint-policy claim is replicated; the per-suite headline is approached by some independent runs and missed badly by others, with results sensitive to state-quaternion handling, simulator version and checkpoint choice. Status stays partially_replicated; figures come from user reports, a port's README, and one controlled harness run.",
+   "date_modified": "2026-12-05T00:00:00Z"
+  },
+  {
    "id": "CL-0014",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html",
    "title": "[replicated] X-VLA reports 98.1% average success on LIBERO",
@@ -86,13 +93,6 @@
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0003.html",
    "title": "[not reproduced] LeRobot Pi0 LIBERO checkpoint matches reported success rates",
    "content_text": "Observation 1 (four suites, issue #2114): an outside user measured 64.75% average (Spatial 69, Object 72, Goal 83, Long 35) and, after changing MuJoCo version and seed, 71%, which they described as 10 to 20 points under the figures they were comparing to. A LeRobot maintainer replied that the Pi0 checkpoint needs more training to reach paper-level results. Observation 2 (LIBERO-Goal only, issue #2156, a different user): about 75% with n_action_steps=50 and about 90% with n_action_steps=10 for the same checkpoint. This is one suite, so it says nothing about the other three. Together: results for this checkpoint depend strongly on evaluation settings, and the reference target is not pinned here, so this ledger cannot say how large the gap is. 'Not reproduced' reflects a third-party attempt that did not match what the reporter expected, not that anything was misreported. Checkpoint versions may also have changed since (the model card now names a v044 variant).",
-   "date_modified": "2026-11-25T00:00:00Z"
-  },
-  {
-   "id": "CL-0004",
-   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html",
-   "title": "[partial] OpenVLA-OFT reaches 97.1% average success on LIBERO",
-   "content_text": "Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite against 97.1% in the paper (before a precision fix the port's author notes). In issue #150, one user ran 50 episodes per task with seed 7 on an RTX 4090 and got 95.8% average, with Spatial at 93.2% against 97.6%; another commenter reported reaching about 99% on Spatial after reinstalling with mujoco==3.3.2. In issue #128, users evaluating the released checkpoints reported much lower Spatial results (56.6% and 58.0%) and the thread discusses the MuJoCo version, which one commenter says changes floor rendering. This ledger did not read the thread through to a confirmed resolution. Taken together: the headline is approached by some independent runs and missed badly by others, and results appear sensitive to the simulator version. All figures here come from user reports and a port's README, not controlled replications.",
    "date_modified": "2026-11-25T00:00:00Z"
   },
   {

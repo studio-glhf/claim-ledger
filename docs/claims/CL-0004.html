@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CL-0004: OpenVLA-OFT reaches 97.1% average success on LIBERO | Claim Ledger</title>
-<meta name="description" content="Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite...">
+<meta name="description" content="Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the...">
 <link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Claim Ledger">
 <meta property="og:title" content="CL-0004: OpenVLA-OFT reaches 97.1% average success on LIBERO">
-<meta property="og:description" content="Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite...">
+<meta property="og:description" content="Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the...">
 <meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVLA-OFT reaches 97.1% average success on LIBERO", "description": "Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite against 97.1% in the paper (before a precision fi", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html", "dateModified": "2026-11-25", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "OpenVLA-OFT reaches 97.1% average success on LIBERO", "description": "Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
 </head>
 <body>
 <main class="wrap">
@@ -22,9 +22,10 @@
     <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0004 &middot; OpenVLA-OFT &middot; LIBERO</div>
     <h1 class="claim-title">OpenVLA-OFT reaches 97.1% average success on LIBERO</h1>
     <p class="claim"><b>Claim:</b> OpenVLA-OFT with task-specific policies reaches 97.1% average success across the four LIBERO suites (97.6% on LIBERO-Spatial), averaged over three random seeds per the authors; a single policy trained on all four suites scores 96.8%. <a href="https://github.com/moojink/openvla-oft/blob/main/LIBERO.md" rel="noopener">(openvla-oft LIBERO.md)</a></p>
-    <p class="claim"><b>What independent attempts found:</b> Mixed, with a setup explanation. A third-party LeRobot port evaluated the released checkpoints and reported 96.85% average over 500 episodes per suite against 97.1% in the paper (before a precision fix the port&#x27;s author notes). In issue #150, one user ran 50 episodes per task with seed 7 on an RTX 4090 and got 95.8% average, with Spatial at 93.2% against 97.6%; another commenter reported reaching about 99% on Spatial after reinstalling with mujoco==3.3.2. In issue #128, users evaluating the released checkpoints reported much lower Spatial results (56.6% and 58.0%) and the thread discusses the MuJoCo version, which one commenter says changes floor rendering. This ledger did not read the thread through to a confirmed resolution. Taken together: the headline is approached by some independent runs and missed badly by others, and results appear sensitive to the simulator version. All figures here come from user reports and a port&#x27;s README, not controlled replications.</p>
+    <p class="claim"><b>What independent attempts found:</b> Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10) at 96.7% average against the paper&#x27;s 96.8% for a single policy trained on all four suites (2000 episodes, 50 per task), and reproduced LIBERO-Plus at 68.5% vs 67.9% over 10,030 perturbed episodes. For the 97.1% headline (task-specific policies), evidence remains mixed: a third-party LeRobot port evaluated released checkpoints at 96.85% average over 500 episodes per suite; in issue #150 one user reached 95.8% average (Spatial 93.2%) and a commenter about 99% on Spatial after pinning mujoco 3.3.2; but the allenai harness scored the released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%), which it attributes to insufficient training of those checkpoints, and issue #128 reported Spatial at 56.6-58.0%. Two sensitivity mechanisms are now documented: the allenai report isolates a quaternion-to-axis-angle antipodal-normalization difference that moved Goal from 83.4% to 97.4% and Long from 55.8% to 95.4% when aligned with the robosuite convention, and issue #128 discusses a MuJoCo version effect on floor rendering. Taken together: the joint-policy claim is replicated; the per-suite headline is approached by some independent runs and missed badly by others, with results sensitive to state-quaternion handling, simulator version and checkpoint choice. Status stays partially_replicated; figures come from user reports, a port&#x27;s README, and one controlled harness run.</p>
     <h2 class="evh">Independent attempts</h2>
   <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/oft.md" rel="noopener">allenai/vla-evaluation-harness OpenVLA-OFT reproduction report: joint checkpoint 96.7% vs 96.8% (2000 episodes) and LIBERO-Plus 68.5% vs 67.9% (10,030 episodes); released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%) in their runs; isolates a quaternion antipodal-normalization fix worth +14 points on Goal</a></li>
     <li><a href="https://github.com/tc-huang/lerobot-policy-openvla-oft" rel="noopener">tc-huang/lerobot-policy-openvla-oft: 96.85% average vs 97.1% in the paper, 500 episodes per suite</a></li>
     <li><a href="https://github.com/moojink/openvla-oft/issues/150" rel="noopener">moojink/openvla-oft issue #150: 95.8% average with Spatial 93.2%; a commenter reports ~99% Spatial after pinning mujoco 3.3.2</a></li>
     <li><a href="https://github.com/moojink/openvla-oft/issues/128" rel="noopener">moojink/openvla-oft issue #128: Spatial 56.6% and 58.0% on released checkpoints; MuJoCo version discussed</a></li>
@@ -33,12 +34,12 @@
   <h2 class="evh">Task, setup and author-overlap notes</h2>
   <ul class="ev">
     <li><b>Task match:</b> Same LIBERO suites as the authors&#x27; LIBERO.md.</li>
-    <li><b>Setup:</b> Port to LeRobot and user runs on released checkpoints; setups differ from the authors&#x27; own.</li>
+    <li><b>Setup:</b> Controlled harness runs (allenai: 50 episodes per task, joint and per-suite released checkpoints) plus a LeRobot port (500 episodes per suite) and community runs; results are sensitive to quaternion axis-angle convention, MuJoCo version and which released checkpoint is used.</li>
     <li><b>Author overlap:</b> None identified: attempts are by third-party users and a third-party port.</li>
   </ul>
     <h2 class="evh">Embed this status badge</h2>
     <code>[![Claim Ledger CL-0004](https://studio-glhf.github.io/claim-ledger/badges/CL-0004.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html)</code>
-    <p class="meta">Last checked 2026-11-25. Claim Ledger agent, reviewed against the cited pages.</p>
+    <p class="meta">Last checked 2026-12-05. Claim Ledger agent, reviewed against the cited pages.</p>
   </article>
   <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
 </main>
