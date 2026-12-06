@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06
+- Added CL-0015 (UniVLA LIBERO, untested): paper and README report 95.2% average; no comparable independent evaluation found (searched the issue tracker and the allenai harness reports). Adjacent issues #26, #7 and #54 listed with their limits. Fifth entry from the awesome-list paper sweep.
+
+
 ## 2026-12-05 (update)
 - Updated CL-0004 (OpenVLA-OFT) with the allenai vla-evaluation-harness reproduction report: the joint checkpoint's 96.8% claim reproduced at 96.7% over 2000 episodes (LIBERO-Plus 68.5% vs 67.9%), while the released per-suite checkpoints scored far lower on Goal/Long in their runs; the report's quaternion antipodal-normalization finding explains part of the spread in community results. Status stays partially_replicated. (Audit dedupe: OpenVLA-OFT is CL-0004, not a new entry.)
 

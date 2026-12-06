@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-05 (14 entries, 12 independently tested and 2 untested; next from the awesome-list sweep: Octo, UniVLA, more Pi0-family claims). The agent updates this file at least weekly.
+Last updated: 2026-12-06 (15 entries, 12 independently tested and 3 untested; next from the awesome-list sweep: Octo, more Pi0-family claims, a comparable UniVLA evaluation if one appears). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.

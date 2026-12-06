@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0015",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html",
+   "title": "[untested] UniVLA reports 95.2% average success on LIBERO",
+   "content_text": "No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduction reports (no UniVLA report), and the other entries' sources. Adjacent evidence only: in issues #26 and #7 users who fine-tuned on LIBERO-Spatial with far smaller effective batch sizes than the authors' setup (single GPU, or total batch 4 versus 128) reported success below 60% and below 5%; the maintainer attributed this to the batch-size and learning-rate mismatch, and in #7 the maintainer could not reproduce the user's training curve on one GPU either. These runs deviate from the published recipe, so they are not comparable attempts and do not count for or against the claim. Issue #54 raises a question about latent-action token indexing between training and evaluation; the maintainer replied it is negligible, and it is unresolved from the thread. The ledger will update this entry if a comparable evaluation of the released checkpoints appears.",
+   "date_modified": "2026-12-06T00:00:00Z"
+  },
+  {
    "id": "CL-0004",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0004.html",
    "title": "[partial] OpenVLA-OFT reaches 97.1% average success on LIBERO",

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0015: UniVLA reports 95.2% average success on LIBERO | Claim Ledger</title>
+<meta name="description" content="No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0015: UniVLA reports 95.2% average success on LIBERO">
+<meta property="og:description" content="No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "UniVLA reports 95.2% average success on LIBERO", "description": "No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduc", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html", "dateModified": "2026-12-06", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0015</p>
+  <article class="card" id="CL-0015">
+    <div class="meta"><span class="pill untested">Untested</span> CL-0015 &middot; UniVLA &middot; LIBERO</div>
+    <h1 class="claim-title">UniVLA reports 95.2% average success on LIBERO</h1>
+    <p class="claim"><b>Claim:</b> The UniVLA paper (Table I, arXiv v1) and the OpenDriveLab/UniVLA README report 95.2% average success across the four LIBERO suites for the full-data model (Spatial 96.5, Object 96.8, Goal 95.6, Long 92.0). Other papers quote a slightly different average (95.4) for the same model. Pretrained and LIBERO-finetuned checkpoints (e.g. qwbu/univla-7b-224-sft-libero) are released. <a href="https://arxiv.org/abs/2505.06111" rel="noopener">(UniVLA paper (arXiv:2505.06111), Table I)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduction reports (no UniVLA report), and the other entries&#x27; sources. Adjacent evidence only: in issues #26 and #7 users who fine-tuned on LIBERO-Spatial with far smaller effective batch sizes than the authors&#x27; setup (single GPU, or total batch 4 versus 128) reported success below 60% and below 5%; the maintainer attributed this to the batch-size and learning-rate mismatch, and in #7 the maintainer could not reproduce the user&#x27;s training curve on one GPU either. These runs deviate from the published recipe, so they are not comparable attempts and do not count for or against the claim. Issue #54 raises a question about latent-action token indexing between training and evaluation; the maintainer replied it is negligible, and it is unresolved from the thread. The ledger will update this entry if a comparable evaluation of the released checkpoints appears.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/OpenDriveLab/UniVLA/issues/26" rel="noopener">OpenDriveLab/UniVLA issue #26: single-GPU LIBERO-Spatial fine-tune scored below 60%; maintainer points to batch size and learning rate; recipe deviates, not comparable</a></li>
+    <li><a href="https://github.com/OpenDriveLab/UniVLA/issues/7" rel="noopener">OpenDriveLab/UniVLA issue #7: LIBERO-Spatial fine-tune with total batch 4 (authors use 128) scored below 5%; maintainer could not reproduce the user&#x27;s curve either; recipe deviates, not comparable</a></li>
+    <li><a href="https://github.com/OpenDriveLab/UniVLA/issues/54" rel="noopener">OpenDriveLab/UniVLA issue #54 (open): question about latent-action token selection between training and evaluation; maintainer says the impact is negligible</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Not applicable: no comparable attempt found. The adjacent runs use the same LIBERO-Spatial suite but a different training batch setup.</li>
+    <li><b>Setup:</b> Adjacent runs used 1-2 GPUs with total batch sizes far below the authors&#x27; 128; no evaluation of the released checkpoints with measured scores was found.</li>
+    <li><b>Author overlap:</b> Not applicable: the issue reporters are unaffiliated; maintainer replies are claim-side, not evidence.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0015](https://studio-glhf.github.io/claim-ledger/badges/CL-0015.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html)</code>
+    <p class="meta">Last checked 2026-12-06. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

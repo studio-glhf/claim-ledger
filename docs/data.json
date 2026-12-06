@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "claims": [
   {
    "id": "CL-0001",
@@ -567,6 +567,47 @@
     "task_match": "Same four LIBERO suites with the official shared-weights checkpoint, 50 episodes per task (2000 total), matching the paper's protocol; the harness's 18-item pipeline audit found no discrepancies with the official evaluation path.",
     "setup": "Independent evaluator (allenai vla-evaluation-harness) running the official 2toINF/X-VLA-Libero checkpoint in its own harness and containers; per-episode results archived in the repository (data/xvla-libero/).",
     "author_overlap": "None identified: the allenai harness (AI2) is unaffiliated with the X-VLA authors (2toinf)."
+   }
+  },
+  {
+   "id": "CL-0015",
+   "title": "UniVLA reports 95.2% average success on LIBERO",
+   "claim": "The UniVLA paper (Table I, arXiv v1) and the OpenDriveLab/UniVLA README report 95.2% average success across the four LIBERO suites for the full-data model (Spatial 96.5, Object 96.8, Goal 95.6, Long 92.0). Other papers quote a slightly different average (95.4) for the same model. Pretrained and LIBERO-finetuned checkpoints (e.g. qwbu/univla-7b-224-sft-libero) are released.",
+   "method": "UniVLA",
+   "benchmark": "LIBERO",
+   "source": {
+    "label": "UniVLA paper (arXiv:2505.06111), Table I",
+    "url": "https://arxiv.org/abs/2505.06111"
+   },
+   "paper": "https://arxiv.org/abs/2505.06111",
+   "status": "untested",
+   "summary": "No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduction reports (no UniVLA report), and the other entries' sources. Adjacent evidence only: in issues #26 and #7 users who fine-tuned on LIBERO-Spatial with far smaller effective batch sizes than the authors' setup (single GPU, or total batch 4 versus 128) reported success below 60% and below 5%; the maintainer attributed this to the batch-size and learning-rate mismatch, and in #7 the maintainer could not reproduce the user's training curve on one GPU either. These runs deviate from the published recipe, so they are not comparable attempts and do not count for or against the claim. Issue #54 raises a question about latent-action token indexing between training and evaluation; the maintainer replied it is negligible, and it is unresolved from the thread. The ledger will update this entry if a comparable evaluation of the released checkpoints appears.",
+   "evidence": [
+    {
+     "type": "issue",
+     "label": "OpenDriveLab/UniVLA issue #26: single-GPU LIBERO-Spatial fine-tune scored below 60%; maintainer points to batch size and learning rate; recipe deviates, not comparable",
+     "url": "https://github.com/OpenDriveLab/UniVLA/issues/26",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "OpenDriveLab/UniVLA issue #7: LIBERO-Spatial fine-tune with total batch 4 (authors use 128) scored below 5%; maintainer could not reproduce the user's curve either; recipe deviates, not comparable",
+     "url": "https://github.com/OpenDriveLab/UniVLA/issues/7",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "OpenDriveLab/UniVLA issue #54 (open): question about latent-action token selection between training and evaluation; maintainer says the impact is negligible",
+     "url": "https://github.com/OpenDriveLab/UniVLA/issues/54",
+     "role": "adjacent"
+    }
+   ],
+   "last_checked": "2026-12-06",
+   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+   "checks": {
+    "task_match": "Not applicable: no comparable attempt found. The adjacent runs use the same LIBERO-Spatial suite but a different training batch setup.",
+    "setup": "Adjacent runs used 1-2 GPUs with total batch sizes far below the authors' 128; no evaluation of the released checkpoints with measured scores was found.",
+    "author_overlap": "Not applicable: the issue reporters are unaffiliated; maintainer replies are claim-side, not evidence."
    }
   }
  ]
