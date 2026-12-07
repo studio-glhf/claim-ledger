@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "claims": [
   {
    "id": "CL-0001",
@@ -608,6 +608,59 @@
     "task_match": "Not applicable: no comparable attempt found. The adjacent runs use the same LIBERO-Spatial suite but a different training batch setup.",
     "setup": "Adjacent runs used 1-2 GPUs with total batch sizes far below the authors' 128; no evaluation of the released checkpoints with measured scores was found.",
     "author_overlap": "Not applicable: the issue reporters are unaffiliated; maintainer replies are claim-side, not evidence."
+   }
+  },
+  {
+   "id": "CL-0016",
+   "title": "VLA-JEPA reports 97.2% average success on LIBERO",
+   "claim": "The VLA-JEPA project page and paper (arXiv:2602.10098) report 97.2% average success across the four LIBERO suites (Spatial 96.2, Object 99.6, Goal 97.2, LIBERO-10 95.8), from a released checkpoint (VLA-JEPA-LIBERO) evaluated with the authors' own code.",
+   "method": "VLA-JEPA",
+   "benchmark": "LIBERO",
+   "source": {
+    "label": "VLA-JEPA project page, LIBERO results table",
+    "url": "https://ginwind.github.io/VLA-JEPA/"
+   },
+   "paper": "https://arxiv.org/abs/2602.10098",
+   "status": "partially_replicated",
+   "summary": "One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-reported figure and the episode count was not stated. The same evaluator retrained the model following the paper's configuration and got around 95.7%, and said the gap appeared when reproducing the pretraining stage from scratch; fine-tuning from the released pretrain checkpoint came close to the paper result. Issue #25 reports that a 30k-step fine-tune from the released pretrain checkpoint scored 68.7 versus 79.5 on LIBERO-Plus (a different benchmark); the authors replied that the released training code differed slightly from the code that produced the checkpoint and said they have fixed it. Issue #16 reports 70-80% from the released checkpoint in a partial log (30 of 41 episodes) with no resolution in the thread, so it is adjacent: setup details are not given. A second source tests a converted artifact on one suite: the allenai vla-evaluation-harness measured lerobot/VLA-JEPA-LIBERO on LIBERO-Long at 96.0% (100 episodes, seed 7) and the LeRobot docs list 96 successes of 100 on that suite, but the same docs table shows 93.0% in its rate column, which does not match 96 of 100, and its overall 96.5% does not match its own success counts (387 of 400 is 96.75%). Because that table is internally inconsistent and the checkpoint is a LeRobot conversion, it is adjacent and not compared against the 95.8% Long claim here. Status is tentative: one measured overall result that is close to the claim, plus an unresolved retraining gap.",
+   "evidence": [
+    {
+     "type": "issue",
+     "label": "ginwind/VLA-JEPA issue #21: released LIBERO checkpoint evaluated at about 96.6% vs 97.2% reported; independent retrain about 95.7%; gap in pretraining reproduction; episode count not stated",
+     "url": "https://github.com/ginwind/VLA-JEPA/issues/21",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "issue",
+     "label": "ginwind/VLA-JEPA issue #25: 30k fine-tune scored 68.7 vs 79.5 on LIBERO-Plus (different benchmark); authors say the released training code differed from the one used for the checkpoint and was fixed",
+     "url": "https://github.com/ginwind/VLA-JEPA/issues/25",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "ginwind/VLA-JEPA issue #16: released checkpoint reported at 70-80% in a partial log; setup not given, unresolved",
+     "url": "https://github.com/ginwind/VLA-JEPA/issues/16",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness: LeRobot-converted VLA-JEPA-LIBERO checkpoint scored 96.0% on LIBERO-10 only (100 episodes); single suite, converted artifact",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+     "role": "adjacent"
+    },
+    {
+     "type": "docs",
+     "label": "LeRobot VLA-JEPA docs: expected-results table lists 96 successes of 100 on libero_10 beside 93.0%; rates and counts are inconsistent",
+     "url": "https://huggingface.co/docs/lerobot/en/vla_jepa",
+     "role": "adjacent"
+    }
+   ],
+   "last_checked": "2026-12-07",
+   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+   "checks": {
+    "task_match": "Issue #21 used the released LIBERO checkpoint with the authors' code on the four LIBERO suites; the allenai run covers LIBERO-10 only through the LeRobot conversion.",
+    "setup": "Issue #21 reports hardware as 8x H20 for the retrain; episode counts and seeds for the 96.6% evaluation were not stated. The allenai run used 10 tasks x 10 episodes, seed 7.",
+    "author_overlap": "None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors' replies are claim-side."
    }
   }
  ]

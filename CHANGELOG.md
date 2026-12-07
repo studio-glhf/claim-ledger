@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+- Added CL-0016 (VLA-JEPA LIBERO, partially_replicated, tentative): project page reports 97.2% average; an independent evaluation of the released checkpoint reported about 96.6% and a retrain about 95.7%. The LeRobot docs table (96 successes of 100 beside 93.0% on LIBERO-10) is internally inconsistent, so the allenai 96% Long result is listed as adjacent and no 96 vs 93 comparison is made. Sixth sweep entry.
+
+
 ## 2026-12-06
 - Added CL-0015 (UniVLA LIBERO, untested): paper and README report 95.2% average; no comparable independent evaluation found (searched the issue tracker and the allenai harness reports). Adjacent issues #26, #7 and #54 listed with their limits. Fifth entry from the awesome-list paper sweep.
 

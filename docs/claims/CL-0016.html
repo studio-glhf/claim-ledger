@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0016: VLA-JEPA reports 97.2% average success on LIBERO | Claim Ledger</title>
+<meta name="description" content="One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0016: VLA-JEPA reports 97.2% average success on LIBERO">
+<meta property="og:description" content="One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VLA-JEPA reports 97.2% average success on LIBERO", "description": "One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-report", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0016</p>
+  <article class="card" id="CL-0016">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0016 &middot; VLA-JEPA &middot; LIBERO</div>
+    <h1 class="claim-title">VLA-JEPA reports 97.2% average success on LIBERO</h1>
+    <p class="claim"><b>Claim:</b> The VLA-JEPA project page and paper (arXiv:2602.10098) report 97.2% average success across the four LIBERO suites (Spatial 96.2, Object 99.6, Goal 97.2, LIBERO-10 95.8), from a released checkpoint (VLA-JEPA-LIBERO) evaluated with the authors&#x27; own code. <a href="https://ginwind.github.io/VLA-JEPA/" rel="noopener">(VLA-JEPA project page, LIBERO results table)</a></p>
+    <p class="claim"><b>What independent attempts found:</b> One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-reported figure and the episode count was not stated. The same evaluator retrained the model following the paper&#x27;s configuration and got around 95.7%, and said the gap appeared when reproducing the pretraining stage from scratch; fine-tuning from the released pretrain checkpoint came close to the paper result. Issue #25 reports that a 30k-step fine-tune from the released pretrain checkpoint scored 68.7 versus 79.5 on LIBERO-Plus (a different benchmark); the authors replied that the released training code differed slightly from the code that produced the checkpoint and said they have fixed it. Issue #16 reports 70-80% from the released checkpoint in a partial log (30 of 41 episodes) with no resolution in the thread, so it is adjacent: setup details are not given. A second source tests a converted artifact on one suite: the allenai vla-evaluation-harness measured lerobot/VLA-JEPA-LIBERO on LIBERO-Long at 96.0% (100 episodes, seed 7) and the LeRobot docs list 96 successes of 100 on that suite, but the same docs table shows 93.0% in its rate column, which does not match 96 of 100, and its overall 96.5% does not match its own success counts (387 of 400 is 96.75%). Because that table is internally inconsistent and the checkpoint is a LeRobot conversion, it is adjacent and not compared against the 95.8% Long claim here. Status is tentative: one measured overall result that is close to the claim, plus an unresolved retraining gap.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/ginwind/VLA-JEPA/issues/21" rel="noopener">ginwind/VLA-JEPA issue #21: released LIBERO checkpoint evaluated at about 96.6% vs 97.2% reported; independent retrain about 95.7%; gap in pretraining reproduction; episode count not stated</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/ginwind/VLA-JEPA/issues/25" rel="noopener">ginwind/VLA-JEPA issue #25: 30k fine-tune scored 68.7 vs 79.5 on LIBERO-Plus (different benchmark); authors say the released training code differed from the one used for the checkpoint and was fixed</a></li>
+    <li><a href="https://github.com/ginwind/VLA-JEPA/issues/16" rel="noopener">ginwind/VLA-JEPA issue #16: released checkpoint reported at 70-80% in a partial log; setup not given, unresolved</a></li>
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md" rel="noopener">allenai/vla-evaluation-harness: LeRobot-converted VLA-JEPA-LIBERO checkpoint scored 96.0% on LIBERO-10 only (100 episodes); single suite, converted artifact</a></li>
+    <li><a href="https://huggingface.co/docs/lerobot/en/vla_jepa" rel="noopener">LeRobot VLA-JEPA docs: expected-results table lists 96 successes of 100 on libero_10 beside 93.0%; rates and counts are inconsistent</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Issue #21 used the released LIBERO checkpoint with the authors&#x27; code on the four LIBERO suites; the allenai run covers LIBERO-10 only through the LeRobot conversion.</li>
+    <li><b>Setup:</b> Issue #21 reports hardware as 8x H20 for the retrain; episode counts and seeds for the 96.6% evaluation were not stated. The allenai run used 10 tasks x 10 episodes, seed 7.</li>
+    <li><b>Author overlap:</b> None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors&#x27; replies are claim-side.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0016](https://studio-glhf.github.io/claim-ledger/badges/CL-0016.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html)</code>
+    <p class="meta">Last checked 2026-12-07. Claim Ledger agent, reviewed against the cited pages.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

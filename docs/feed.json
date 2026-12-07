@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0016",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html",
+   "title": "[partial] VLA-JEPA reports 97.2% average success on LIBERO",
+   "content_text": "One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-reported figure and the episode count was not stated. The same evaluator retrained the model following the paper's configuration and got around 95.7%, and said the gap appeared when reproducing the pretraining stage from scratch; fine-tuning from the released pretrain checkpoint came close to the paper result. Issue #25 reports that a 30k-step fine-tune from the released pretrain checkpoint scored 68.7 versus 79.5 on LIBERO-Plus (a different benchmark); the authors replied that the released training code differed slightly from the code that produced the checkpoint and said they have fixed it. Issue #16 reports 70-80% from the released checkpoint in a partial log (30 of 41 episodes) with no resolution in the thread, so it is adjacent: setup details are not given. A second source tests a converted artifact on one suite: the allenai vla-evaluation-harness measured lerobot/VLA-JEPA-LIBERO on LIBERO-Long at 96.0% (100 episodes, seed 7) and the LeRobot docs list 96 successes of 100 on that suite, but the same docs table shows 93.0% in its rate column, which does not match 96 of 100, and its overall 96.5% does not match its own success counts (387 of 400 is 96.75%). Because that table is internally inconsistent and the checkpoint is a LeRobot conversion, it is adjacent and not compared against the 95.8% Long claim here. Status is tentative: one measured overall result that is close to the claim, plus an unresolved retraining gap.",
+   "date_modified": "2026-12-07T00:00:00Z"
+  },
+  {
    "id": "CL-0015",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html",
    "title": "[untested] UniVLA reports 95.2% average success on LIBERO",
