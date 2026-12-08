@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "claims": [
   {
    "id": "CL-0001",
@@ -210,7 +210,9 @@
     "task_match": "No attempt found on the same three-setup comparison; SIMPLER uses different tasks.",
     "setup": "Released checkpoints were run in simulation only.",
     "author_overlap": "SIMPLER shares authors with Octo, so it is not independent."
-   }
+   },
+   "collection": "landmark",
+   "landmark_note": "Octo's zero-shot edge over RT-1-X is widely cited from the authors' own rollouts on three setups; no independent rerun of that comparison exists, so treat the 29% gap as single-team evidence."
   },
   {
    "id": "CL-0006",
@@ -368,7 +370,9 @@
     "task_match": "Fine-tuning to a new task and robot is the claim's subject; both attempts are simulation setups, not the paper's real-robot targets.",
     "setup": "Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors' script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.",
     "author_overlap": "None identified: TU Darmstadt and the issue reporter are independent of the Octo authors."
-   }
+   },
+   "collection": "landmark",
+   "landmark_note": "Octo fine-tuning with small datasets is the recipe many later generalist policies inherit; independent attempts confirm the recipe works in simulation but not the paper's exact real-robot results, which is the distinction to carry when reusing it."
   },
   {
    "id": "CL-0010",
@@ -668,6 +672,194 @@
     "setup": "Issue #21 reports hardware as 8x H20 for the retrain; episode counts and seeds for the 96.6% evaluation were not stated. The allenai run used 10 tasks x 10 episodes, seed 7.",
     "author_overlap": "None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors' replies are claim-side."
    }
+  },
+  {
+   "id": "CL-0017",
+   "title": "FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10",
+   "claim": "The LeRobot policy docs at v0.6.0 report the released FastWAM checkpoint (ZibinDong/fastwam_libero_uncond_2cam224) at 94.0% success on LIBERO-10 over 500 episodes and a 96.4% average across the four LIBERO suites; the checkpoint's model card states 97.6% success on all LIBERO tasks. FastWAM (arXiv:2603.16666) is a world action model built on Wan2.2 with an action diffusion expert.",
+   "method": "FastWAM",
+   "benchmark": "LIBERO",
+   "source": {
+    "label": "LeRobot FastWAM policy docs at v0.6.0, LIBERO results table",
+    "url": "https://github.com/huggingface/lerobot/blob/v0.6.0/docs/source/policy_fastwam_README.md"
+   },
+   "paper": "https://arxiv.org/abs/2603.16666",
+   "status": "not_reproduced",
+   "summary": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its model-server bridge, and 0 of 20 with the documented lerobot-eval reproduction command. The checkpoint cannot load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: FastWAM scored 0% on LIBERO-10 (0/10 through the bridge; lerobot-eval v0.6.0 with the documented command scored 0/20); checkpoint cannot load without overriding its baked-in tokenizer_model_id; verdict 'upstream defect'",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "ZibinDong/fastwam_libero_uncond_2cam224 model card: 'Checkpoint trained and evaluated on LIBERO tasks: 97.6% SR on all tasks'; LeRobot-format release with Wan2.2 sidecar files",
+     "url": "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "FastWAM repo updates after the v0.6.0 port: scheduler shift default changed to 1.0 (set 5.0 for the original checkpoints), native LeRobot v3.0 support, new optional-IDM checkpoint reported at 95.8% on LIBERO-Long",
+     "url": "https://github.com/yuantianyuan01/FastWAM",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "Same checkpoint and same suite: allenai ran ZibinDong/fastwam_libero_uncond_2cam224 on LIBERO-10 with the LeRobot doc's own reproduction command.",
+    "setup": "lerobot-eval at the v0.6.0 pin, 0/20 with the documented command; bridge run 0/10 (10 tasks x 10 episodes, seed 7, one H100). The published number used 500 episodes per suite.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with the FastWAM authors (Tsinghua / Galaxea AI)."
+   },
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs, the LeRobot policy doc at v0.6.0 and the FastWAM repo"
+  },
+  {
+   "id": "CL-0018",
+   "title": "StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants",
+   "claim": "The StarVLA framework README reports, for Qwen3-VL-OFT as a single policy, 97.8% on LIBERO Spatial and a 96.6% four-suite average, and SimplerEnv WidowX Visual Matching averages of 58.6% (Qwen2.5-VL-FAST) to 65.3% (Qwen3-VL-GR00T) from the authors' shipped eval logs. StarVLA is a framework with pluggable backbones and action heads; there is no formal paper and results are published in the repo.",
+   "method": "StarVLA",
+   "benchmark": "LIBERO, SimplerEnv",
+   "source": {
+    "label": "StarVLA repo README results (branch starVLA)",
+    "url": "https://github.com/starVLA/starVLA"
+   },
+   "status": "partially_replicated",
+   "summary": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8% vs 42.7%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness StarVLA reproduction report: LIBERO Spatial 96.8% vs 97.8% (within CI); SimplerEnv WidowX 66.7% vs 65.3% (Qwen3-GR00T) and 64.6% vs 58.6% (Q2.5-FAST); Qwen3-OFT on SimplerEnv 20.8% vs 42.7%, gap traced to the environment",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/starvla.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same benchmarks and official checkpoints (StarVLA/Qwen3-VL-OFT-LIBERO-4in1, StarVLA/Qwen3VL-GR00T-Bridge-RT-1, StarVLA/Qwen-FAST-Bridge-RT-1).",
+    "setup": "LIBERO Spatial 10 tasks x 50 episodes; SimplerEnv 4 tasks x 24 episodes with the reference adaptive ensemble (horizon 7, alpha 0.1); reported SimplerEnv numbers come from the authors' shipped eval logs.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with the StarVLA authors."
+   },
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the StarVLA repo"
+  },
+  {
+   "id": "CL-0019",
+   "title": "Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks",
+   "claim": "The Cosmos Policy paper (arXiv:2601.16163) reports 67.1% mean success over seeds 195-197 on 24 RoboCasa atomic tasks for the released nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint, a video-diffusion policy fine-tuned from Cosmos-Predict2-2B (50 demonstrations per task).",
+   "method": "Cosmos Policy",
+   "benchmark": "RoboCasa",
+   "source": {
+    "label": "Cosmos Policy paper (arXiv:2601.16163), RoboCasa results",
+    "url": "https://arxiv.org/abs/2601.16163"
+   },
+   "paper": "https://arxiv.org/abs/2601.16163",
+   "status": "replicated",
+   "summary": "The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), within the 95% CI (about +/-2.7 pp) of the reported 67.1% three-seed mean. Documented deviations: per-episode initial states unseeded where upstream seeds them deterministically, RoboCasa v0.2 on robosuite 1.5.0 instead of the upstream pre-v0.2 pin on 1.5.1, default controller config, and 19 episodes lost to an EGL error excluded. The run covers one seed against the paper's three-seed mean.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness Cosmos Policy reproduction report: 66.2% pooled (task mean 66.3%) vs 67.1% reported, within the 95% CI",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/cosmos_policy.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same 24 RoboCasa atomic tasks and the official nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint.",
+    "setup": "50 episodes per task, seed 195 only (paper averages seeds 195-197); simulator and controller deviations documented in the report.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with NVIDIA."
+   },
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
+  },
+  {
+   "id": "CL-0020",
+   "title": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
+   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels: at delay d = 0..4 soft RTC scores about 0.922, 0.896, 0.847, 0.743, 0.612 against naive chunking's 0.916, 0.754, 0.709, 0.585, 0.490 (12-level averages, official checkpoints and eval code).",
+   "method": "Real-Time Chunking (RTC)",
+   "benchmark": "Kinetix",
+   "source": {
+    "label": "RTC paper (arXiv:2506.07339), Fig. 5",
+    "url": "https://arxiv.org/abs/2506.07339"
+   },
+   "paper": "https://arxiv.org/abs/2506.07339",
+   "status": "replicated",
+   "summary": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). It then matched its own sync harness to that reference on 17 of 20 pre-registered criteria and its live 10 Hz wall-clock-latency harness likewise, showing the paper's sync protocol and live deployment agree. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; independent sync and live harnesses match within 0.89 pp on pre-registered criteria; trampoline floating-point bistability documented",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/rtc.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same 12 Kinetix levels, methods (naive, RTC soft/hard, BID) and official checkpoints (bc/31, bc/7).",
+    "setup": "Harness pins Kinetix v3.0.0 vs the paper's cf7453e (different success reading, handled via a matched reference run), f32 physics dots; live mode at 10 Hz; RNG streams differ, so trajectories match only statistically.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with Physical Intelligence."
+   },
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
+  },
+  {
+   "id": "CL-0021",
+   "title": "DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX",
+   "claim": "Dexbotic's DB-CogACT, a CogACT 7B fine-tune on the DexboticVLM stack (arXiv:2510.23511), reports a 94.9% four-suite LIBERO average (Spatial 93.8, Object 97.8, Goal 96.2, Long 91.8), a 4.06 average chain length on CALVIN ABC->D and 69.5% on SimplerEnv WidowX Visual Matching, with a separate official checkpoint per benchmark.",
+   "method": "DB-CogACT",
+   "benchmark": "LIBERO, CALVIN, SimplerEnv",
+   "source": {
+    "label": "Dexbotic repo and released checkpoint cards",
+    "url": "https://github.com/Dexmal/dexbotic"
+   },
+   "paper": "https://arxiv.org/abs/2510.23511",
+   "status": "partially_replicated",
+   "summary": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp, 4 tasks x 24 episodes; per-task reported scores are not published). Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness Dexbotic reproduction report: LIBERO 94.7% vs 94.9% and CALVIN 4.02 vs 4.06 reproduced; SimplerEnv WidowX 63.5% vs 69.5% reported",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/dexbotic.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same benchmarks and the official per-benchmark Dexmal checkpoints (libero-db-cogact, calvin-db-cogact, simpler-db-cogact).",
+    "setup": "LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with Dexmal."
+   },
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the Dexbotic repo"
+  },
+  {
+   "id": "CL-0022",
+   "title": "RT-1 performs over 700 instructions at 97% success on real robots",
+   "claim": "The RT-1 paper (arXiv:2212.06817) reports that RT-1 performs more than 700 instructions at 97% success on Google's EDR robot fleet, and generalizes to new tasks, distractors and backgrounds 25%, 36% and 18% better than the next best baseline. Code and checkpoints were later released in google-research/robotics_transformer.",
+   "method": "RT-1",
+   "benchmark": "Google EDR real-robot task suite",
+   "source": {
+    "label": "RT-1 paper (arXiv:2212.06817)",
+    "url": "https://arxiv.org/abs/2212.06817"
+   },
+   "paper": "https://arxiv.org/abs/2212.06817",
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "RT-1 anchors the modern VLA line, but its headline number has never had a comparable independent rerun: reproducing it needs Google's robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.",
+   "summary": "No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim is bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "google-research/robotics_transformer: released RT-1 inference code and checkpoints; no independent evaluation of the real-robot task set",
+     "url": "https://github.com/google-research/robotics_transformer",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "SIMPLER (arXiv:2405.05941): real-to-sim evaluation of RT-1 checkpoints; shares Google co-authors with RT-1 and tests sim proxies, not the real 700-instruction claim",
+     "url": "https://arxiv.org/abs/2405.05941",
+     "role": "adjacent"
+    }
+   ],
+   "last_checked": "2026-12-09",
+   "checked_by": "Claim Ledger agent, reviewed against the RT-1 paper, the released repo and SIMPLER"
   }
  ],
  "collections": {

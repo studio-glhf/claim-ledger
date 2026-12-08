@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0017: FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10 | Claim Ledger</title>
+<meta name="description" content="An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0017: FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10">
+<meta property="og:description" content="An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10", "description": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its model-server bridge, and 0 of 20 with the docu", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0017</p>
+  <article class="card" id="CL-0017">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> CL-0017 &middot; FastWAM &middot; LIBERO</div>
+    <h1 class="claim-title">FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10</h1>
+    <p class="claim"><b>Claim:</b> The LeRobot policy docs at v0.6.0 report the released FastWAM checkpoint (ZibinDong/fastwam_libero_uncond_2cam224) at 94.0% success on LIBERO-10 over 500 episodes and a 96.4% average across the four LIBERO suites; the checkpoint&#x27;s model card states 97.6% success on all LIBERO tasks. FastWAM (arXiv:2603.16666) is a world action model built on Wan2.2 with an action diffusion expert. <a href="https://github.com/huggingface/lerobot/blob/v0.6.0/docs/source/policy_fastwam_README.md" rel="noopener">(LeRobot FastWAM policy docs at v0.6.0, LIBERO results table)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its model-server bridge, and 0 of 20 with the documented lerobot-eval reproduction command. The checkpoint cannot load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints&#x27; setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md" rel="noopener">allenai/vla-evaluation-harness LeRobot reproduction report: FastWAM scored 0% on LIBERO-10 (0/10 through the bridge; lerobot-eval v0.6.0 with the documented command scored 0/20); checkpoint cannot load without overriding its baked-in tokenizer_model_id; verdict &#x27;upstream defect&#x27;</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224" rel="noopener">ZibinDong/fastwam_libero_uncond_2cam224 model card: &#x27;Checkpoint trained and evaluated on LIBERO tasks: 97.6% SR on all tasks&#x27;; LeRobot-format release with Wan2.2 sidecar files</a></li>
+    <li><a href="https://github.com/yuantianyuan01/FastWAM" rel="noopener">FastWAM repo updates after the v0.6.0 port: scheduler shift default changed to 1.0 (set 5.0 for the original checkpoints), native LeRobot v3.0 support, new optional-IDM checkpoint reported at 95.8% on LIBERO-Long</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same checkpoint and same suite: allenai ran ZibinDong/fastwam_libero_uncond_2cam224 on LIBERO-10 with the LeRobot doc&#x27;s own reproduction command.</li>
+    <li><b>Setup:</b> lerobot-eval at the v0.6.0 pin, 0/20 with the documented command; bridge run 0/10 (10 tasks x 10 episodes, seed 7, one H100). The published number used 500 episodes per suite.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with the FastWAM authors (Tsinghua / Galaxea AI).</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0017](https://studio-glhf.github.io/claim-ledger/badges/CL-0017.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html)</code>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the allenai harness reproduction docs, the LeRobot policy doc at v0.6.0 and the FastWAM repo.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

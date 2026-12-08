@@ -26,6 +26,12 @@
 - [CL-0014: X-VLA reports 98.1% average success on LIBERO](https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html): Replicated
 - [CL-0015: UniVLA reports 95.2% average success on LIBERO](https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html): Untested
 - [CL-0016: VLA-JEPA reports 97.2% average success on LIBERO](https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html): Partially replicated
+- [CL-0017: FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10](https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html): Not reproduced
+- [CL-0018: StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants](https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html): Partially replicated
+- [CL-0019: Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks](https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html): Replicated
+- [CL-0020: Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels](https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html): Replicated
+- [CL-0021: DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX](https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html): Partially replicated
+- [CL-0022: RT-1 performs over 700 instructions at 97% success on real robots](https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html): Untested
 
 ## Corrections
 

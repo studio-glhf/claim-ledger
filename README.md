@@ -30,6 +30,12 @@ The ledger currently tracks reproduction status for these robot-learning and vis
 - **CL-0014** (X-VLA (soft-prompt VLA, 0.9B), LIBERO): X-VLA reports 98.1% average success on LIBERO — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0014.html)
 - **CL-0015** (UniVLA, LIBERO): UniVLA reports 95.2% average success on LIBERO — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0015.html)
 - **CL-0016** (VLA-JEPA, LIBERO): VLA-JEPA reports 97.2% average success on LIBERO — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html)
+- **CL-0017** (FastWAM, LIBERO): FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10 — not reproduced. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html)
+- **CL-0018** (StarVLA, LIBERO, SimplerEnv): StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html)
+- **CL-0019** (Cosmos Policy, RoboCasa): Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html)
+- **CL-0020** (Real-Time Chunking (RTC), Kinetix): Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html)
+- **CL-0021** (DB-CogACT, LIBERO, CALVIN, SimplerEnv): DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html)
+- **CL-0022** (RT-1, Google EDR real-robot task suite): RT-1 performs over 700 instructions at 97% success on real robots — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html)
 <!-- claims-list:end -->
 
 Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.

@@ -5,6 +5,48 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0017",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0017.html",
+   "title": "[not reproduced] FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10",
+   "content_text": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its model-server bridge, and 0 of 20 with the documented lerobot-eval reproduction command. The checkpoint cannot load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "CL-0018",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html",
+   "title": "[partial] StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants",
+   "content_text": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8% vs 42.7%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "CL-0019",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html",
+   "title": "[replicated] Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks",
+   "content_text": "The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), within the 95% CI (about +/-2.7 pp) of the reported 67.1% three-seed mean. Documented deviations: per-episode initial states unseeded where upstream seeds them deterministically, RoboCasa v0.2 on robosuite 1.5.0 instead of the upstream pre-v0.2 pin on 1.5.1, default controller config, and 19 episodes lost to an EGL error excluded. The run covers one seed against the paper's three-seed mean.",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "CL-0020",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html",
+   "title": "[replicated] Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
+   "content_text": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). It then matched its own sync harness to that reference on 17 of 20 pre-registered criteria and its live 10 Hz wall-clock-latency harness likewise, showing the paper's sync protocol and live deployment agree. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "CL-0021",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html",
+   "title": "[partial] DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX",
+   "content_text": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp, 4 tasks x 24 episodes; per-task reported scores are not published). Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
+   "id": "CL-0022",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html",
+   "title": "[untested] RT-1 performs over 700 instructions at 97% success on real robots",
+   "content_text": "No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim is bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
+   "date_modified": "2026-12-09T00:00:00Z"
+  },
+  {
    "id": "CL-0016",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0016.html",
    "title": "[partial] VLA-JEPA reports 97.2% average success on LIBERO",

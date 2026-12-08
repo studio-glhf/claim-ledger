@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09
+- Batch of six entries from the allenai vla-evaluation-harness reproduction docs and the landmark rotation: CL-0017 (FastWAM LeRobot checkpoint on LIBERO-10, not_reproduced: the harness scored the released checkpoint 0/20 with the documented lerobot-eval command at the v0.6.0 pin, an upstream tokenizer defect), CL-0018 (StarVLA LIBERO/SimplerEnv, partially_replicated: three of four variant-benchmark pairs reproduced, Qwen3-OFT on SimplerEnv 20.8% vs 42.7% traced to the environment), CL-0019 (Cosmos Policy RoboCasa, replicated within CI), CL-0020 (Real-Time Chunking on Kinetix, replicated: official eval matched Fig. 5 and live-vs-sync validated), CL-0021 (DB-CogACT, partially_replicated: LIBERO and CALVIN reproduced, SimplerEnv about 6 pp under), CL-0022 (RT-1, untested, added to the Landmark collection). CL-0005 and CL-0009 (Octo) also tagged Landmark. Counts: 22 entries, 18 independently tested, 4 untested.
+
 ## 2026-12-08 (update)
 - Landmark collection is now shareable: static page claims/landmark.html (in the sitemap, linked from the homepage) and the homepage filter accepts ?collection=landmark. Reworded the CL-0007 note to stay within the tested Push-T harness and the CL-0008 note to say no comparable independent rerun was found.
 

@@ -19,10 +19,10 @@
 <main class="wrap">
   <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0009</p>
   <article class="card" id="CL-0009">
-    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0009 &middot; Octo (Octo-Small / Octo-Base) &middot; Fine-tuning to new setups (paper: real-robot targets)</div>
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0009 &middot; Octo (Octo-Small / Octo-Base) &middot; Fine-tuning to new setups (paper: real-robot targets)</div>
     <h1 class="claim-title">Octo fine-tunes to new robot setups with small target datasets</h1>
     <p class="claim"><b>Claim:</b> Octo can be adapted to new robot setups, sensory inputs and action spaces by adding adapters and fine-tuning with a small target-domain dataset (about 100 demonstrations per setup in the paper&#x27;s experiments) and an accessible compute budget (Octo paper, Section III-C). <a href="https://arxiv.org/abs/2405.12213" rel="noopener">(Octo paper (arXiv:2405.12213), fine-tuning claim and experiments)</a></p>
-    
+    <p class="claim"><b>Why this landmark matters:</b> Octo fine-tuning with small datasets is the recipe many later generalist policies inherit; independent attempts confirm the recipe works in simulation but not the paper&#x27;s exact real-robot results, which is the distinction to carry when reusing it.</p>
     <p class="claim"><b>What independent attempts found:</b> Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master&#x27;s thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Franka Panda using the authors&#x27; released script and default hyperparameters: with 200 demonstrations of a pick-cube task, success rose from 20% at the first checkpoint to over 90% after about 10k steps and reached 100% at 100k steps (50 rollouts per checkpoint). A separate user&#x27;s custom-sim fine-tune (octo-models/octo issue #157) reached 60% success with language goals but 0% with image goals. Both attempts are single runs in simulation on different robots than the paper&#x27;s real-robot fine-tuning setups, so they support the recipe working, not the paper&#x27;s exact results.</p>
     <h2 class="evh">Independent attempts</h2>
   <ul class="ev">

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0019: Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0019: Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks">
+<meta property="og:description" content="The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks", "description": "The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), w", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0019</p>
+  <article class="card" id="CL-0019">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0019 &middot; Cosmos Policy &middot; RoboCasa</div>
+    <h1 class="claim-title">Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks</h1>
+    <p class="claim"><b>Claim:</b> The Cosmos Policy paper (arXiv:2601.16163) reports 67.1% mean success over seeds 195-197 on 24 RoboCasa atomic tasks for the released nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint, a video-diffusion policy fine-tuned from Cosmos-Predict2-2B (50 demonstrations per task). <a href="https://arxiv.org/abs/2601.16163" rel="noopener">(Cosmos Policy paper (arXiv:2601.16163), RoboCasa results)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), within the 95% CI (about +/-2.7 pp) of the reported 67.1% three-seed mean. Documented deviations: per-episode initial states unseeded where upstream seeds them deterministically, RoboCasa v0.2 on robosuite 1.5.0 instead of the upstream pre-v0.2 pin on 1.5.1, default controller config, and 19 episodes lost to an EGL error excluded. The run covers one seed against the paper&#x27;s three-seed mean.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/cosmos_policy.md" rel="noopener">allenai/vla-evaluation-harness Cosmos Policy reproduction report: 66.2% pooled (task mean 66.3%) vs 67.1% reported, within the 95% CI</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same 24 RoboCasa atomic tasks and the official nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint.</li>
+    <li><b>Setup:</b> 50 episodes per task, seed 195 only (paper averages seeds 195-197); simulator and controller deviations documented in the report.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with NVIDIA.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0019](https://studio-glhf.github.io/claim-ledger/badges/CL-0019.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0019.html)</code>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

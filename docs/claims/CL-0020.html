@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0020: Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0020: Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels">
+<meta property="og:description" content="The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels", "description": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0020</p>
+  <article class="card" id="CL-0020">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0020 &middot; Real-Time Chunking (RTC) &middot; Kinetix</div>
+    <h1 class="claim-title">Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels</h1>
+    <p class="claim"><b>Claim:</b> The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels: at delay d = 0..4 soft RTC scores about 0.922, 0.896, 0.847, 0.743, 0.612 against naive chunking&#x27;s 0.916, 0.754, 0.709, 0.585, 0.490 (12-level averages, official checkpoints and eval code). <a href="https://arxiv.org/abs/2506.07339" rel="noopener">(RTC paper (arXiv:2506.07339), Fig. 5)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). It then matched its own sync harness to that reference on 17 of 20 pre-registered criteria and its live 10 Hz wall-clock-latency harness likewise, showing the paper&#x27;s sync protocol and live deployment agree. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/rtc.md" rel="noopener">allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; independent sync and live harnesses match within 0.89 pp on pre-registered criteria; trampoline floating-point bistability documented</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same 12 Kinetix levels, methods (naive, RTC soft/hard, BID) and official checkpoints (bc/31, bc/7).</li>
+    <li><b>Setup:</b> Harness pins Kinetix v3.0.0 vs the paper&#x27;s cf7453e (different success reading, handled via a matched reference run), f32 physics dots; live mode at 10 Hz; RNG streams differ, so trajectories match only statistically.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with Physical Intelligence.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0020](https://studio-glhf.github.io/claim-ledger/badges/CL-0020.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0020.html)</code>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

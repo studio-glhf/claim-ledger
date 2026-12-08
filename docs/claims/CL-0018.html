@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0018: StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI),...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0018: StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants">
+<meta property="og:description" content="The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI),...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants", "description": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0018</p>
+  <article class="card" id="CL-0018">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0018 &middot; StarVLA &middot; LIBERO, SimplerEnv</div>
+    <h1 class="claim-title">StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants</h1>
+    <p class="claim"><b>Claim:</b> The StarVLA framework README reports, for Qwen3-VL-OFT as a single policy, 97.8% on LIBERO Spatial and a 96.6% four-suite average, and SimplerEnv WidowX Visual Matching averages of 58.6% (Qwen2.5-VL-FAST) to 65.3% (Qwen3-VL-GR00T) from the authors&#x27; shipped eval logs. StarVLA is a framework with pluggable backbones and action heads; there is no formal paper and results are published in the repo. <a href="https://github.com/starVLA/starVLA" rel="noopener">(StarVLA repo README results (branch starVLA))</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8% vs 42.7%; re-running the authors&#x27; own eval logic in allenai&#x27;s environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/starvla.md" rel="noopener">allenai/vla-evaluation-harness StarVLA reproduction report: LIBERO Spatial 96.8% vs 97.8% (within CI); SimplerEnv WidowX 66.7% vs 65.3% (Qwen3-GR00T) and 64.6% vs 58.6% (Q2.5-FAST); Qwen3-OFT on SimplerEnv 20.8% vs 42.7%, gap traced to the environment</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same benchmarks and official checkpoints (StarVLA/Qwen3-VL-OFT-LIBERO-4in1, StarVLA/Qwen3VL-GR00T-Bridge-RT-1, StarVLA/Qwen-FAST-Bridge-RT-1).</li>
+    <li><b>Setup:</b> LIBERO Spatial 10 tasks x 50 episodes; SimplerEnv 4 tasks x 24 episodes with the reference adaptive ensemble (horizon 7, alpha 0.1); reported SimplerEnv numbers come from the authors&#x27; shipped eval logs.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with the StarVLA authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0018](https://studio-glhf.github.io/claim-ledger/badges/CL-0018.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0018.html)</code>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the allenai harness reproduction docs and the StarVLA repo.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

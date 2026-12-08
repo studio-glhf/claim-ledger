@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0021: DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC-&gt;D and 69.5% on SimplerEnv WidowX | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching)...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0021: DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC-&gt;D and 69.5% on SimplerEnv WidowX">
+<meta property="og:description" content="The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching)...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX", "description": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequenc", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0021</p>
+  <article class="card" id="CL-0021">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0021 &middot; DB-CogACT &middot; LIBERO, CALVIN, SimplerEnv</div>
+    <h1 class="claim-title">DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC-&gt;D and 69.5% on SimplerEnv WidowX</h1>
+    <p class="claim"><b>Claim:</b> Dexbotic&#x27;s DB-CogACT, a CogACT 7B fine-tune on the DexboticVLM stack (arXiv:2510.23511), reports a 94.9% four-suite LIBERO average (Spatial 93.8, Object 97.8, Goal 96.2, Long 91.8), a 4.06 average chain length on CALVIN ABC-&gt;D and 69.5% on SimplerEnv WidowX Visual Matching, with a separate official checkpoint per benchmark. <a href="https://github.com/Dexmal/dexbotic" rel="noopener">(Dexbotic repo and released checkpoint cards)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC-&gt;D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp, 4 tasks x 24 episodes; per-task reported scores are not published). Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model&#x27;s claims are tracked separately (CL-0013).</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/dexbotic.md" rel="noopener">allenai/vla-evaluation-harness Dexbotic reproduction report: LIBERO 94.7% vs 94.9% and CALVIN 4.02 vs 4.06 reproduced; SimplerEnv WidowX 63.5% vs 69.5% reported</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same benchmarks and the official per-benchmark Dexmal checkpoints (libero-db-cogact, calvin-db-cogact, simpler-db-cogact).</li>
+    <li><b>Setup:</b> LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with Dexmal.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0021](https://studio-glhf.github.io/claim-ledger/badges/CL-0021.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html)</code>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the allenai harness reproduction docs and the Dexbotic repo.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
