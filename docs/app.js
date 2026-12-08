@@ -24,7 +24,8 @@ function render(){
     list.append(card);
   }
 }
+const qp=new URLSearchParams(location.search).get("collection");if(qp==="landmark")document.getElementById("col").value="landmark";
 fetch("data.json").then(r=>r.json()).then(d=>{data=d.claims;collections=d.collections||{};document.getElementById("upd").textContent="Data updated "+d.updated+".";render()});
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("st").addEventListener("change",render);
-document.getElementById("col").addEventListener("change",render);
+document.getElementById("col").addEventListener("change",()=>{const v=document.getElementById("col").value;history.replaceState(null,"",v?"?collection="+v:location.pathname);render()});

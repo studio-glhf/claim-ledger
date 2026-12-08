@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landmark claims | Claim Ledger</title>
+<meta name="description" content="Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader.">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/landmark.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / landmark claims</p>
+  <h1 class="claim-title">Landmark claims</h1>
+  <p class="muted">Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader.</p>
+  <article class="card"><div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0006 &middot; ACT (Action Chunking with Transformers) &middot; ALOHA sim: Transfer Cube, Bimanual Insertion</div><h2><a href="CL-0006.html">ACT reaches 50% on sim Cube Transfer and 20% on sim Bimanual Insertion with human demonstrations</a></h2><p class="claim"><b>Why this landmark matters:</b> If you compare ACT numbers across codebases, check how each environment scores success first. The ported runs differ from the original in code and possibly in the success check, so a 20-point gap between implementations may be about scoring, not the method.</p></article>
+  <article class="card"><div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0007 &middot; Diffusion Policy (CNN, state-based) &middot; Push-T (simulation)</div><h2><a href="CL-0007.html">Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score</a></h2><p class="claim"><b>Why this landmark matters:</b> Within the Push-T harness tested here, a port that matched the original code to about a point (0.955 vs 0.957 average max overlap, same LeRobot harness) shows what a close, like-for-like check looks like. It does not cover other tasks or settings.</p></article>
+  <article class="card"><div class="meta"><span class="pill untested">Untested</span> CL-0008 &middot; RT-2 (PaLI-X-55B and PaLM-E-12B VLA) &middot; Google robot emergent-skill evaluation</div><h2><a href="CL-0008.html">RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)</a></h2><p class="claim"><b>Why this landmark matters:</b> Untested is not the same as wrong. No comparable independent rerun of RT-2&#x27;s headline number was found: its weights were not released and the evaluation ran on Google&#x27;s own robots and protocol, so it stands as single-team evidence. The closest outside measurement is adjacent context only.</p></article>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

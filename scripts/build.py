@@ -157,8 +157,40 @@ for c in items:
 x.append("</channel></rss>")
 open("docs/feed.xml", "w").write("".join(x))
 
+# Static Landmark collection page
+col = d.get("collections", {}).get("landmark", {})
+lm = [c for c in claims if c.get("collection") == "landmark"]
+lm_items = "\n".join(
+    f'  <article class="card"><div class="meta"><span class="pill {c["status"]}">{LABEL[c["status"]]}</span> {c["id"]} &middot; {esc(c["method"])} &middot; {esc(c["benchmark"])}</div>'
+    f'<h2><a href="{c["id"]}.html">{esc(c["title"])}</a></h2>'
+    f'<p class="claim"><b>Why this landmark matters:</b> {esc(c["landmark_note"])}</p></article>' for c in lm)
+open("docs/claims/landmark.html", "w").write(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landmark claims | Claim Ledger</title>
+<meta name="description" content="{esc(col.get("intro", ""))}">
+<link rel="canonical" href="{BASE}claims/landmark.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / landmark claims</p>
+  <h1 class="claim-title">Landmark claims</h1>
+  <p class="muted">{esc(col.get("intro", ""))}</p>
+{lm_items}
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
+""")
+
 # sitemap.xml
 urls = [(BASE, d["updated"]), (BASE + "claims/", d["updated"])]
+urls.append((BASE + "claims/landmark.html", d["updated"]))
 urls += [(f'{BASE}claims/{c["id"]}.html', c["last_checked"]) for c in claims]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

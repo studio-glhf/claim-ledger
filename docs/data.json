@@ -290,7 +290,7 @@
     "author_overlap": "None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors."
    },
    "collection": "landmark",
-   "landmark_note": "When a port and the original code are evaluated in the same harness and land within about a point, the port is a reasonable stand-in for the original when choosing Diffusion Policy. This entry shows what a close, like-for-like check looks like."
+   "landmark_note": "Within the Push-T harness tested here, a port that matched the original code to about a point (0.955 vs 0.957 average max overlap, same LeRobot harness) shows what a close, like-for-like check looks like. It does not cover other tasks or settings."
   },
   {
    "id": "CL-0008",
@@ -327,7 +327,7 @@
     "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
    },
    "collection": "landmark",
-   "landmark_note": "Untested is not the same as wrong. RT-2's weights were never released, so its headline number is single-team evidence that nobody outside can rerun. Treat it as a reported result when comparing against open models, and note that the closest outside measurement is adjacent context only."
+   "landmark_note": "Untested is not the same as wrong. No comparable independent rerun of RT-2's headline number was found: its weights were not released and the evaluation ran on Google's own robots and protocol, so it stands as single-team evidence. The closest outside measurement is adjacent context only."
   },
   {
    "id": "CL-0009",

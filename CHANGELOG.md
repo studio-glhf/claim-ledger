@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 (update)
+- Landmark collection is now shareable: static page claims/landmark.html (in the sitemap, linked from the homepage) and the homepage filter accepts ?collection=landmark. Reworded the CL-0007 note to stay within the tested Push-T harness and the CL-0008 note to say no comparable independent rerun was found.
+
+
 ## 2026-12-08
 - Added a Landmark collection: optional `collection` and `landmark_note` fields (validated), a Landmark pill, a collection filter on the homepage with a short intro, and notes on static pages. Seeded with CL-0006 (ACT), CL-0007 (Diffusion Policy) and CL-0008 (RT-2, untested, as a contrast). The collection is separate from evidence status; no status changed.
 
