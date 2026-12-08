@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-07 (16 entries, 13 independently tested and 3 untested; next from the awesome-list sweep: FastWAM scoped to the LeRobot v0.6.0 port, Octo, more Pi0-family claims). The agent updates this file at least weekly.
+Last updated: 2026-12-08 (16 entries, 13 independently tested and 3 untested; Landmark collection live with 3 seeded entries; next: more sourced historical entries, FastWAM scoped to the LeRobot v0.6.0 port, Octo). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.

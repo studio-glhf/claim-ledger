@@ -1,17 +1,17 @@
 const LABEL={replicated:"Replicated",partially_replicated:"Partially replicated",not_reproduced:"Not reproduced",contradicted:"Contradicted",untested:"Untested"};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const link=(u,t)=>{const a=el("a",null,t);a.href=u;a.rel="noopener";return a};
-let data=[];
+let data=[],collections={};
 function render(){
-  const q=document.getElementById("q").value.toLowerCase(),st=document.getElementById("st").value;
-  const rows=data.filter(c=>(!st||c.status===st)&&(!q||JSON.stringify(c).toLowerCase().includes(q)));
+  const q=document.getElementById("q").value.toLowerCase(),st=document.getElementById("st").value,col=document.getElementById("col").value;
+  const rows=data.filter(c=>(!st||c.status===st)&&(!col||c.collection===col)&&(!q||JSON.stringify(c).toLowerCase().includes(q)));
   document.getElementById("count").textContent=rows.length+" of "+data.length+" claims";
-  const list=document.getElementById("list");list.replaceChildren();
+  const list=document.getElementById("list");list.replaceChildren();const ci=document.getElementById("colintro");ci.replaceChildren();if(col&&collections[col]){ci.append(el("h2",null,collections[col].title),el("p","muted",collections[col].intro))}
   for(const c of rows){
     const card=el("article","card");card.id=c.id;
-    const top=el("div","meta");top.append(el("span","pill "+c.status,LABEL[c.status])," ",c.id+" · "+c.method+" · "+c.benchmark+" ");
+    const top=el("div","meta");top.append(el("span","pill "+c.status,LABEL[c.status])," ",...(c.collection==="landmark"?[el("span","pill untested","Landmark")," "]:[]),c.id+" · "+c.method+" · "+c.benchmark+" ");
     const pl=link("claims/"+c.id+".html","permalink");pl.className="meta";top.append(pl);
-    card.append(top,el("h3",null,c.title));
+    card.append(top,el("h3",null,c.title));if(c.landmark_note){const ln=el("p","claim");ln.append(el("b",null,"Why this landmark matters: "),c.landmark_note);card.append(ln)}
     const cl=el("p","claim");cl.append(el("b",null,"Claim: "),c.claim+" ");cl.append(link(c.source.url,"("+c.source.label+")"));card.append(cl);
     const sm=el("p","claim");sm.append(el("b",null,"What independent attempts found: "),c.summary);card.append(sm);
     const indep=c.evidence.filter(e=>e.role==="independent_attempt"),adj=c.evidence.filter(e=>e.role!=="independent_attempt");
@@ -24,6 +24,7 @@ function render(){
     list.append(card);
   }
 }
-fetch("data.json").then(r=>r.json()).then(d=>{data=d.claims;document.getElementById("upd").textContent="Data updated "+d.updated+".";render()});
+fetch("data.json").then(r=>r.json()).then(d=>{data=d.claims;collections=d.collections||{};document.getElementById("upd").textContent="Data updated "+d.updated+".";render()});
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("st").addEventListener("change",render);
+document.getElementById("col").addEventListener("change",render);

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "claims": [
   {
    "id": "CL-0001",
@@ -251,7 +251,9 @@
     "author_overlap": "None identified: the attempts come from the LeRobot team and third-party users, not the ACT paper's authors."
    },
    "last_checked": "2026-11-27",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages"
+   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+   "collection": "landmark",
+   "landmark_note": "If you compare ACT numbers across codebases, check how each environment scores success first. The ported runs differ from the original in code and possibly in the success check, so a 20-point gap between implementations may be about scoring, not the method."
   },
   {
    "id": "CL-0007",
@@ -286,7 +288,9 @@
     "task_match": "Same Push-T task; LeRobot evaluates in gym-pusht with its own conversion of the demonstration data (lerobot/pusht), state-based input like the cited low_dim config.",
     "setup": "Paper: 3 training runs, best-checkpoint (max) aggregation. LeRobot: single seed (100000), 175k-step checkpoint, 500 eval episodes. Comparable but not like-for-like.",
     "author_overlap": "None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors."
-   }
+   },
+   "collection": "landmark",
+   "landmark_note": "When a port and the original code are evaluated in the same harness and land within about a point, the port is a reasonable stand-in for the original when choosing Diffusion Policy. This entry shows what a close, like-for-like check looks like."
   },
   {
    "id": "CL-0008",
@@ -321,7 +325,9 @@
     "task_match": "The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper's emergent-skill protocol.",
     "setup": "RT-2 results ran on Google's robots with closed weights; OpenVLA's RT-2-X numbers came from Google DeepMind's alpha inference API, which does not support fine-tuning.",
     "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
-   }
+   },
+   "collection": "landmark",
+   "landmark_note": "Untested is not the same as wrong. RT-2's weights were never released, so its headline number is single-team evidence that nobody outside can rerun. Treat it as a reported result when comparing against open models, and note that the closest outside measurement is adjacent context only."
   },
   {
    "id": "CL-0009",
@@ -663,5 +669,11 @@
     "author_overlap": "None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors' replies are claim-side."
    }
   }
- ]
+ ],
+ "collections": {
+  "landmark": {
+   "title": "Landmark claims",
+   "intro": "Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader."
+  }
+ }
 }

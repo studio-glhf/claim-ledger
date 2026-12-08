@@ -13,6 +13,8 @@ for c in d["claims"]:
     if cid in ids: errs.append(f"{cid}: duplicate id")
     ids.add(cid)
     if c.get("status") not in STATUS: errs.append(f"{cid}: bad status")
+    if c.get("collection") not in (None, "landmark"): errs.append(f"{cid}: bad collection")
+    if c.get("collection") == "landmark" and not c.get("landmark_note"): errs.append(f"{cid}: landmark entries need landmark_note")
     ev = c.get("evidence", [])
     if not ev: errs.append(f"{cid}: no evidence")
     for e in ev + [c.get("source", {})]:

@@ -83,9 +83,10 @@ def claim_page(c):
 <main class="wrap">
   <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / {c["id"]}</p>
   <article class="card" id="{c["id"]}">
-    <div class="meta"><span class="pill {c["status"]}">{LABEL[c["status"]]}</span> {c["id"]} &middot; {esc(c["method"])} &middot; {esc(c["benchmark"])}</div>
+    <div class="meta"><span class="pill {c["status"]}">{LABEL[c["status"]]}</span> {'<span class="pill untested">Landmark</span> ' if c.get("collection")=="landmark" else ''}{c["id"]} &middot; {esc(c["method"])} &middot; {esc(c["benchmark"])}</div>
     <h1 class="claim-title">{esc(c["title"])}</h1>
     <p class="claim"><b>Claim:</b> {esc(c["claim"])} <a href="{esc(c["source"]["url"])}" rel="noopener">({esc(c["source"]["label"])})</a></p>
+    {('<p class="claim"><b>Why this landmark matters:</b> ' + esc(c["landmark_note"]) + '</p>') if c.get("landmark_note") else ''}
     <p class="claim"><b>What independent attempts found:</b> {esc(c["summary"])}</p>
     <h2 class="evh">Independent attempts</h2>
   {indep_html}
@@ -111,7 +112,7 @@ for c in claims:
 # Static index of claim pages (crawlable listing; also the noscript target)
 lis = "\n".join(
     f'    <li><span class="pill {c["status"]}">{LABEL[c["status"]]}</span> '
-    f'<a href="{c["id"]}.html">{c["id"]}: {esc(c["title"])}</a></li>' for c in claims)
+    f'<a href="{c["id"]}.html">{c["id"]}: {esc(c["title"])}</a>{" (landmark)" if c.get("collection")=="landmark" else ""}</li>' for c in claims)
 open("docs/claims/index.html", "w").write(f"""<!doctype html>
 <html lang="en">
 <head>
