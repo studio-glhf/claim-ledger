@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LeRobot reproduces Pi0.5 LIBERO results (97.5% average)", "description": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html", "dateModified": "2026-11-25", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LeRobot reproduces Pi0.5 LIBERO results (97.5% average)", "description": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
 </head>
 <body>
 <main class="wrap">
@@ -23,10 +23,11 @@
     <h1 class="claim-title">LeRobot reproduces Pi0.5 LIBERO results (97.5% average)</h1>
     <p class="claim"><b>Claim:</b> LeRobot&#x27;s lerobot/pi05_libero_finetuned checkpoint reproduces published Pi0.5 LIBERO performance: 97.0 Spatial, 99.0 Object, 98.0 Goal, 96.0 Long, 97.5 average, versus 96.85 average for OpenPI. <a href="https://huggingface.co/docs/lerobot/en/libero" rel="noopener">(LeRobot LIBERO docs, Reproducing published results)</a></p>
     
-    <p class="claim"><b>What independent attempts found:</b> One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. One evaluator on the same LeRobot harness is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers.</p>
+    <p class="claim"><b>What independent attempts found:</b> One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. One evaluator on the same LeRobot harness is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7, re-validated at the v0.6.0 pin) against the 99.0 in LeRobot&#x27;s docs; it does not cover the other three suites.</p>
     <h2 class="evh">Independent attempts</h2>
   <ul class="ev">
     <li><a href="https://github.com/huggingface/lerobot/issues/2114" rel="noopener">huggingface/lerobot issue #2114: 71.75% then 96.75% after documented n_action_steps=10</a></li>
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md" rel="noopener">allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0), 100 episodes seed 7, re-validated at the v0.6.0 pin; covers one suite only</a></li>
   </ul>
 
   <h2 class="evh">Task, setup and author-overlap notes</h2>
@@ -37,7 +38,7 @@
   </ul>
     <h2 class="evh">Embed this status badge</h2>
     <code>[![Claim Ledger CL-0002](https://studio-glhf.github.io/claim-ledger/badges/CL-0002.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html)</code>
-    <p class="meta">Last checked 2026-11-25. Claim Ledger agent, reviewed against the cited pages.</p>
+    <p class="meta">Last checked 2026-12-09. Claim Ledger agent, reviewed against the cited pages.</p>
   </article>
   <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
 </main>

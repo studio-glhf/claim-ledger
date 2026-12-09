@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (update)
+- Routed the allenai harness Pi0.5 result into CL-0002: lerobot/pi05_libero_finetuned measured 100/100 on LIBERO Object (100 episodes, seed 7, v0.6.0 pin) vs 99.0 in LeRobot's docs; one suite only, noted as such. CL-0002 now has two independent sources.
+
 ## 2026-12-09 (correction)
 - Corrected CL-0022 (RT-1) after audit: the paper's 97% result is on more than 200 evaluated seen instructions (Sec. 6.2, Table 2), not the 700+ training instructions, which describe dataset breadth. Headline, claim, summary and landmark note updated; unseen-instruction result (76% on 21) stated separately and the baseline improvements unbundled. Status stays untested, still Landmark. Spot-checked the other five Dec 9 entries against primary sources: CL-0018 now flags that the harness doc cites 42.7% and 59.6% as the reported SimplerEnv Qwen3-OFT score in different places; CL-0021 now notes the per-task reported SimplerEnv scores on the checkpoint card (Carrot diverges -32 pp under a -6 pp average); CL-0020 attributes its Fig. 5 values to the harness digitization. CL-0017 and CL-0019 verified as written.
 

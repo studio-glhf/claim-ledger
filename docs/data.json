@@ -48,16 +48,22 @@
    },
    "paper": null,
    "status": "replicated",
-   "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. One evaluator on the same LeRobot harness is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers.",
+   "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. One evaluator on the same LeRobot harness is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7, re-validated at the v0.6.0 pin) against the 99.0 in LeRobot's docs; it does not cover the other three suites.",
    "evidence": [
     {
      "type": "issue",
      "label": "huggingface/lerobot issue #2114: 71.75% then 96.75% after documented n_action_steps=10",
      "url": "https://github.com/huggingface/lerobot/issues/2114",
      "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0), 100 episodes seed 7, re-validated at the v0.6.0 pin; covers one suite only",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+     "role": "independent_attempt"
     }
    ],
-   "last_checked": "2026-11-25",
+   "last_checked": "2026-12-09",
    "checked_by": "Claim Ledger agent, reviewed against the cited pages",
    "checks": {
     "task_match": "Same LIBERO task set as the documented target.",
