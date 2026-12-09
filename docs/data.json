@@ -725,7 +725,7 @@
     "url": "https://github.com/starVLA/starVLA"
    },
    "status": "partially_replicated",
-   "summary": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8% vs 42.7%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
+   "summary": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness cites 42.7% as the reported score for that combination in its summary row, while its own reported-scores table lists 59.6% for the variant, so the exact reference is unclear; 20.8% sits far below either. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
    "evidence": [
     {
      "type": "repo",
@@ -774,7 +774,7 @@
   {
    "id": "CL-0020",
    "title": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
-   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels: at delay d = 0..4 soft RTC scores about 0.922, 0.896, 0.847, 0.743, 0.612 against naive chunking's 0.916, 0.754, 0.709, 0.585, 0.490 (12-level averages, official checkpoints and eval code).",
+   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels. As digitized from Fig. 5 by the allenai reproduction report, at delay d = 0..4 soft RTC scores about 0.922, 0.896, 0.847, 0.743, 0.612 against naive chunking's 0.916, 0.754, 0.709, 0.585, 0.490 (12-level averages, official checkpoints and eval code).",
    "method": "Real-Time Chunking (RTC)",
    "benchmark": "Kinetix",
    "source": {
@@ -812,7 +812,7 @@
    },
    "paper": "https://arxiv.org/abs/2510.23511",
    "status": "partially_replicated",
-   "summary": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp, 4 tasks x 24 episodes; per-task reported scores are not published). Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
+   "summary": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp on average, 4 tasks x 24 episodes); the per-task reported scores on the checkpoint card (Spoon 87.5, Carrot 65.3, Stack 29.2, Eggplant 95.8) diverge much more per task (Carrot -32 pp, Stack +12.5 pp) than the average suggests. Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
    "evidence": [
     {
      "type": "repo",
@@ -823,7 +823,7 @@
    ],
    "checks": {
     "task_match": "Same benchmarks and the official per-benchmark Dexmal checkpoints (libero-db-cogact, calvin-db-cogact, simpler-db-cogact).",
-    "setup": "LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step.",
+    "setup": "LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step; per-task reported SimplerEnv scores from the Dexmal/simpler-db-cogact card.",
     "author_overlap": "None identified: the allenai harness team is unaffiliated with Dexmal."
    },
    "last_checked": "2026-12-09",
@@ -831,8 +831,8 @@
   },
   {
    "id": "CL-0022",
-   "title": "RT-1 performs over 700 instructions at 97% success on real robots",
-   "claim": "The RT-1 paper (arXiv:2212.06817) reports that RT-1 performs more than 700 instructions at 97% success on Google's EDR robot fleet, and generalizes to new tasks, distractors and backgrounds 25%, 36% and 18% better than the next best baseline. Code and checkpoints were later released in google-research/robotics_transformer.",
+   "title": "RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots",
+   "claim": "The RT-1 paper (arXiv:2212.06817, Sec. 6.2 and Table 2) reports 97% success on more than 200 evaluated instructions sampled from its training distribution, 76% on 21 unseen instructions, and 83% and 59% on its distractor- and background-robustness evaluations; against baselines trained on the same data, that is 25% above the next best on seen tasks, 36% above on distractors and 18% above on backgrounds. The model is trained on over 700 distinct instructions and about 130k demonstrations from 13 robots. Code and checkpoints were later released in google-research/robotics_transformer.",
    "method": "RT-1",
    "benchmark": "Google EDR real-robot task suite",
    "source": {
@@ -842,8 +842,8 @@
    "paper": "https://arxiv.org/abs/2212.06817",
    "status": "untested",
    "collection": "landmark",
-   "landmark_note": "RT-1 anchors the modern VLA line, but its headline number has never had a comparable independent rerun: reproducing it needs Google's robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.",
-   "summary": "No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim is bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
+   "landmark_note": "RT-1 anchors the modern VLA line, but its headline results (97% on 200+ seen instructions, 76% on unseen) have never had a comparable independent rerun: reproducing them needs Google's robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.",
+   "summary": "No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59% background robustness) was found. The released code and checkpoints make the model runnable, but the claims are bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
    "evidence": [
     {
      "type": "repo",

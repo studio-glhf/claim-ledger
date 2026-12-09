@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CL-0022: RT-1 performs over 700 instructions at 97% success on real robots | Claim Ledger</title>
-<meta name="description" content="No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim...">
+<title>CL-0022: RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots | Claim Ledger</title>
+<meta name="description" content="No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59%...">
 <link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Claim Ledger">
-<meta property="og:title" content="CL-0022: RT-1 performs over 700 instructions at 97% success on real robots">
-<meta property="og:description" content="No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim...">
+<meta property="og:title" content="CL-0022: RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots">
+<meta property="og:description" content="No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59%...">
 <meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RT-1 performs over 700 instructions at 97% success on real robots", "description": "No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim is bound to a real robot fleet outsiders do not", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots", "description": "No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59% background robustness) was found. The released code ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
 </head>
 <body>
 <main class="wrap">
   <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0022</p>
   <article class="card" id="CL-0022">
     <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0022 &middot; RT-1 &middot; Google EDR real-robot task suite</div>
-    <h1 class="claim-title">RT-1 performs over 700 instructions at 97% success on real robots</h1>
-    <p class="claim"><b>Claim:</b> The RT-1 paper (arXiv:2212.06817) reports that RT-1 performs more than 700 instructions at 97% success on Google&#x27;s EDR robot fleet, and generalizes to new tasks, distractors and backgrounds 25%, 36% and 18% better than the next best baseline. Code and checkpoints were later released in google-research/robotics_transformer. <a href="https://arxiv.org/abs/2212.06817" rel="noopener">(RT-1 paper (arXiv:2212.06817))</a></p>
-    <p class="claim"><b>Why this landmark matters:</b> RT-1 anchors the modern VLA line, but its headline number has never had a comparable independent rerun: reproducing it needs Google&#x27;s robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.</p>
-    <p class="claim"><b>What independent attempts found:</b> No comparable independent rerun of the 97%-on-700-instructions claim was found. The released code and checkpoints make the model runnable, but the claim is bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.</p>
+    <h1 class="claim-title">RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots</h1>
+    <p class="claim"><b>Claim:</b> The RT-1 paper (arXiv:2212.06817, Sec. 6.2 and Table 2) reports 97% success on more than 200 evaluated instructions sampled from its training distribution, 76% on 21 unseen instructions, and 83% and 59% on its distractor- and background-robustness evaluations; against baselines trained on the same data, that is 25% above the next best on seen tasks, 36% above on distractors and 18% above on backgrounds. The model is trained on over 700 distinct instructions and about 130k demonstrations from 13 robots. Code and checkpoints were later released in google-research/robotics_transformer. <a href="https://arxiv.org/abs/2212.06817" rel="noopener">(RT-1 paper (arXiv:2212.06817))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> RT-1 anchors the modern VLA line, but its headline results (97% on 200+ seen instructions, 76% on unseen) have never had a comparable independent rerun: reproducing them needs Google&#x27;s robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.</p>
+    <p class="claim"><b>What independent attempts found:</b> No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59% background robustness) was found. The released code and checkpoints make the model runnable, but the claims are bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.</p>
     <h2 class="evh">Independent attempts</h2>
   <p class="none">No independent attempt found.</p>
   <h2 class="evh">Related evidence</h2>
