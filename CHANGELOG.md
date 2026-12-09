@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-09 (audit update)
+- Audit wording fixes: CL-0020 claim now carries the Fig. 5 values as digitized in the harness report (soft RTC .922/.893/.843/.747/.618, naive .915/.753/.708/.584/.493) instead of the rerun values, states the sync/live pass counts (17/20, 18/20, 19/20) and notes the live arm is a 10 Hz wall-clock simulation with injected latency, not physical-robot validation. CL-0002 now separates the 100/100 LIBERO Object run (bridge integration time) from the 10/10 re-validation at the v0.6.0 pin. CL-0017 now says the checkpoint fails to load without the tokenizer_model_id override, with the 0/10 and 0/20 rollout results stated separately.
+
 ## 2026-12-09 (update)
 - Routed the allenai harness Pi0.5 result into CL-0002: lerobot/pi05_libero_finetuned measured 100/100 on LIBERO Object (100 episodes, seed 7, v0.6.0 pin) vs 99.0 in LeRobot's docs; one suite only, noted as such. CL-0002 now has two independent sources.
 

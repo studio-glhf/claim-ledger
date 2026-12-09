@@ -48,7 +48,7 @@
    },
    "paper": null,
    "status": "replicated",
-   "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. One evaluator on the same LeRobot harness is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7, re-validated at the v0.6.0 pin) against the 99.0 in LeRobot's docs; it does not cover the other three suites.",
+   "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7) at bridge integration time, with a separate 10/10 check re-validated at the v0.6.0 pin, against the 99.0 in LeRobot's docs; it does not cover the other three suites. One evaluator on the full average is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers.",
    "evidence": [
     {
      "type": "issue",
@@ -58,7 +58,7 @@
     },
     {
      "type": "repo",
-     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0), 100 episodes seed 7, re-validated at the v0.6.0 pin; covers one suite only",
+     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0) at bridge integration time; a separate 10/10 check re-validated at the v0.6.0 pin; covers one suite only",
      "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
      "role": "independent_attempt"
     }
@@ -691,11 +691,11 @@
    },
    "paper": "https://arxiv.org/abs/2603.16666",
    "status": "not_reproduced",
-   "summary": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint two ways at the LeRobot v0.6.0 pin: 0 of 10 episodes through its model-server bridge, and 0 of 20 with the documented lerobot-eval reproduction command. The checkpoint cannot load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
+   "summary": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint at the LeRobot v0.6.0 pin. The checkpoint fails to load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect. Separately, on rollout the harness reports 0 of 10 episodes through its model-server bridge and 0 of 20 with the documented lerobot-eval reproduction command; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
    "evidence": [
     {
      "type": "repo",
-     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: FastWAM scored 0% on LIBERO-10 (0/10 through the bridge; lerobot-eval v0.6.0 with the documented command scored 0/20); checkpoint cannot load without overriding its baked-in tokenizer_model_id; verdict 'upstream defect'",
+     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: the FastWAM checkpoint fails to load without the tokenizer_model_id override ('upstream defect'); separately it scored 0/10 through the bridge and 0/20 with the documented lerobot-eval v0.6.0 command on LIBERO-10",
      "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
      "role": "independent_attempt"
     },
@@ -780,7 +780,7 @@
   {
    "id": "CL-0020",
    "title": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
-   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels. As digitized from Fig. 5 by the allenai reproduction report, at delay d = 0..4 soft RTC scores about 0.922, 0.896, 0.847, 0.743, 0.612 against naive chunking's 0.916, 0.754, 0.709, 0.585, 0.490 (12-level averages, official checkpoints and eval code).",
+   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels. As digitized from Fig. 5 by the allenai reproduction report, at delay d = 0..4 soft RTC scores about 0.922, 0.893, 0.843, 0.747, 0.618 against naive chunking's 0.915, 0.753, 0.708, 0.584, 0.493 (12-level averages, official checkpoints and eval code).",
    "method": "Real-Time Chunking (RTC)",
    "benchmark": "Kinetix",
    "source": {
@@ -789,11 +789,11 @@
    },
    "paper": "https://arxiv.org/abs/2506.07339",
    "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). It then matched its own sync harness to that reference on 17 of 20 pre-registered criteria and its live 10 Hz wall-clock-latency harness likewise, showing the paper's sync protocol and live deployment agree. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
+   "summary": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). Against an adjusted reference run (Kinetix v3 success reading, f32 physics), its own sync harness passed both pre-registered criteria in 17 of 20 conditions; its 10 Hz wall-clock simulation with injected latency matched the sync harness in 18 of 20 and the adjusted reference in 19 of 20. This checks that a wall-clock implementation of the protocol agrees with the paper's sync protocol in simulation; it does not independently validate physical-robot deployment. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
    "evidence": [
     {
      "type": "repo",
-     "label": "allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; independent sync and live harnesses match within 0.89 pp on pre-registered criteria; trampoline floating-point bistability documented",
+     "label": "allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; sync harness passes both criteria in 17/20 conditions, 10 Hz wall-clock latency simulation matches sync in 18/20 and the adjusted reference in 19/20; trampoline floating-point bistability documented",
      "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/rtc.md",
      "role": "independent_attempt"
     }
