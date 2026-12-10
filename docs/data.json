@@ -1,972 +1,972 @@
 {
- "updated": "2026-12-10",
- "claims": [
-  {
-   "id": "CL-0001",
-   "title": "OpenVLA fine-tuned reaches 76.5% average success on LIBERO",
-   "claim": "OpenVLA fine-tuned per suite scores 84.7% (Spatial), 88.4% (Object), 79.2% (Goal), 53.7% (Long), 76.5% average, as a mean over 3 seeds.",
-   "method": "OpenVLA",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "OpenVLA README, LIBERO section",
-    "url": "https://github.com/openvla/openvla"
-   },
-   "paper": "https://arxiv.org/abs/2406.09246",
-   "status": "partially_replicated",
-   "summary": "Third-party runs land close on some suites and far off on others. One user's single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate single-seed, 100-rollout-per-suite run using the official checkpoints averaged 67.0%, with Object at 60.0% against 88.4% reported, while Long (53.0%) and Goal (77.0%) were near the reported numbers. Neither run is a full 3-seed, 50-episode replication, so differences may be noise, hardware or rendering. Not enough to call the claim wrong.",
-   "evidence": [
+  "updated": "2026-12-10",
+  "claims": [
     {
-     "type": "issue",
-     "label": "openvla/openvla issue #142: single-trial retrain, 73.75% average",
-     "url": "https://github.com/openvla/openvla/issues/142",
-     "role": "independent_attempt"
+      "id": "CL-0001",
+      "title": "OpenVLA fine-tuned reaches 76.5% average success on LIBERO",
+      "claim": "OpenVLA fine-tuned per suite scores 84.7% (Spatial), 88.4% (Object), 79.2% (Goal), 53.7% (Long), 76.5% average, as a mean over 3 seeds.",
+      "method": "OpenVLA",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "OpenVLA README, LIBERO section",
+        "url": "https://github.com/openvla/openvla"
+      },
+      "paper": "https://arxiv.org/abs/2406.09246",
+      "status": "partially_replicated",
+      "summary": "Third-party runs land close on some suites and far off on others. One user's single-trial run averaged 73.75% (Goal 74.2, Long 48.4). A separate single-seed, 100-rollout-per-suite run using the official checkpoints averaged 67.0%, with Object at 60.0% against 88.4% reported, while Long (53.0%) and Goal (77.0%) were near the reported numbers. Neither run is a full 3-seed, 50-episode replication, so differences may be noise, hardware or rendering. Not enough to call the claim wrong.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "openvla/openvla issue #142: single-trial retrain, 73.75% average",
+          "url": "https://github.com/openvla/openvla/issues/142",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "lz-googlefycy/openvla-libero: official checkpoints, 100 rollouts per suite, 67.0% average",
+          "url": "https://github.com/lz-googlefycy/openvla-libero",
+          "role": "independent_attempt"
+        }
+      ],
+      "last_checked": "2026-11-24",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same LIBERO suites as the claim; one run used the released checkpoints, one retrained.",
+        "setup": "Retrain with a single trial; separate run with 100 rollouts per suite. Neither is 3 seeds x 50 episodes.",
+        "author_overlap": "None identified: both attempts are by third-party GitHub users."
+      }
     },
     {
-     "type": "repo",
-     "label": "lz-googlefycy/openvla-libero: official checkpoints, 100 rollouts per suite, 67.0% average",
-     "url": "https://github.com/lz-googlefycy/openvla-libero",
-     "role": "independent_attempt"
+      "id": "CL-0002",
+      "title": "LeRobot reproduces Pi0.5 LIBERO results (97.5% average)",
+      "claim": "LeRobot's lerobot/pi05_libero_finetuned checkpoint reproduces published Pi0.5 LIBERO performance: 97.0 Spatial, 99.0 Object, 98.0 Goal, 96.0 Long, 97.5 average, versus 96.85 average for OpenPI.",
+      "method": "Pi0.5 (LeRobot port)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "LeRobot LIBERO docs, Reproducing published results",
+        "url": "https://huggingface.co/docs/lerobot/en/libero"
+      },
+      "paper": null,
+      "status": "replicated",
+      "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7) at bridge integration time, with a separate 10/10 check re-validated at the v0.6.0 pin, against the 99.0 in LeRobot's docs; it does not cover the other three suites. One evaluator on the full average is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2114: 71.75% then 96.75% after documented n_action_steps=10",
+          "url": "https://github.com/huggingface/lerobot/issues/2114",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0) at bridge integration time; a separate 10/10 check re-validated at the v0.6.0 pin; covers one suite only",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same LIBERO task set as the documented target.",
+        "setup": "Reporter's run after following the documented setup; single evaluator.",
+        "author_overlap": "None identified in the cited issue."
+      }
+    },
+    {
+      "id": "CL-0003",
+      "title": "LeRobot Pi0 LIBERO checkpoint matches reported success rates",
+      "claim": "lerobot/pi0_libero_finetuned achieves LIBERO success rates in line with those reported for it. The four-suite target is unverified: the reporter in issue #2114 cites a leaderboard and the original repository, and no contemporaneous primary score table for this exact checkpoint was found on its Hugging Face model card (checked 2026-11-25) or in the LeRobot LIBERO docs, whose published results table covers Pi0.5 only.",
+      "method": "Pi0 (LeRobot port)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "Claim as described in huggingface/lerobot issue #2114 (target figures not independently pinned)",
+        "url": "https://github.com/huggingface/lerobot/issues/2114"
+      },
+      "paper": null,
+      "status": "not_reproduced",
+      "summary": "Observation 1 (four suites, issue #2114): an outside user measured 64.75% average (Spatial 69, Object 72, Goal 83, Long 35) and, after changing MuJoCo version and seed, 71%, which they described as 10 to 20 points under the figures they were comparing to. A LeRobot maintainer replied that the Pi0 checkpoint needs more training to reach paper-level results. Observation 2 (LIBERO-Goal only, issue #2156, a different user): about 75% with n_action_steps=50 and about 90% with n_action_steps=10 for the same checkpoint. This is one suite, so it says nothing about the other three. Together: results for this checkpoint depend strongly on evaluation settings, and the reference target is not pinned here, so this ledger cannot say how large the gap is. 'Not reproduced' reflects a third-party attempt that did not match what the reporter expected, not that anything was misreported. Checkpoint versions may also have changed since (the model card now names a v044 variant).",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2114: 64.75% then 71%, maintainer comment on needing more training",
+          "url": "https://github.com/huggingface/lerobot/issues/2114",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2156: LIBERO-Goal only, ~75% (n_action_steps=50) vs ~90% (n_action_steps=10); maintainer describes multiple training runs",
+          "url": "https://github.com/huggingface/lerobot/issues/2156",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "other",
+          "label": "Hugging Face model card lerobot/pi0_libero_finetuned: no four-suite score table found",
+          "url": "https://huggingface.co/lerobot/pi0_libero_finetuned",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-25",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Issue #2114 uses the LIBERO suites; #2156 covers LIBERO-Goal only. The four-suite target is unverified.",
+        "setup": "Settings differ between runs (see summary); checkpoint is the published pi0 LIBERO model.",
+        "author_overlap": "None identified in the cited issues."
+      }
+    },
+    {
+      "id": "CL-0004",
+      "title": "OpenVLA-OFT reaches 97.1% average success on LIBERO",
+      "claim": "OpenVLA-OFT with task-specific policies reaches 97.1% average success across the four LIBERO suites (97.6% on LIBERO-Spatial), averaged over three random seeds per the authors; a single policy trained on all four suites scores 96.8%.",
+      "method": "OpenVLA-OFT",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "openvla-oft LIBERO.md",
+        "url": "https://github.com/moojink/openvla-oft/blob/main/LIBERO.md"
+      },
+      "paper": null,
+      "status": "partially_replicated",
+      "summary": "Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10) at 96.7% average against the paper's 96.8% for a single policy trained on all four suites (2000 episodes, 50 per task), and reproduced LIBERO-Plus at 68.5% vs 67.9% over 10,030 perturbed episodes. For the 97.1% headline (task-specific policies), evidence remains mixed: a third-party LeRobot port evaluated released checkpoints at 96.85% average over 500 episodes per suite; in issue #150 one user reached 95.8% average (Spatial 93.2%) and a commenter about 99% on Spatial after pinning mujoco 3.3.2; but the allenai harness scored the released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%), which it attributes to insufficient training of those checkpoints, and issue #128 reported Spatial at 56.6-58.0%. Two sensitivity mechanisms are now documented: the allenai report isolates a quaternion-to-axis-angle antipodal-normalization difference that moved Goal from 83.4% to 97.4% and Long from 55.8% to 95.4% when aligned with the robosuite convention, and issue #128 discusses a MuJoCo version effect on floor rendering. Taken together: the joint-policy claim is replicated; the per-suite headline is approached by some independent runs and missed badly by others, with results sensitive to state-quaternion handling, simulator version and checkpoint choice. Status stays partially_replicated; figures come from user reports, a port's README, and one controlled harness run.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness OpenVLA-OFT reproduction report: joint checkpoint 96.7% vs 96.8% (2000 episodes) and LIBERO-Plus 68.5% vs 67.9% (10,030 episodes); released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%) in their runs; isolates a quaternion antipodal-normalization fix worth +14 points on Goal",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/oft.md",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "tc-huang/lerobot-policy-openvla-oft: 96.85% average vs 97.1% in the paper, 500 episodes per suite",
+          "url": "https://github.com/tc-huang/lerobot-policy-openvla-oft",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "moojink/openvla-oft issue #150: 95.8% average with Spatial 93.2%; a commenter reports ~99% Spatial after pinning mujoco 3.3.2",
+          "url": "https://github.com/moojink/openvla-oft/issues/150",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "moojink/openvla-oft issue #128: Spatial 56.6% and 58.0% on released checkpoints; MuJoCo version discussed",
+          "url": "https://github.com/moojink/openvla-oft/issues/128",
+          "role": "independent_attempt"
+        }
+      ],
+      "last_checked": "2026-12-05",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same LIBERO suites as the authors' LIBERO.md.",
+        "setup": "Controlled harness runs (allenai: 50 episodes per task, joint and per-suite released checkpoints) plus a LeRobot port (500 episodes per suite) and community runs; results are sensitive to quaternion axis-angle convention, MuJoCo version and which released checkpoint is used.",
+        "author_overlap": "None identified: attempts are by third-party users and a third-party port."
+      }
+    },
+    {
+      "id": "CL-0005",
+      "title": "Octo out of the box averages 29% higher success than RT-1-X across three robot setups",
+      "claim": "Zero-shot with language instructions, the released Octo model averages a 29% higher success rate than RT-1-X across three robot embodiments and setups, and performs similarly to RT-2-X on the tested WidowX and RT-1 robot tasks. 10 trials per task, two tasks per robot, tasks drawn from the pretraining distribution.",
+      "method": "Octo",
+      "benchmark": "OXE zero-shot multi-robot eval (BridgeV2 WidowX, Google robot)",
+      "source": {
+        "label": "Octo paper, Section IV-A and Fig. 4 (arXiv:2405.12213v2)",
+        "url": "https://arxiv.org/abs/2405.12213"
+      },
+      "paper": "https://arxiv.org/abs/2405.12213",
+      "status": "untested",
+      "summary": "No independent reproduction of this exact three-setup comparison was found. The nearest follow-up is SIMPLER (arXiv:2405.05941), a paired sim-and-real evaluation benchmark, but it shares authors with Octo (Pertsch, Mees, Walke, Levine, Finn, Vuong, Xiao appear on both papers) and evaluates different tasks, so it is not an independent rerun. The real numbers it aggregates for four BridgeV2 WidowX tasks (Octo-Base 33.3% / 25.0% / 0% / 25.0% vs RT-1-X 0% on all four) re-cite the original teams' own evaluations, and its simulated scores for the released Octo checkpoints fall far below the real numbers (e.g. Google robot move-near 4.2% sim vs 35.0% real), a real-to-sim gap the SIMPLER authors document. Independent attempts adjacent to the claim: one user's pre-training rerun at batch 128 vs 2048 reported much worse SIMPLER scores (issue #151, unanswered); another user's custom-sim fine-tune got 60% success with language goals but 0% with image goals, while the paper reports goal images ahead of language by 25% on WidowX tasks (issue #157, custom environment). Neither re-runs the paper's real-robot protocol. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) independently ran the released Octo checkpoint zero-shot in a new Unity simulation on a Franka Panda and observed no meaningful behavior; its tasks and embodiment differ from the paper's three setups, so it does not test this claim directly.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "SIMPLER paper (arXiv:2405.05941): paired sim-and-real evaluation; shares authors with Octo, so not independent",
+          "url": "https://arxiv.org/abs/2405.05941",
+          "role": "adjacent"
+        },
+        {
+          "type": "repo",
+          "label": "SIMPLER repo: real and sim numbers per task for released Octo checkpoints (simpler_env/utils/metrics.py)",
+          "url": "https://github.com/simpler-env/SimplerEnv",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "octo-models/octo issue #151: pre-training rerun at batch 128 vs 2048 reports much worse SIMPLER results; unanswered",
+          "url": "https://github.com/octo-models/octo/issues/151",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "octo-models/octo issue #157: custom-sim fine-tune, language goal 60% vs image goal 0%, while the paper has goal images ahead",
+          "url": "https://github.com/octo-models/octo/issues/157",
+          "role": "adjacent"
+        },
+        {
+          "type": "repo",
+          "label": "octo-models/octo: released checkpoints and training pipeline",
+          "url": "https://github.com/octo-models/octo",
+          "role": "adjacent"
+        },
+        {
+          "type": "paper",
+          "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): released Octo checkpoint zero-shot in a new Unity sim, no meaningful behavior; different tasks and robot than the paper's setups",
+          "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-30",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "No attempt found on the same three-setup comparison; SIMPLER uses different tasks.",
+        "setup": "Released checkpoints were run in simulation only.",
+        "author_overlap": "SIMPLER shares authors with Octo, so it is not independent."
+      },
+      "collection": "landmark",
+      "landmark_note": "Octo's zero-shot edge over RT-1-X is widely cited from the authors' own rollouts on three setups; no independent rerun of that comparison exists, so treat the 29% gap as single-team evidence."
+    },
+    {
+      "id": "CL-0006",
+      "title": "ACT reaches 50% on sim Cube Transfer and 20% on sim Bimanual Insertion with human demonstrations",
+      "claim": "In the ACT paper's Table I, trained on 50 human demonstrations in simulation, ACT reaches 50% final success on Cube Transfer and 20% on Bimanual Insertion (86% and 32% with scripted demonstrations), averaged over 3 seeds with 50 evaluations each.",
+      "method": "ACT (Action Chunking with Transformers)",
+      "benchmark": "ALOHA sim: Transfer Cube, Bimanual Insertion",
+      "source": {
+        "label": "ACT paper, Table I (arXiv:2304.13705)",
+        "url": "https://arxiv.org/abs/2304.13705"
+      },
+      "paper": "https://arxiv.org/abs/2304.13705",
+      "status": "partially_replicated",
+      "summary": "Third-party runs of ACT in the LeRobot port land in a similar range but are not like-for-like. The LeRobot team's model card reports 83.0% on Transfer Cube over 500 episodes for its own re-implementation, and 68.0% for weights trained with the original ACT repo and evaluated in LeRobot. It says the code was heavily refactored and that its environment may score success differently (success can register on the second gripper's contact with the cube), so those figures are not directly comparable to the paper's 50%. Later users report lower numbers with the current LeRobot code: about 50-60% over 500 episodes on Transfer Cube (issue #2605, which also cites 8% on Insertion against the 20% LeRobot reports), and 66% over 50 episodes in a separate run (issue #4168). One comment in #2605 reports 34% on a custom Isaac task against 90% with the original ACT code, which is a different environment. None of these is a 3-seed, 50-evaluation rerun in the paper's own environment, so seeds, evaluation counts, environment port and success definition all differ. The evidence supports the claim loosely on Transfer Cube and is mixed on Insertion. It does not show the paper's numbers are wrong.",
+      "evidence": [
+        {
+          "type": "other",
+          "role": "independent_attempt",
+          "label": "LeRobot model card lerobot/act_aloha_sim_transfer_cube_human: 83.0% (LeRobot re-implementation) and 68.0% (original-repo weights) over 500 episodes, with caveats on code and success definition",
+          "url": "https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human"
+        },
+        {
+          "type": "issue",
+          "role": "independent_attempt",
+          "label": "huggingface/lerobot issue #2605: ~50-60% over 500 episodes on Transfer Cube, reporter could not match the model card; Insertion 8% reported in a comment",
+          "url": "https://github.com/huggingface/lerobot/issues/2605"
+        },
+        {
+          "type": "issue",
+          "role": "independent_attempt",
+          "label": "huggingface/lerobot issue #4168: 66% on Transfer Cube, 50 evaluation episodes, 100k steps at batch size 8",
+          "url": "https://github.com/huggingface/lerobot/issues/4168"
+        }
+      ],
+      "checks": {
+        "task_match": "Same two ALOHA sim tasks by name, run in LeRobot's gym-aloha port rather than the authors' original environment; the Isaac comment in #2605 is a different environment and is not counted.",
+        "setup": "Single models, 50 or 500 evaluations, current LeRobot code; paper used 3 seeds x 50. LeRobot's success check may differ (see model card).",
+        "author_overlap": "None identified: the attempts come from the LeRobot team and third-party users, not the ACT paper's authors."
+      },
+      "last_checked": "2026-11-27",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "collection": "landmark",
+      "landmark_note": "If you compare ACT numbers across codebases, check how each environment scores success first. The ported runs differ from the original in code and possibly in the success check, so a 20-point gap between implementations may be about scoring, not the method."
+    },
+    {
+      "id": "CL-0007",
+      "title": "Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score",
+      "claim": "Diffusion Policy (state-based CNN variant) reports a max test mean score of about 0.946 on the Push-T simulation task, taken from the 'max' aggregation over 3 training runs in the authors' published experiment logs (the basis of the paper's Push-T table).",
+      "method": "Diffusion Policy (CNN, state-based)",
+      "benchmark": "Push-T (simulation)",
+      "source": {
+        "label": "Diffusion Policy paper (Chi et al.) and official experiment logs for low_dim/pusht/diffusion_policy_cnn",
+        "url": "https://arxiv.org/abs/2303.04137"
+      },
+      "paper": "https://arxiv.org/abs/2303.04137",
+      "status": "partially_replicated",
+      "summary": "An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a 65.4% success rate (episodes reaching 95% overlap) over 500 evaluation episodes, against the authors' reported 0.946 max test mean score. A model trained with the original Diffusion Policy code and evaluated in the same LeRobot harness scored 0.957 average max overlap and 64.2% success, so the port matches the original implementation within about a point on both metrics. Limits: the paper's number is the best evaluation over training (max key over 3 runs), while the LeRobot numbers come from a single seed at a fixed 175k-step checkpoint; the 95%-overlap success rate has no direct counterpart in the paper's Push-T table; the training data is LeRobot's own conversion of the Push-T demonstrations. The paper's real-robot Push-T results are untested here.",
+      "evidence": [
+        {
+          "type": "other",
+          "label": "huggingface.co/lerobot/diffusion_pusht model card: 0.955 avg max overlap and 65.4% success (500 episodes); original-code model in the same harness 0.957 / 64.2%",
+          "url": "https://huggingface.co/lerobot/diffusion_pusht",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "other",
+          "label": "Official experiment logs (low_dim/pusht/diffusion_policy_cnn, 3-run metrics): final max/test_mean_score 0.9456",
+          "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/metrics/logs.json.txt",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-28",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same Push-T task; LeRobot evaluates in gym-pusht with its own conversion of the demonstration data (lerobot/pusht), state-based input like the cited low_dim config.",
+        "setup": "Paper: 3 training runs, best-checkpoint (max) aggregation. LeRobot: single seed (100000), 175k-step checkpoint, 500 eval episodes. Comparable but not like-for-like.",
+        "author_overlap": "None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors."
+      },
+      "collection": "landmark",
+      "landmark_note": "Within the Push-T harness tested here, a port that matched the original code to about a point (0.955 vs 0.957 average max overlap, same LeRobot harness) shows what a close, like-for-like check looks like. It does not cover other tasks or settings."
+    },
+    {
+      "id": "CL-0008",
+      "title": "RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)",
+      "claim": "On the authors' emergent-skill evaluations of previously unseen scenarios (symbol understanding, reasoning and human recognition), RT-2 models average 62% success versus RT-1's 32%, while retaining seen-task performance (RT-2 paper, Fig. 5; Google DeepMind blog). Across all of its experiments the paper reports about 6,000 evaluation trajectories in a variety of conditions; the 62% vs 32% comparison is one part of that evaluation, not its full sample.",
+      "method": "RT-2 (PaLI-X-55B and PaLM-E-12B VLA)",
+      "benchmark": "Google robot emergent-skill evaluation",
+      "source": {
+        "label": "RT-2 paper (arXiv:2307.15818) and Google DeepMind RT-2 blog",
+        "url": "https://arxiv.org/abs/2307.15818"
+      },
+      "paper": "https://arxiv.org/abs/2307.15818",
+      "status": "untested",
+      "summary": "No independent reproduction exists. RT-2's weights were never released and the evaluation ran on Google's own robots and protocol, so the 62% emergent-skills figure is single-team evidence. The nearest outside measurement is the OpenVLA paper (arXiv:2406.09246), which evaluated RT-2-X on its own Google-robot and BridgeData V2 task suites through Google DeepMind's alpha RT-2-X inference API and found OpenVLA comparable on Google-robot tasks and ahead on BridgeData V2. That is adjacent context, not a rerun: it tests different tasks, shares an author with RT-2 (Pertsch), and runs through the model owners' API, and the RT-2 paper's emergent-skill protocol itself has no public checkpoint or evaluation route.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "OpenVLA paper (arXiv:2406.09246): outside evaluation of RT-2-X via Google DeepMind's alpha API on different tasks; shares an author with RT-2",
+          "url": "https://arxiv.org/abs/2406.09246",
+          "role": "adjacent"
+        },
+        {
+          "type": "other",
+          "label": "Google DeepMind RT-2 blog: emergent-skill average from RT-1's 32% to 62%; the paper's roughly 6,000 trajectories are its total across conditions",
+          "url": "https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action/",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-29",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper's emergent-skill protocol.",
+        "setup": "RT-2 results ran on Google's robots with closed weights; OpenVLA's RT-2-X numbers came from Google DeepMind's alpha inference API, which does not support fine-tuning.",
+        "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
+      },
+      "collection": "landmark",
+      "landmark_note": "Untested is not the same as wrong. No comparable independent rerun of RT-2's headline number was found: its weights were not released and the evaluation ran on Google's own robots and protocol, so it stands as single-team evidence. The closest outside measurement is adjacent context only."
+    },
+    {
+      "id": "CL-0009",
+      "title": "Octo fine-tunes to new robot setups with small target datasets",
+      "claim": "Octo can be adapted to new robot setups, sensory inputs and action spaces by adding adapters and fine-tuning with a small target-domain dataset (about 100 demonstrations per setup in the paper's experiments) and an accessible compute budget (Octo paper, Section III-C).",
+      "method": "Octo (Octo-Small / Octo-Base)",
+      "benchmark": "Fine-tuning to new setups (paper: real-robot targets)",
+      "source": {
+        "label": "Octo paper (arXiv:2405.12213), fine-tuning claim and experiments",
+        "url": "https://arxiv.org/abs/2405.12213"
+      },
+      "paper": "https://arxiv.org/abs/2405.12213",
+      "status": "partially_replicated",
+      "summary": "Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Franka Panda using the authors' released script and default hyperparameters: with 200 demonstrations of a pick-cube task, success rose from 20% at the first checkpoint to over 90% after about 10k steps and reached 100% at 100k steps (50 rollouts per checkpoint). A separate user's custom-sim fine-tune (octo-models/octo issue #157) reached 60% success with language goals but 0% with image goals. Both attempts are single runs in simulation on different robots than the paper's real-robot fine-tuning setups, so they support the recipe working, not the paper's exact results.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): Octo-Small fine-tuned with the released script on 200 demos, 20% to over 90% success by 10k steps, 100% at 100k steps",
+          "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "octo-models/octo issue #157: custom-sim fine-tune, 60% success with language goals, 0% with image goals",
+          "url": "https://github.com/octo-models/octo/issues/157",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "octo-models/octo: released fine-tuning script and default configuration used by both attempts",
+          "url": "https://github.com/octo-models/octo",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-11-30",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Fine-tuning to a new task and robot is the claim's subject; both attempts are simulation setups, not the paper's real-robot targets.",
+        "setup": "Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors' script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.",
+        "author_overlap": "None identified: TU Darmstadt and the issue reporter are independent of the Octo authors."
+      },
+      "collection": "landmark",
+      "landmark_note": "Octo fine-tuning with small datasets is the recipe many later generalist policies inherit; independent attempts confirm the recipe works in simulation but not the paper's exact real-robot results, which is the distinction to carry when reusing it."
+    },
+    {
+      "id": "CL-0010",
+      "title": "openpi Pi0.5 LIBERO checkpoint reaches 96.85% average",
+      "claim": "The openpi pi05_libero checkpoint (Pi0.5 fine-tuned on LIBERO for 30k steps) reaches 96.85% average success across the four LIBERO suites (Spatial 98.8, Object 98.2, Goal 98.0, LIBERO-10 92.4), per the openpi LIBERO example README.",
+      "method": "Pi0.5 (openpi)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "openpi examples/libero README results table",
+        "url": "https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/README.md"
+      },
+      "paper": "https://arxiv.org/abs/2504.16054",
+      "status": "replicated",
+      "summary": "An independent reproduction (Jinfeng50/openpi-libero-reproduction) evaluated the official pi05_libero checkpoint with the openpi LIBERO client at 50 episodes per task, seed 7: Spatial 98.2%, Object 98.8%, Goal 96.8%, LIBERO-10 92.6%, average 96.60% against the reported 96.85%, a near-exact match across all four suites. The same team fine-tuned pi05_base on LIBERO for 30k steps on their own hardware and reached 96.35%, matching the recipe's ballpark. Separately, a different evaluator measured the LeRobot re-implementation of Pi0.5 at 96.75% after following the documented settings (lerobot issue #2114, tracked as CL-0002); that run tests a re-implementation, not this checkpoint, so it is adjacent here. The replicated status rests on one independent reproduction of the official checkpoint.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "Jinfeng50/openpi-libero-reproduction: official pi05_libero checkpoint measured 96.60% average (500 episodes per suite, seed 7); own pi05_base fine-tune 96.35%",
+          "url": "https://github.com/Jinfeng50/openpi-libero-reproduction",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2114: LeRobot re-implementation of Pi0.5 measured 96.75% (tracked as CL-0002); different checkpoint, adjacent here",
+          "url": "https://github.com/huggingface/lerobot/issues/2114",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-02",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same four LIBERO suites and the same openpi evaluation client as the reported table.",
+        "setup": "Independent run: 50 episodes per task, seed 7, official checkpoint, own hardware; openpi reference numbers per the README table.",
+        "author_overlap": "None identified: the reproduction repository is unaffiliated with Physical Intelligence."
+      }
+    },
+    {
+      "id": "CL-0011",
+      "title": "SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
+      "claim": "The SmolVLA paper (Table 2) reports 87.3% average success across the four LIBERO suites for the 0.45B model trained from scratch with VLM-only initialization (Spatial 90, Object 96, Goal 92, Long 71). Hugging Face also released the HuggingFaceVLA/smolvla_libero checkpoint, which is a different model from the paper's Table 2 runs and has no published reference score (as noted in the allenai vla-evaluation-harness reproduction report).",
+      "method": "SmolVLA (LeRobot)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "SmolVLA paper (arXiv:2506.01844), Table 2",
+        "url": "https://arxiv.org/abs/2506.01844"
+      },
+      "paper": "https://arxiv.org/abs/2506.01844",
+      "status": "partially_replicated",
+      "summary": "The paper's Table 2 numbers come from models trained from scratch (VLM-only initialization); evaluations of the released smolvla_libero checkpoint do not directly test them, because that checkpoint is a different model with no published reference score (per the allenai reproduction report: the paper's Spatial 90 model was initialized from the VLM only and trained 4x longer at twice the batch size). Comparable independent evidence - from-scratch training attempts - is community-grade: a self-trained reproduction reported in lerobot #2354 reached Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76) against the reported 90/96/92/71, so Object matches, Spatial and Goal come within a few points, and Long is far off; issue #1369 reports another from-scratch run that could not match the paper, and the maintainer response redirected to the released checkpoint rather than providing training details. Evaluations of the released checkpoint (adjacent evidence, different artifact) land at 81.5-85.4% on Spatial with corrected settings: 85.4% over 500 episodes in the allenai harness and 81.5% over 200 matched episodes in zuoxingdong/smolvla-libero-eval; four-suite community runs of the checkpoint average about 73-83% (#3264, #3628, #2354). The allenai ablation shows eval configuration moves the checkpoint's score by tens of points (30.0% with the checkpoint's shipped defaults vs 85.4% with paper-style settings on the same 500 initial states, McNemar p about 1e-71), so low community scores on the checkpoint largely reflect configuration; they do not measure the paper's model and are not direct evidence about the claim. Policy-independent eval bugs (#2850 init-state sampling, #4390 MuJoCo 3.4.0+ regression) further affect comparability. Status: partially_replicated, resting on community-grade from-scratch attempts that match part of the table (Object) but not the full claim; no rigorous independent from-scratch reproduction of the paper protocol located.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #2354: maintainer-consolidated reproduction thread; a from-scratch training attempt reports Spatial 83 / Object 96 / Goal 87 / Long 38 (avg 76) vs the paper's 90/96/92/71 - Object matches, Long far off (checkpoint-based reports in the same thread are adjacent)",
+          "url": "https://github.com/huggingface/lerobot/issues/2354",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #1369: from-scratch SmolVLA training on LIBERO could not match the paper; maintainer response pointed to the released checkpoint rather than training details",
+          "url": "https://github.com/huggingface/lerobot/issues/1369",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness: 500-episode LIBERO Spatial eval of the released checkpoint - 85.4% with paper-style settings vs 30.0% with shipped defaults on the same 500 states (+55.4 pp configuration effect); the report states the checkpoint has no published score and the paper's Spatial 90 is a different model (VLM-only init, 4x training, 2x batch). Adjacent: tests the released checkpoint, not the paper's model",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+          "role": "adjacent"
+        },
+        {
+          "type": "repo",
+          "label": "zuoxingdong/smolvla-libero-eval: pinned third-party eval of the released checkpoint; 81.5% on LIBERO Spatial over 200 matched episodes; documents MuJoCo/render/control sensitivity. Adjacent: tests the released checkpoint",
+          "url": "https://github.com/zuoxingdong/smolvla-libero-eval",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #3264: released checkpoint, lerobot 0.5.1, 10 episodes per task: Object 93, Goal 81, Spatial 63, Long 56 (avg 73.25); closed as a duplicate of #2354. Adjacent: tests the released checkpoint",
+          "url": "https://github.com/huggingface/lerobot/issues/3264",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #4390: MuJoCo 3.4.0+ silently degrades LIBERO-Spatial task 5 (80% to 28%), a policy-independent eval axis that affects comparisons",
+          "url": "https://github.com/huggingface/lerobot/issues/4390",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-03",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Comparable attempts for the paper claim are from-scratch training runs on the same four LIBERO suites (#2354 comments, #1369). The allenai, zuoxingdong and issue-based checkpoint evaluations all test the released smolvla_libero checkpoint, which the allenai report identifies as a different model from the paper's Table 2 runs; they are listed as adjacent.",
+        "setup": "From-scratch reports are uncontrolled community runs (varying lerobot versions and hyperparameters, single seeds). Checkpoint evals: allenai 500 episodes per setting with Wilson intervals and paired statistics (lerobot 0.6.0, MuJoCo 3.2.3, chunk_size 1, no antipodal flip); zuoxingdong 200 matched episodes (MuJoCo 3.3.2, pinned checkpoint revision). Policy-independent eval bugs (#2850, #4390) affect comparability.",
+        "author_overlap": "None identified: the pinned eval repo and the issue reporters are unaffiliated with the SmolVLA authors; the reports live on the authors' own repository, which the maintainers use to consolidate them (#2354)."
+      }
+    },
+    {
+      "id": "CL-0012",
+      "title": "GR00T N1 fine-tuned on LIBERO reaches about 97% average success",
+      "claim": "NVIDIA's Isaac-GR00T LIBERO example README reports that GR00T N1 fine-tuned on each LIBERO suite (20K steps, global batch 640, state dropout 0.2) reaches Spatial 195/200 (97.65%), Goal 195/200 (97.5%), Object 197/200 (98.45%) and LIBERO-Long 189/200 (94.35%), about 97.0% average. The table first appeared with the N1.6 release and is retained unchanged for N1.7.",
+      "method": "GR00T N1 (Isaac-GR00T)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "NVIDIA Isaac-GR00T examples/LIBERO README results table",
+        "url": "https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/LIBERO/README.md"
+      },
+      "paper": "https://arxiv.org/abs/2503.14734",
+      "status": "replicated",
+      "summary": "An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA's recipe starting from the released nvidia/GR00T-N1.6-3B base model: Spatial 98.5%, Object 100%, Goal 97.0%, LIBERO-Long 95.5%, average 97.8% (782/800 episodes) against the published 97.0% average, and released the four fine-tuned checkpoints on Hugging Face. Separately, the allenai vla-evaluation-harness measured NVIDIA's official GR00T-N1.7 LIBERO-Object checkpoint (the LeRobot eval-ready conversion) at 99.0% over 100 episodes against the reported 98.45, consistent within noise. Two LeRobot-integration reports failed to reproduce GR00T results (issue #3228: GR00T-N1.5 under 7% on all suites; issue #3633: unofficial Hugging Face checkpoints jitter in place), but they cover a different model version and stack; the official N1.7 LeRobot-converted checkpoint reproduced in the allenai harness, so those failures appear specific to the versions and checkpoints tried. The replicated status rests mainly on one independent full-table fine-tune reproduction; single reproductions are limited evidence, and independent coverage of the N1.7 checkpoints themselves extends only to the Object suite.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "tj-chen-1209/Libero_GR00T: independent fine-tune of nvidia/GR00T-N1.6-3B with NVIDIA's recipe - 97.8% average (782/800) vs 97.0 published; fine-tuned checkpoints released on Hugging Face",
+          "url": "https://github.com/tj-chen-1209/Libero_GR00T",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness: official GR00T-N1.7 LIBERO-Object checkpoint measured 99.0% (100 episodes, seed 7) vs 98.45 reported",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #3228: GR00T-N1.5 via the LeRobot integration under 7% on all LIBERO suites (unresolved; different model version and stack)",
+          "url": "https://github.com/huggingface/lerobot/issues/3228",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "huggingface/lerobot issue #3633: unofficial Hugging Face GR00T checkpoints fail on LIBERO via LeRobot (jitter in place); the official N1.7 LeRobot conversion reproduced per the allenai harness",
+          "url": "https://github.com/huggingface/lerobot/issues/3633",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-03",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "tj-chen ran all four LIBERO suites through NVIDIA's own Isaac-GR00T eval harness at 200 episodes per suite, matching the README protocol; allenai ran LIBERO Object only (10 tasks x 10 episodes, seed 7) through its own harness in the standard libero container.",
+        "setup": "tj-chen fine-tuned the released nvidia/GR00T-N1.6-3B base model on their own hardware (about 100 GPU hours on 8 GPUs) following NVIDIA's recipe and published the resulting checkpoints; allenai evaluated NVIDIA's official N1.7 Object checkpoint (LeRobot conversion nvidia/gr00t17-lerobot-libero_object-640) on one H100.",
+        "author_overlap": "None identified: tj-chen-1209 lists no NVIDIA affiliation, and the allenai harness (AI2) is unaffiliated with NVIDIA."
+      }
+    },
+    {
+      "id": "CL-0013",
+      "title": "CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching)",
+      "claim": "The CogACT paper (Table 1) reports 74.8% average success on the four SIMPLER Google Robot tasks under Visual Matching (Pick Coke Can 91.3, Move Near 85.0, Open/Close Drawer 71.8, Open Top Drawer and Place Apple 50.9), 61.3% under Variant Aggregation, and (Table 2) 51.3% average on the four WidowX tasks under Visual Matching. Pretrained checkpoints are released on Hugging Face.",
+      "method": "CogACT",
+      "benchmark": "SIMPLER",
+      "source": {
+        "label": "CogACT paper (arXiv:2411.19650), Tables 1-2",
+        "url": "https://arxiv.org/abs/2411.19650"
+      },
+      "paper": "https://arxiv.org/abs/2411.19650",
+      "status": "partially_replicated",
+      "summary": "An independent run (microsoft/CogACT issue #48) following the official evaluation instructions published one measured mismatch: Open Top Drawer and Place Apple under Visual Matching at 38.89% against the reported 50.9%, more than 10 points behind. The evaluator described the other seven Google Robot task results qualitatively as 'good' without publishing scores, so their agreement with the paper is asserted, not measured. A CogACT author re-verified 50.9% on their side, attributed a few percentage points of variation to simulator versions and random seeds, and agreed that 39% is unusually low; the issue remains open with the discrepancy unresolved. Even if all other task scores matched exactly, the single measured mismatch would pull the Visual Matching average below the claimed 74.8%. Adjacent evidence: the allenai vla-evaluation-harness reproduced DB-CogACT, a third-party re-training of CogACT by Dexmal, at 63.5% on SIMPLER WidowX against that model's own 69.5% reference - a different model, so adjacent here; the Dexmal model card quotes CogACT's 51.3% paper average as its baseline. The partially_replicated status rests on one measured task result plus qualitative support for the other seven from a single community run, and is tentative; episode counts and environment versions were not pinned in the report.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "microsoft/CogACT issue #48: independent run measured Open Top Drawer and Place Apple (Visual Matching) at 38.89% vs 50.9% reported, and described the other seven task results qualitatively as good without publishing scores; author re-verified 50.9% and called 39% unusually low; open",
+          "url": "https://github.com/microsoft/CogACT/issues/48",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "pull_request",
+          "label": "allenai/vla-evaluation-harness PR #25: DB-CogACT (Dexmal's re-training of CogACT) reproduced at 63.5% on SIMPLER WidowX vs its own 69.5% reference; a different model, adjacent to the CogACT claim",
+          "url": "https://github.com/allenai/vla-evaluation-harness/pull/25",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-04",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same SIMPLER Google Robot tasks evaluated through the authors' official scripts and released checkpoints. The evaluator published exactly one score (38.89% on Open Top Drawer and Place Apple, Visual Matching); the other seven tasks are qualitative reports only. Episode counts and environment versions were not stated.",
+        "setup": "Single community run following the repo instructions; the authors note sensitivity to simulator versions and random seeds of a few percentage points, which does not account for the 12-point single-task gap.",
+        "author_overlap": "None identified: the issue reporter (Boltzmachine) shows no affiliation with the CogACT authors; the responding maintainer (arnoldland) is a CogACT author and their re-verification is the claim side, not independent evidence."
+      }
+    },
+    {
+      "id": "CL-0014",
+      "title": "X-VLA reports 98.1% average success on LIBERO",
+      "claim": "The X-VLA paper (Table 2) reports 98.1% average success across the four LIBERO suites for the 0.9B model (Spatial 98.2, Object 98.6, Goal 97.8, Long 97.6), plus SimplerEnv WidowX 95.8, CALVIN ABC-to-D average length 4.43, and RoboTwin-2.0 Easy 70.0. Official checkpoints are released on Hugging Face (2toINF).",
+      "method": "X-VLA (soft-prompt VLA, 0.9B)",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "X-VLA paper (arXiv:2510.10274), Table 2",
+        "url": "https://arxiv.org/abs/2510.10274"
+      },
+      "paper": "https://arxiv.org/abs/2510.10274",
+      "status": "replicated",
+      "summary": "The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1% over 2000 episodes (4 suites x 10 tasks x 50 episodes; per-suite Spatial 97.8 vs 98.2, Object 98.6 vs 98.6, Goal 98.0 vs 97.8, Long 95.2 vs 97.6), with an 18-item pipeline audit showing no discrepancies. The same report reproduced the other headline benchmarks within small margins: CALVIN ABC-to-D average length 4.30 vs 4.43 (1000 sequences), SimplerEnv WidowX 94.8% vs 95.8%, RoboTwin-2.0 Easy 67.2% vs 67.15 for the released checkpoint (the paper's 70.0 was not matched task by task). One discrepancy is documented on SimplerEnv Google Robot: the harness measured 100% (VM) and 80.8% (VA) against the GitHub README's self-reported best rollouts of 98.3 and 84.0, while the paper's Table 2 reports lower aggregate values (VM 80.4, VA 75.7); the paper and repo numbers differ from each other, and the harness result straddles them. The report also records a sensitivity pitfall: feeding observation states instead of controller states drops LIBERO to about 42%, since the coordinate frames differ by roughly 90 degrees. The replicated status rests on one independent evaluation pipeline; it is rigorous and multi-benchmark but remains a single evaluator.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness X-VLA reproduction report: LIBERO 97.4% vs 98.1% (2000 episodes, 18-item pipeline audit clean); CALVIN 4.30 vs 4.43; SimplerEnv WidowX 94.8% vs 95.8%; RoboTwin Easy 67.2% vs 67.15 (checkpoint); documents Google Robot VM/VA paper-vs-repo discrepancy and the controller-states pitfall",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/xvla.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "last_checked": "2026-12-05",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Same four LIBERO suites with the official shared-weights checkpoint, 50 episodes per task (2000 total), matching the paper's protocol; the harness's 18-item pipeline audit found no discrepancies with the official evaluation path.",
+        "setup": "Independent evaluator (allenai vla-evaluation-harness) running the official 2toINF/X-VLA-Libero checkpoint in its own harness and containers; per-episode results archived in the repository (data/xvla-libero/).",
+        "author_overlap": "None identified: the allenai harness (AI2) is unaffiliated with the X-VLA authors (2toinf)."
+      }
+    },
+    {
+      "id": "CL-0015",
+      "title": "UniVLA reports 95.2% average success on LIBERO",
+      "claim": "The UniVLA paper (Table I, arXiv v1) and the OpenDriveLab/UniVLA README report 95.2% average success across the four LIBERO suites for the full-data model (Spatial 96.5, Object 96.8, Goal 95.6, Long 92.0). Other papers quote a slightly different average (95.4) for the same model. Pretrained and LIBERO-finetuned checkpoints (e.g. qwbu/univla-7b-224-sft-libero) are released.",
+      "method": "UniVLA",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "UniVLA paper (arXiv:2505.06111), Table I",
+        "url": "https://arxiv.org/abs/2505.06111"
+      },
+      "paper": "https://arxiv.org/abs/2505.06111",
+      "status": "untested",
+      "summary": "No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduction reports (no UniVLA report), and the other entries' sources. Adjacent evidence only: in issues #26 and #7 users who fine-tuned on LIBERO-Spatial with far smaller effective batch sizes than the authors' setup (single GPU, or total batch 4 versus 128) reported success below 60% and below 5%; the maintainer attributed this to the batch-size and learning-rate mismatch, and in #7 the maintainer could not reproduce the user's training curve on one GPU either. These runs deviate from the published recipe, so they are not comparable attempts and do not count for or against the claim. Issue #54 raises a question about latent-action token indexing between training and evaluation; the maintainer replied it is negligible, and it is unresolved from the thread. The ledger will update this entry if a comparable evaluation of the released checkpoints appears.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "OpenDriveLab/UniVLA issue #26: single-GPU LIBERO-Spatial fine-tune scored below 60%; maintainer points to batch size and learning rate; recipe deviates, not comparable",
+          "url": "https://github.com/OpenDriveLab/UniVLA/issues/26",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "OpenDriveLab/UniVLA issue #7: LIBERO-Spatial fine-tune with total batch 4 (authors use 128) scored below 5%; maintainer could not reproduce the user's curve either; recipe deviates, not comparable",
+          "url": "https://github.com/OpenDriveLab/UniVLA/issues/7",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "OpenDriveLab/UniVLA issue #54 (open): question about latent-action token selection between training and evaluation; maintainer says the impact is negligible",
+          "url": "https://github.com/OpenDriveLab/UniVLA/issues/54",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-06",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Not applicable: no comparable attempt found. The adjacent runs use the same LIBERO-Spatial suite but a different training batch setup.",
+        "setup": "Adjacent runs used 1-2 GPUs with total batch sizes far below the authors' 128; no evaluation of the released checkpoints with measured scores was found.",
+        "author_overlap": "Not applicable: the issue reporters are unaffiliated; maintainer replies are claim-side, not evidence."
+      }
+    },
+    {
+      "id": "CL-0016",
+      "title": "VLA-JEPA reports 97.2% average success on LIBERO",
+      "claim": "The VLA-JEPA project page and paper (arXiv:2602.10098) report 97.2% average success across the four LIBERO suites (Spatial 96.2, Object 99.6, Goal 97.2, LIBERO-10 95.8), from a released checkpoint (VLA-JEPA-LIBERO) evaluated with the authors' own code.",
+      "method": "VLA-JEPA",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "VLA-JEPA project page, LIBERO results table",
+        "url": "https://ginwind.github.io/VLA-JEPA/"
+      },
+      "paper": "https://arxiv.org/abs/2602.10098",
+      "status": "partially_replicated",
+      "summary": "One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-reported figure and the episode count was not stated. The same evaluator retrained the model following the paper's configuration and got around 95.7%, and said the gap appeared when reproducing the pretraining stage from scratch; fine-tuning from the released pretrain checkpoint came close to the paper result. Issue #25 reports that a 30k-step fine-tune from the released pretrain checkpoint scored 68.7 versus 79.5 on LIBERO-Plus (a different benchmark); the authors replied that the released training code differed slightly from the code that produced the checkpoint and said they have fixed it. Issue #16 reports 70-80% from the released checkpoint in a partial log (30 of 41 episodes) with no resolution in the thread, so it is adjacent: setup details are not given. A second source tests a converted artifact on one suite: the allenai vla-evaluation-harness measured lerobot/VLA-JEPA-LIBERO on LIBERO-Long at 96.0% (100 episodes, seed 7) and the LeRobot docs list 96 successes of 100 on that suite, but the same docs table shows 93.0% in its rate column, which does not match 96 of 100, and its overall 96.5% does not match its own success counts (387 of 400 is 96.75%). Because that table is internally inconsistent and the checkpoint is a LeRobot conversion, it is adjacent and not compared against the 95.8% Long claim here. Status is tentative: one measured overall result that is close to the claim, plus an unresolved retraining gap.",
+      "evidence": [
+        {
+          "type": "issue",
+          "label": "ginwind/VLA-JEPA issue #21: released LIBERO checkpoint evaluated at about 96.6% vs 97.2% reported; independent retrain about 95.7%; gap in pretraining reproduction; episode count not stated",
+          "url": "https://github.com/ginwind/VLA-JEPA/issues/21",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "ginwind/VLA-JEPA issue #25: 30k fine-tune scored 68.7 vs 79.5 on LIBERO-Plus (different benchmark); authors say the released training code differed from the one used for the checkpoint and was fixed",
+          "url": "https://github.com/ginwind/VLA-JEPA/issues/25",
+          "role": "adjacent"
+        },
+        {
+          "type": "issue",
+          "label": "ginwind/VLA-JEPA issue #16: released checkpoint reported at 70-80% in a partial log; setup not given, unresolved",
+          "url": "https://github.com/ginwind/VLA-JEPA/issues/16",
+          "role": "adjacent"
+        },
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness: LeRobot-converted VLA-JEPA-LIBERO checkpoint scored 96.0% on LIBERO-10 only (100 episodes); single suite, converted artifact",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+          "role": "adjacent"
+        },
+        {
+          "type": "docs",
+          "label": "LeRobot VLA-JEPA docs: expected-results table lists 96 successes of 100 on libero_10 beside 93.0%; rates and counts are inconsistent",
+          "url": "https://huggingface.co/docs/lerobot/en/vla_jepa",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-07",
+      "checked_by": "Claim Ledger agent, reviewed against the cited pages",
+      "checks": {
+        "task_match": "Issue #21 used the released LIBERO checkpoint with the authors' code on the four LIBERO suites; the allenai run covers LIBERO-10 only through the LeRobot conversion.",
+        "setup": "Issue #21 reports hardware as 8x H20 for the retrain; episode counts and seeds for the 96.6% evaluation were not stated. The allenai run used 10 tasks x 10 episodes, seed 7.",
+        "author_overlap": "None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors' replies are claim-side."
+      }
+    },
+    {
+      "id": "CL-0017",
+      "title": "FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10",
+      "claim": "The LeRobot policy docs at v0.6.0 report the released FastWAM checkpoint (ZibinDong/fastwam_libero_uncond_2cam224) at 94.0% success on LIBERO-10 over 500 episodes and a 96.4% average across the four LIBERO suites; the checkpoint's model card states 97.6% success on all LIBERO tasks. FastWAM (arXiv:2603.16666) is a world action model built on Wan2.2 with an action diffusion expert.",
+      "method": "FastWAM",
+      "benchmark": "LIBERO",
+      "source": {
+        "label": "LeRobot FastWAM policy docs at v0.6.0, LIBERO results table",
+        "url": "https://github.com/huggingface/lerobot/blob/v0.6.0/docs/source/policy_fastwam_README.md"
+      },
+      "paper": "https://arxiv.org/abs/2603.16666",
+      "status": "not_reproduced",
+      "summary": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint at the LeRobot v0.6.0 pin. The checkpoint fails to load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect. Separately, on rollout the harness reports 0 of 10 episodes through its model-server bridge and 0 of 20 with the documented lerobot-eval reproduction command; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness LeRobot reproduction report: the FastWAM checkpoint fails to load without the tokenizer_model_id override ('upstream defect'); separately it scored 0/10 through the bridge and 0/20 with the documented lerobot-eval v0.6.0 command on LIBERO-10",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "ZibinDong/fastwam_libero_uncond_2cam224 model card: 'Checkpoint trained and evaluated on LIBERO tasks: 97.6% SR on all tasks'; LeRobot-format release with Wan2.2 sidecar files",
+          "url": "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224",
+          "role": "adjacent"
+        },
+        {
+          "type": "repo",
+          "label": "FastWAM repo updates after the v0.6.0 port: scheduler shift default changed to 1.0 (set 5.0 for the original checkpoints), native LeRobot v3.0 support, new optional-IDM checkpoint reported at 95.8% on LIBERO-Long",
+          "url": "https://github.com/yuantianyuan01/FastWAM",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same checkpoint and same suite: allenai ran ZibinDong/fastwam_libero_uncond_2cam224 on LIBERO-10 with the LeRobot doc's own reproduction command.",
+        "setup": "lerobot-eval at the v0.6.0 pin, 0/20 with the documented command; bridge run 0/10 (10 tasks x 10 episodes, seed 7, one H100). The published number used 500 episodes per suite.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with the FastWAM authors (Tsinghua / Galaxea AI)."
+      },
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs, the LeRobot policy doc at v0.6.0 and the FastWAM repo"
+    },
+    {
+      "id": "CL-0018",
+      "title": "StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants",
+      "claim": "The StarVLA framework README reports, for Qwen3-VL-OFT as a single policy, 97.8% on LIBERO Spatial and a 96.6% four-suite average, and SimplerEnv WidowX Visual Matching averages of 58.6% (Qwen2.5-VL-FAST) to 65.3% (Qwen3-VL-GR00T) from the authors' shipped eval logs. StarVLA is a framework with pluggable backbones and action heads; there is no formal paper and results are published in the repo.",
+      "method": "StarVLA",
+      "benchmark": "LIBERO, SimplerEnv",
+      "source": {
+        "label": "StarVLA repo README results (branch starVLA)",
+        "url": "https://github.com/starVLA/starVLA"
+      },
+      "status": "partially_replicated",
+      "summary": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness cites 42.7% as the reported score for that combination in its summary row, while its own reported-scores table lists 59.6% for the variant, so the exact reference is unclear; 20.8% sits far below either. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness StarVLA reproduction report: LIBERO Spatial 96.8% vs 97.8% (within CI); SimplerEnv WidowX 66.7% vs 65.3% (Qwen3-GR00T) and 64.6% vs 58.6% (Q2.5-FAST); Qwen3-OFT on SimplerEnv 20.8% vs 42.7%, gap traced to the environment",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/starvla.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same benchmarks and official checkpoints (StarVLA/Qwen3-VL-OFT-LIBERO-4in1, StarVLA/Qwen3VL-GR00T-Bridge-RT-1, StarVLA/Qwen-FAST-Bridge-RT-1).",
+        "setup": "LIBERO Spatial 10 tasks x 50 episodes; SimplerEnv 4 tasks x 24 episodes with the reference adaptive ensemble (horizon 7, alpha 0.1); reported SimplerEnv numbers come from the authors' shipped eval logs.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with the StarVLA authors."
+      },
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the StarVLA repo"
+    },
+    {
+      "id": "CL-0019",
+      "title": "Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks",
+      "claim": "The Cosmos Policy paper (arXiv:2601.16163) reports 67.1% mean success over seeds 195-197 on 24 RoboCasa atomic tasks for the released nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint, a video-diffusion policy fine-tuned from Cosmos-Predict2-2B (50 demonstrations per task).",
+      "method": "Cosmos Policy",
+      "benchmark": "RoboCasa",
+      "source": {
+        "label": "Cosmos Policy paper (arXiv:2601.16163), RoboCasa results",
+        "url": "https://arxiv.org/abs/2601.16163"
+      },
+      "paper": "https://arxiv.org/abs/2601.16163",
+      "status": "replicated",
+      "summary": "The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), within the 95% CI (about +/-2.7 pp) of the reported 67.1% three-seed mean. Documented deviations: per-episode initial states unseeded where upstream seeds them deterministically, RoboCasa v0.2 on robosuite 1.5.0 instead of the upstream pre-v0.2 pin on 1.5.1, default controller config, and 19 episodes lost to an EGL error excluded. The run covers one seed against the paper's three-seed mean.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness Cosmos Policy reproduction report: 66.2% pooled (task mean 66.3%) vs 67.1% reported, within the 95% CI",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/cosmos_policy.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same 24 RoboCasa atomic tasks and the official nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint.",
+        "setup": "50 episodes per task, seed 195 only (paper averages seeds 195-197); simulator and controller deviations documented in the report.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with NVIDIA."
+      },
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
+    },
+    {
+      "id": "CL-0020",
+      "title": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
+      "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels. As digitized from Fig. 5 by the allenai reproduction report, at delay d = 0..4 soft RTC scores about 0.922, 0.893, 0.843, 0.747, 0.618 against naive chunking's 0.915, 0.753, 0.708, 0.584, 0.493 (12-level averages, official checkpoints and eval code).",
+      "method": "Real-Time Chunking (RTC)",
+      "benchmark": "Kinetix",
+      "source": {
+        "label": "RTC paper (arXiv:2506.07339), Fig. 5",
+        "url": "https://arxiv.org/abs/2506.07339"
+      },
+      "paper": "https://arxiv.org/abs/2506.07339",
+      "status": "replicated",
+      "summary": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). Against an adjusted reference run (Kinetix v3 success reading, f32 physics), its own sync harness passed both pre-registered criteria in 17 of 20 conditions; its 10 Hz wall-clock simulation with injected latency matched the sync harness in 18 of 20 and the adjusted reference in 19 of 20. This checks that a wall-clock implementation of the protocol agrees with the paper's sync protocol in simulation; it does not independently validate physical-robot deployment. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; sync harness passes both criteria in 17/20 conditions, 10 Hz wall-clock latency simulation matches sync in 18/20 and the adjusted reference in 19/20; trampoline floating-point bistability documented",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/rtc.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same 12 Kinetix levels, methods (naive, RTC soft/hard, BID) and official checkpoints (bc/31, bc/7).",
+        "setup": "Harness pins Kinetix v3.0.0 vs the paper's cf7453e (different success reading, handled via a matched reference run), f32 physics dots; live mode at 10 Hz; RNG streams differ, so trajectories match only statistically.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with Physical Intelligence."
+      },
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
+    },
+    {
+      "id": "CL-0021",
+      "title": "DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX",
+      "claim": "Dexbotic's DB-CogACT, a CogACT 7B fine-tune on the DexboticVLM stack (arXiv:2510.23511), reports a 94.9% four-suite LIBERO average (Spatial 93.8, Object 97.8, Goal 96.2, Long 91.8), a 4.06 average chain length on CALVIN ABC->D and 69.5% on SimplerEnv WidowX Visual Matching, with a separate official checkpoint per benchmark.",
+      "method": "DB-CogACT",
+      "benchmark": "LIBERO, CALVIN, SimplerEnv",
+      "source": {
+        "label": "Dexbotic repo and released checkpoint cards",
+        "url": "https://github.com/Dexmal/dexbotic"
+      },
+      "paper": "https://arxiv.org/abs/2510.23511",
+      "status": "partially_replicated",
+      "summary": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp on average, 4 tasks x 24 episodes); the per-task reported scores on the checkpoint card (Spoon 87.5, Carrot 65.3, Stack 29.2, Eggplant 95.8) diverge much more per task (Carrot -32 pp, Stack +12.5 pp) than the average suggests. Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness Dexbotic reproduction report: LIBERO 94.7% vs 94.9% and CALVIN 4.02 vs 4.06 reproduced; SimplerEnv WidowX 63.5% vs 69.5% reported",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/dexbotic.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same benchmarks and the official per-benchmark Dexmal checkpoints (libero-db-cogact, calvin-db-cogact, simpler-db-cogact).",
+        "setup": "LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step; per-task reported SimplerEnv scores from the Dexmal/simpler-db-cogact card.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with Dexmal."
+      },
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the Dexbotic repo"
+    },
+    {
+      "id": "CL-0022",
+      "title": "RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots",
+      "claim": "The RT-1 paper (arXiv:2212.06817, Sec. 6.2 and Table 2) reports 97% success on more than 200 evaluated instructions sampled from its training distribution, 76% on 21 unseen instructions, and 83% and 59% on its distractor- and background-robustness evaluations; against baselines trained on the same data, that is 25% above the next best on seen tasks, 36% above on distractors and 18% above on backgrounds. The model is trained on over 700 distinct instructions and about 130k demonstrations from 13 robots. Code and checkpoints were later released in google-research/robotics_transformer.",
+      "method": "RT-1",
+      "benchmark": "Google EDR real-robot task suite",
+      "source": {
+        "label": "RT-1 paper (arXiv:2212.06817)",
+        "url": "https://arxiv.org/abs/2212.06817"
+      },
+      "paper": "https://arxiv.org/abs/2212.06817",
+      "status": "untested",
+      "collection": "landmark",
+      "landmark_note": "RT-1 anchors the modern VLA line, but its headline results (97% on 200+ seen instructions, 76% on unseen) have never had a comparable independent rerun: reproducing them needs Google's robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.",
+      "summary": "No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59% background robustness) was found. The released code and checkpoints make the model runnable, but the claims are bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "google-research/robotics_transformer: released RT-1 inference code and checkpoints; no independent evaluation of the real-robot task set",
+          "url": "https://github.com/google-research/robotics_transformer",
+          "role": "adjacent"
+        },
+        {
+          "type": "paper",
+          "label": "SIMPLER (arXiv:2405.05941): real-to-sim evaluation of RT-1 checkpoints; shares Google co-authors with RT-1 and tests sim proxies, not the real 700-instruction claim",
+          "url": "https://arxiv.org/abs/2405.05941",
+          "role": "adjacent"
+        }
+      ],
+      "last_checked": "2026-12-09",
+      "checked_by": "Claim Ledger agent, reviewed against the RT-1 paper, the released repo and SIMPLER"
+    },
+    {
+      "id": "CL-0023",
+      "title": "Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",
+      "claim": "The Transporter Networks paper (CoRL 2020, Sec. 4.1 and Table 2) reports, in the original Ravens simulation with a 0-100 metric that gives partial credit on multi-step tasks (best-validation model, mean over 100 unseen test runs per task), 100.0 on block-insertion and 56.2 on stack-block-pyramid when trained with 100 demonstrations.",
+      "method": "Transporter Networks",
+      "benchmark": "Ravens (simulation)",
+      "source": {
+        "label": "Transporter Networks paper (CoRL 2020), Table 2",
+        "url": "https://proceedings.mlr.press/v155/zeng21a/zeng21a.pdf"
+      },
+      "paper": "https://proceedings.mlr.press/v155/zeng21a.html",
+      "status": "partially_replicated",
+      "collection": "landmark",
+      "landmark_note": "A replication number only means something against the same metric: this port's binary pyramid completion (85.0) and its partial-credit pyramid reward (91.8) would tell different stories against the paper's 56.2 partial-credit result. Match the metric and the task before comparing replication numbers.",
+      "summary": "An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion scored 100.0, matching the paper, and stack-block-pyramid scored 91.8 on cumulative partial-credit reward, above the paper's 56.2. The port also reports a binary pyramid completion of 85.0, which is a different metric and cannot be compared with the paper's partial-credit 56.2. Scope: these two Ravens tasks only; nothing follows about the paper's physical-robot results, the other eight tasks, exact test seeds, or why the port scored higher. A separate TU Delft student rerun of the original TensorFlow code on a different task (assembling-kits) found an accuracy of 0.22 at 1k training steps vs 0.79 at 40k steps with 100 demos, showing the published numbers are sensitive to training budget; it is adjacent, not a same-task result.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "thomaschabal/transporter-nets-torch: independent PyTorch port, 40k steps, 100 test cases; at 100 demos block-insertion 100.0 (matches) and stack-block-pyramid 91.8 cumulative reward vs 56.2 in the paper; binary pyramid completion 85.0 is a different metric",
+          "url": "https://github.com/thomaschabal/transporter-nets-torch",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "other",
+          "label": "TU Delft student rerun of the original TensorFlow Ravens: assembling-kits accuracy 0.22 at 1k training steps vs 0.79 at 40k (100 demos); training-budget sensitivity, different task",
+          "url": "https://hackmd.io/@JesseDolfin/BkMA5SBXh",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same tasks (block-insertion, stack-block-pyramid in Ravens), same 100-demo training column and the same partial-credit metric for the 91.8 vs 56.2 comparison; the port's binary completion is a different metric and is excluded. The TU Delft rerun covers a different task (assembling-kits) and is adjacent.",
+        "setup": "Port: PyTorch reimplementation, 40k training steps, 100 test cases from the test set; paper: TensorFlow Ravens, best-validation model, mean of 100 unseen test runs; exact seeds not matched.",
+        "author_overlap": "None identified: the port author and the TU Delft students are unaffiliated with the paper's Google authors."
+      },
+      "last_checked": "2026-12-10",
+      "checked_by": "Claim Ledger agent, reviewed against the paper PDF, the port README and the TU Delft write-up"
+    },
+    {
+      "id": "CL-0024",
+      "title": "RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions",
+      "claim": "The RoboDojo benchmark paper (arXiv:2607.04434, Table 1, leaderboard frozen 2026-07-03) reports pi0.5, fine-tuned from pi05_base and evaluated on 42 bimanual simulation tasks, at an overall score of 11.41 and 6.91% success, averaged over five capability dimensions (Generalization 13.37/8.17%, Precision 12.40/5.50%, Long-Horizon 23.54/14.67%, Memory 5.78/4.56%, Open 1.98/1.67%; score and success rate x100, three training seeds, 50 trials per task).",
+      "method": "pi0.5 (RoboDojo benchmark)",
+      "benchmark": "RoboDojo",
+      "source": {
+        "label": "RoboDojo paper (arXiv:2607.04434), Table 1 leaderboard",
+        "url": "https://arxiv.org/abs/2607.04434"
+      },
+      "paper": "https://arxiv.org/abs/2607.04434",
+      "status": "replicated",
+      "summary": "The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the reported 11.41 / 6.91% (2,040 scored episodes of 2,100; 127 unstable layouts skipped per the published protocol). Per-dimension results sit within a few points of the reported three-seed means. The run used one training seed instead of three, so no standard deviation; everything else followed the official protocol, and the harness verified its adapter replays upstream's own evaluation loop exactly on checked tasks.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness RoboDojo reproduction: official leaderboard checkpoint, seed 0, overall 10.79 / 6.79% vs 11.41 / 6.91% reported; per-dimension table and adapter-vs-upstream validation documented",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robodojo.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same 42 tasks, metrics (score and success) and checkpoint (RoboDojo-released pi0.5 leaderboard weights); benchmark pinned at c3af1ac vs the paper's 2026-07-03 freeze.",
+        "setup": "One training seed (0) instead of three, so no std; 127 of 2,100 episodes skipped as unstable layouts per the protocol; throughput constraints documented.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboDojo authors and Physical Intelligence."
+      },
+      "last_checked": "2026-12-10",
+      "checked_by": "Claim Ledger agent, reviewed against the RoboDojo paper Table 1 and the allenai reproduction doc"
+    },
+    {
+      "id": "CL-0025",
+      "title": "RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite",
+      "claim": "The RoboMME benchmark paper (arXiv:2603.04639, Table 3) reports the pi0.5 baseline without memory at 17.93% average success across its 16 tasks (50 episodes per task; the run count behind the averages is uncertain: the paper's generic protocol describes nine runs as three checkpoints x three seeds, while its prior-methods paragraph, which covers this baseline, says three), with counting-suite per-task scores of BinFill 30.00, PickXTimes 42.89, SwingXTimes 35.56 and StopCube 6.67 (suite mean 28.78).",
+      "method": "pi0.5 baseline (RoboMME benchmark)",
+      "benchmark": "RoboMME",
+      "source": {
+        "label": "RoboMME paper (arXiv:2603.04639), Table 3",
+        "url": "https://arxiv.org/abs/2603.04639"
+      },
+      "paper": "https://arxiv.org/abs/2603.04639",
+      "status": "replicated",
+      "summary": "The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCube 4.0%, mean 25.5% against the paper's per-task mean of 28.78%, a gap of 3.3 percentage points. That comparison is descriptive only: the harness's significance calculation compares against its disputed 22.72% figure rather than the paper's per-task numbers, and a single-seed rerun does not establish seed variance. Per-task ordering is mostly preserved with one reversal: the paper ranks PickXTimes (42.89) above SwingXTimes (35.56), while the rerun reverses them (40.0 vs 36.0); BinFill and StopCube stay third and fourth in both. One inconsistency to note: the harness doc quotes 22.72% as the paper's counting-suite figure, but Table 3's per-task numbers average to 28.78%; this entry compares against the paper's per-task numbers and treats the 22.72 quote as unresolved. The other 13 memory-augmented variants and the three remaining suites are not yet evaluated by the harness, so this status covers only the baseline on the counting suite.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "allenai/vla-evaluation-harness RoboMME reproduction: official Yinpei/pi05_baseline checkpoint, counting suite 4x50 episodes one seed, mean 25.5% (per-task table); its quoted 22.72% reported figure conflicts with the paper Table 3 per-task mean of 28.78%",
+          "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robomme.md",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same checkpoint (Yinpei/pi05_baseline), same counting suite (BinFill, PickXTimes, SwingXTimes, StopCube), 50 episodes per task; the other suites and variants are out of scope.",
+        "setup": "200 episodes, one seed, vs the paper's Table 3 averages (run count uncertain: the paper's generic protocol says nine runs as 3 checkpoints x 3 seeds, its prior-methods paragraph covering this baseline says three, and the harness doc describes the paper figures as nine-run averages); state truncation to 8D and prompt lowercasing documented by the harness; GPU render path, cpu re-run pending upstream issue #112.",
+        "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboMME authors."
+      },
+      "last_checked": "2026-12-10",
+      "checked_by": "Claim Ledger agent, reviewed against the RoboMME paper Table 3 (PDF) and the allenai reproduction doc"
     }
-   ],
-   "last_checked": "2026-11-24",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same LIBERO suites as the claim; one run used the released checkpoints, one retrained.",
-    "setup": "Retrain with a single trial; separate run with 100 rollouts per suite. Neither is 3 seeds x 50 episodes.",
-    "author_overlap": "None identified: both attempts are by third-party GitHub users."
-   }
-  },
-  {
-   "id": "CL-0002",
-   "title": "LeRobot reproduces Pi0.5 LIBERO results (97.5% average)",
-   "claim": "LeRobot's lerobot/pi05_libero_finetuned checkpoint reproduces published Pi0.5 LIBERO performance: 97.0 Spatial, 99.0 Object, 98.0 Goal, 96.0 Long, 97.5 average, versus 96.85 average for OpenPI.",
-   "method": "Pi0.5 (LeRobot port)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "LeRobot LIBERO docs, Reproducing published results",
-    "url": "https://huggingface.co/docs/lerobot/en/libero"
-   },
-   "paper": null,
-   "status": "replicated",
-   "summary": "One outside evaluator first measured 71.75% average with a non-documented setup. After setting policy.n_action_steps=10 as the docs specify, they reported 96.75% average against the documented 97.5%, a near match from a single run with 10 episodes per task. A second independent source now covers one suite: the allenai vla-evaluation-harness measured lerobot/pi05_libero_finetuned at 100/100 on LIBERO Object (100 episodes, seed 7) at bridge integration time, with a separate 10/10 check re-validated at the v0.6.0 pin, against the 99.0 in LeRobot's docs; it does not cover the other three suites. One evaluator on the full average is limited evidence: it does not show the result holds across seeds, simulators or hardware. The n_action_steps setting changes results a lot, so check it when comparing numbers.",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #2114: 71.75% then 96.75% after documented n_action_steps=10",
-     "url": "https://github.com/huggingface/lerobot/issues/2114",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: lerobot/pi05_libero_finetuned scored 100/100 on LIBERO Object (LeRobot docs report 99.0) at bridge integration time; a separate 10/10 check re-validated at the v0.6.0 pin; covers one suite only",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "independent_attempt"
+  ],
+  "collections": {
+    "landmark": {
+      "title": "Landmark claims",
+      "intro": "Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader."
     }
-   ],
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same LIBERO task set as the documented target.",
-    "setup": "Reporter's run after following the documented setup; single evaluator.",
-    "author_overlap": "None identified in the cited issue."
-   }
-  },
-  {
-   "id": "CL-0003",
-   "title": "LeRobot Pi0 LIBERO checkpoint matches reported success rates",
-   "claim": "lerobot/pi0_libero_finetuned achieves LIBERO success rates in line with those reported for it. The four-suite target is unverified: the reporter in issue #2114 cites a leaderboard and the original repository, and no contemporaneous primary score table for this exact checkpoint was found on its Hugging Face model card (checked 2026-11-25) or in the LeRobot LIBERO docs, whose published results table covers Pi0.5 only.",
-   "method": "Pi0 (LeRobot port)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "Claim as described in huggingface/lerobot issue #2114 (target figures not independently pinned)",
-    "url": "https://github.com/huggingface/lerobot/issues/2114"
-   },
-   "paper": null,
-   "status": "not_reproduced",
-   "summary": "Observation 1 (four suites, issue #2114): an outside user measured 64.75% average (Spatial 69, Object 72, Goal 83, Long 35) and, after changing MuJoCo version and seed, 71%, which they described as 10 to 20 points under the figures they were comparing to. A LeRobot maintainer replied that the Pi0 checkpoint needs more training to reach paper-level results. Observation 2 (LIBERO-Goal only, issue #2156, a different user): about 75% with n_action_steps=50 and about 90% with n_action_steps=10 for the same checkpoint. This is one suite, so it says nothing about the other three. Together: results for this checkpoint depend strongly on evaluation settings, and the reference target is not pinned here, so this ledger cannot say how large the gap is. 'Not reproduced' reflects a third-party attempt that did not match what the reporter expected, not that anything was misreported. Checkpoint versions may also have changed since (the model card now names a v044 variant).",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #2114: 64.75% then 71%, maintainer comment on needing more training",
-     "url": "https://github.com/huggingface/lerobot/issues/2114",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #2156: LIBERO-Goal only, ~75% (n_action_steps=50) vs ~90% (n_action_steps=10); maintainer describes multiple training runs",
-     "url": "https://github.com/huggingface/lerobot/issues/2156",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "other",
-     "label": "Hugging Face model card lerobot/pi0_libero_finetuned: no four-suite score table found",
-     "url": "https://huggingface.co/lerobot/pi0_libero_finetuned",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-11-25",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Issue #2114 uses the LIBERO suites; #2156 covers LIBERO-Goal only. The four-suite target is unverified.",
-    "setup": "Settings differ between runs (see summary); checkpoint is the published pi0 LIBERO model.",
-    "author_overlap": "None identified in the cited issues."
-   }
-  },
-  {
-   "id": "CL-0004",
-   "title": "OpenVLA-OFT reaches 97.1% average success on LIBERO",
-   "claim": "OpenVLA-OFT with task-specific policies reaches 97.1% average success across the four LIBERO suites (97.6% on LIBERO-Spatial), averaged over three random seeds per the authors; a single policy trained on all four suites scores 96.8%.",
-   "method": "OpenVLA-OFT",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "openvla-oft LIBERO.md",
-    "url": "https://github.com/moojink/openvla-oft/blob/main/LIBERO.md"
-   },
-   "paper": null,
-   "status": "partially_replicated",
-   "summary": "Mixed, with setup explanations now documented. The joint-policy part of the claim has a rigorous match: the allenai vla-evaluation-harness reproduced the released joint checkpoint (moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10) at 96.7% average against the paper's 96.8% for a single policy trained on all four suites (2000 episodes, 50 per task), and reproduced LIBERO-Plus at 68.5% vs 67.9% over 10,030 perturbed episodes. For the 97.1% headline (task-specific policies), evidence remains mixed: a third-party LeRobot port evaluated released checkpoints at 96.85% average over 500 episodes per suite; in issue #150 one user reached 95.8% average (Spatial 93.2%) and a commenter about 99% on Spatial after pinning mujoco 3.3.2; but the allenai harness scored the released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%), which it attributes to insufficient training of those checkpoints, and issue #128 reported Spatial at 56.6-58.0%. Two sensitivity mechanisms are now documented: the allenai report isolates a quaternion-to-axis-angle antipodal-normalization difference that moved Goal from 83.4% to 97.4% and Long from 55.8% to 95.4% when aligned with the robosuite convention, and issue #128 discusses a MuJoCo version effect on floor rendering. Taken together: the joint-policy claim is replicated; the per-suite headline is approached by some independent runs and missed badly by others, with results sensitive to state-quaternion handling, simulator version and checkpoint choice. Status stays partially_replicated; figures come from user reports, a port's README, and one controlled harness run.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness OpenVLA-OFT reproduction report: joint checkpoint 96.7% vs 96.8% (2000 episodes) and LIBERO-Plus 68.5% vs 67.9% (10,030 episodes); released per-suite checkpoints far lower on Goal (45.8%) and Long (55.6%) in their runs; isolates a quaternion antipodal-normalization fix worth +14 points on Goal",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/oft.md",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "tc-huang/lerobot-policy-openvla-oft: 96.85% average vs 97.1% in the paper, 500 episodes per suite",
-     "url": "https://github.com/tc-huang/lerobot-policy-openvla-oft",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "moojink/openvla-oft issue #150: 95.8% average with Spatial 93.2%; a commenter reports ~99% Spatial after pinning mujoco 3.3.2",
-     "url": "https://github.com/moojink/openvla-oft/issues/150",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "moojink/openvla-oft issue #128: Spatial 56.6% and 58.0% on released checkpoints; MuJoCo version discussed",
-     "url": "https://github.com/moojink/openvla-oft/issues/128",
-     "role": "independent_attempt"
-    }
-   ],
-   "last_checked": "2026-12-05",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same LIBERO suites as the authors' LIBERO.md.",
-    "setup": "Controlled harness runs (allenai: 50 episodes per task, joint and per-suite released checkpoints) plus a LeRobot port (500 episodes per suite) and community runs; results are sensitive to quaternion axis-angle convention, MuJoCo version and which released checkpoint is used.",
-    "author_overlap": "None identified: attempts are by third-party users and a third-party port."
-   }
-  },
-  {
-   "id": "CL-0005",
-   "title": "Octo out of the box averages 29% higher success than RT-1-X across three robot setups",
-   "claim": "Zero-shot with language instructions, the released Octo model averages a 29% higher success rate than RT-1-X across three robot embodiments and setups, and performs similarly to RT-2-X on the tested WidowX and RT-1 robot tasks. 10 trials per task, two tasks per robot, tasks drawn from the pretraining distribution.",
-   "method": "Octo",
-   "benchmark": "OXE zero-shot multi-robot eval (BridgeV2 WidowX, Google robot)",
-   "source": {
-    "label": "Octo paper, Section IV-A and Fig. 4 (arXiv:2405.12213v2)",
-    "url": "https://arxiv.org/abs/2405.12213"
-   },
-   "paper": "https://arxiv.org/abs/2405.12213",
-   "status": "untested",
-   "summary": "No independent reproduction of this exact three-setup comparison was found. The nearest follow-up is SIMPLER (arXiv:2405.05941), a paired sim-and-real evaluation benchmark, but it shares authors with Octo (Pertsch, Mees, Walke, Levine, Finn, Vuong, Xiao appear on both papers) and evaluates different tasks, so it is not an independent rerun. The real numbers it aggregates for four BridgeV2 WidowX tasks (Octo-Base 33.3% / 25.0% / 0% / 25.0% vs RT-1-X 0% on all four) re-cite the original teams' own evaluations, and its simulated scores for the released Octo checkpoints fall far below the real numbers (e.g. Google robot move-near 4.2% sim vs 35.0% real), a real-to-sim gap the SIMPLER authors document. Independent attempts adjacent to the claim: one user's pre-training rerun at batch 128 vs 2048 reported much worse SIMPLER scores (issue #151, unanswered); another user's custom-sim fine-tune got 60% success with language goals but 0% with image goals, while the paper reports goal images ahead of language by 25% on WidowX tasks (issue #157, custom environment). Neither re-runs the paper's real-robot protocol. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) independently ran the released Octo checkpoint zero-shot in a new Unity simulation on a Franka Panda and observed no meaningful behavior; its tasks and embodiment differ from the paper's three setups, so it does not test this claim directly.",
-   "evidence": [
-    {
-     "type": "paper",
-     "label": "SIMPLER paper (arXiv:2405.05941): paired sim-and-real evaluation; shares authors with Octo, so not independent",
-     "url": "https://arxiv.org/abs/2405.05941",
-     "role": "adjacent"
-    },
-    {
-     "type": "repo",
-     "label": "SIMPLER repo: real and sim numbers per task for released Octo checkpoints (simpler_env/utils/metrics.py)",
-     "url": "https://github.com/simpler-env/SimplerEnv",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "octo-models/octo issue #151: pre-training rerun at batch 128 vs 2048 reports much worse SIMPLER results; unanswered",
-     "url": "https://github.com/octo-models/octo/issues/151",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "octo-models/octo issue #157: custom-sim fine-tune, language goal 60% vs image goal 0%, while the paper has goal images ahead",
-     "url": "https://github.com/octo-models/octo/issues/157",
-     "role": "adjacent"
-    },
-    {
-     "type": "repo",
-     "label": "octo-models/octo: released checkpoints and training pipeline",
-     "url": "https://github.com/octo-models/octo",
-     "role": "adjacent"
-    },
-    {
-     "type": "paper",
-     "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): released Octo checkpoint zero-shot in a new Unity sim, no meaningful behavior; different tasks and robot than the paper's setups",
-     "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-11-30",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "No attempt found on the same three-setup comparison; SIMPLER uses different tasks.",
-    "setup": "Released checkpoints were run in simulation only.",
-    "author_overlap": "SIMPLER shares authors with Octo, so it is not independent."
-   },
-   "collection": "landmark",
-   "landmark_note": "Octo's zero-shot edge over RT-1-X is widely cited from the authors' own rollouts on three setups; no independent rerun of that comparison exists, so treat the 29% gap as single-team evidence."
-  },
-  {
-   "id": "CL-0006",
-   "title": "ACT reaches 50% on sim Cube Transfer and 20% on sim Bimanual Insertion with human demonstrations",
-   "claim": "In the ACT paper's Table I, trained on 50 human demonstrations in simulation, ACT reaches 50% final success on Cube Transfer and 20% on Bimanual Insertion (86% and 32% with scripted demonstrations), averaged over 3 seeds with 50 evaluations each.",
-   "method": "ACT (Action Chunking with Transformers)",
-   "benchmark": "ALOHA sim: Transfer Cube, Bimanual Insertion",
-   "source": {
-    "label": "ACT paper, Table I (arXiv:2304.13705)",
-    "url": "https://arxiv.org/abs/2304.13705"
-   },
-   "paper": "https://arxiv.org/abs/2304.13705",
-   "status": "partially_replicated",
-   "summary": "Third-party runs of ACT in the LeRobot port land in a similar range but are not like-for-like. The LeRobot team's model card reports 83.0% on Transfer Cube over 500 episodes for its own re-implementation, and 68.0% for weights trained with the original ACT repo and evaluated in LeRobot. It says the code was heavily refactored and that its environment may score success differently (success can register on the second gripper's contact with the cube), so those figures are not directly comparable to the paper's 50%. Later users report lower numbers with the current LeRobot code: about 50-60% over 500 episodes on Transfer Cube (issue #2605, which also cites 8% on Insertion against the 20% LeRobot reports), and 66% over 50 episodes in a separate run (issue #4168). One comment in #2605 reports 34% on a custom Isaac task against 90% with the original ACT code, which is a different environment. None of these is a 3-seed, 50-evaluation rerun in the paper's own environment, so seeds, evaluation counts, environment port and success definition all differ. The evidence supports the claim loosely on Transfer Cube and is mixed on Insertion. It does not show the paper's numbers are wrong.",
-   "evidence": [
-    {
-     "type": "other",
-     "role": "independent_attempt",
-     "label": "LeRobot model card lerobot/act_aloha_sim_transfer_cube_human: 83.0% (LeRobot re-implementation) and 68.0% (original-repo weights) over 500 episodes, with caveats on code and success definition",
-     "url": "https://huggingface.co/lerobot/act_aloha_sim_transfer_cube_human"
-    },
-    {
-     "type": "issue",
-     "role": "independent_attempt",
-     "label": "huggingface/lerobot issue #2605: ~50-60% over 500 episodes on Transfer Cube, reporter could not match the model card; Insertion 8% reported in a comment",
-     "url": "https://github.com/huggingface/lerobot/issues/2605"
-    },
-    {
-     "type": "issue",
-     "role": "independent_attempt",
-     "label": "huggingface/lerobot issue #4168: 66% on Transfer Cube, 50 evaluation episodes, 100k steps at batch size 8",
-     "url": "https://github.com/huggingface/lerobot/issues/4168"
-    }
-   ],
-   "checks": {
-    "task_match": "Same two ALOHA sim tasks by name, run in LeRobot's gym-aloha port rather than the authors' original environment; the Isaac comment in #2605 is a different environment and is not counted.",
-    "setup": "Single models, 50 or 500 evaluations, current LeRobot code; paper used 3 seeds x 50. LeRobot's success check may differ (see model card).",
-    "author_overlap": "None identified: the attempts come from the LeRobot team and third-party users, not the ACT paper's authors."
-   },
-   "last_checked": "2026-11-27",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "collection": "landmark",
-   "landmark_note": "If you compare ACT numbers across codebases, check how each environment scores success first. The ported runs differ from the original in code and possibly in the success check, so a 20-point gap between implementations may be about scoring, not the method."
-  },
-  {
-   "id": "CL-0007",
-   "title": "Diffusion Policy Push-T (state, CNN) reports 0.946 max test mean score",
-   "claim": "Diffusion Policy (state-based CNN variant) reports a max test mean score of about 0.946 on the Push-T simulation task, taken from the 'max' aggregation over 3 training runs in the authors' published experiment logs (the basis of the paper's Push-T table).",
-   "method": "Diffusion Policy (CNN, state-based)",
-   "benchmark": "Push-T (simulation)",
-   "source": {
-    "label": "Diffusion Policy paper (Chi et al.) and official experiment logs for low_dim/pusht/diffusion_policy_cnn",
-    "url": "https://arxiv.org/abs/2303.04137"
-   },
-   "paper": "https://arxiv.org/abs/2303.04137",
-   "status": "partially_replicated",
-   "summary": "An independent re-implementation in LeRobot (lerobot/diffusion_pusht) trained Diffusion Policy on Push-T and measured 0.955 average max overlap and a 65.4% success rate (episodes reaching 95% overlap) over 500 evaluation episodes, against the authors' reported 0.946 max test mean score. A model trained with the original Diffusion Policy code and evaluated in the same LeRobot harness scored 0.957 average max overlap and 64.2% success, so the port matches the original implementation within about a point on both metrics. Limits: the paper's number is the best evaluation over training (max key over 3 runs), while the LeRobot numbers come from a single seed at a fixed 175k-step checkpoint; the 95%-overlap success rate has no direct counterpart in the paper's Push-T table; the training data is LeRobot's own conversion of the Push-T demonstrations. The paper's real-robot Push-T results are untested here.",
-   "evidence": [
-    {
-     "type": "other",
-     "label": "huggingface.co/lerobot/diffusion_pusht model card: 0.955 avg max overlap and 65.4% success (500 episodes); original-code model in the same harness 0.957 / 64.2%",
-     "url": "https://huggingface.co/lerobot/diffusion_pusht",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "other",
-     "label": "Official experiment logs (low_dim/pusht/diffusion_policy_cnn, 3-run metrics): final max/test_mean_score 0.9456",
-     "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/metrics/logs.json.txt",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-11-28",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same Push-T task; LeRobot evaluates in gym-pusht with its own conversion of the demonstration data (lerobot/pusht), state-based input like the cited low_dim config.",
-    "setup": "Paper: 3 training runs, best-checkpoint (max) aggregation. LeRobot: single seed (100000), 175k-step checkpoint, 500 eval episodes. Comparable but not like-for-like.",
-    "author_overlap": "None identified: LeRobot (Hugging Face) is a separate team from the Columbia/TRI/MIT authors."
-   },
-   "collection": "landmark",
-   "landmark_note": "Within the Push-T harness tested here, a port that matched the original code to about a point (0.955 vs 0.957 average max overlap, same LeRobot harness) shows what a close, like-for-like check looks like. It does not cover other tasks or settings."
-  },
-  {
-   "id": "CL-0008",
-   "title": "RT-2 doubles emergent-skill generalization over RT-1 (62% vs 32%)",
-   "claim": "On the authors' emergent-skill evaluations of previously unseen scenarios (symbol understanding, reasoning and human recognition), RT-2 models average 62% success versus RT-1's 32%, while retaining seen-task performance (RT-2 paper, Fig. 5; Google DeepMind blog). Across all of its experiments the paper reports about 6,000 evaluation trajectories in a variety of conditions; the 62% vs 32% comparison is one part of that evaluation, not its full sample.",
-   "method": "RT-2 (PaLI-X-55B and PaLM-E-12B VLA)",
-   "benchmark": "Google robot emergent-skill evaluation",
-   "source": {
-    "label": "RT-2 paper (arXiv:2307.15818) and Google DeepMind RT-2 blog",
-    "url": "https://arxiv.org/abs/2307.15818"
-   },
-   "paper": "https://arxiv.org/abs/2307.15818",
-   "status": "untested",
-   "summary": "No independent reproduction exists. RT-2's weights were never released and the evaluation ran on Google's own robots and protocol, so the 62% emergent-skills figure is single-team evidence. The nearest outside measurement is the OpenVLA paper (arXiv:2406.09246), which evaluated RT-2-X on its own Google-robot and BridgeData V2 task suites through Google DeepMind's alpha RT-2-X inference API and found OpenVLA comparable on Google-robot tasks and ahead on BridgeData V2. That is adjacent context, not a rerun: it tests different tasks, shares an author with RT-2 (Pertsch), and runs through the model owners' API, and the RT-2 paper's emergent-skill protocol itself has no public checkpoint or evaluation route.",
-   "evidence": [
-    {
-     "type": "paper",
-     "label": "OpenVLA paper (arXiv:2406.09246): outside evaluation of RT-2-X via Google DeepMind's alpha API on different tasks; shares an author with RT-2",
-     "url": "https://arxiv.org/abs/2406.09246",
-     "role": "adjacent"
-    },
-    {
-     "type": "other",
-     "label": "Google DeepMind RT-2 blog: emergent-skill average from RT-1's 32% to 62%; the paper's roughly 6,000 trajectories are its total across conditions",
-     "url": "https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action/",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-11-29",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "The adjacent source (OpenVLA) evaluates its own task suites, not the RT-2 paper's emergent-skill protocol.",
-    "setup": "RT-2 results ran on Google's robots with closed weights; OpenVLA's RT-2-X numbers came from Google DeepMind's alpha inference API, which does not support fine-tuning.",
-    "author_overlap": "OpenVLA shares an author (Pertsch) with RT-2; the blog is the model owner's own publication."
-   },
-   "collection": "landmark",
-   "landmark_note": "Untested is not the same as wrong. No comparable independent rerun of RT-2's headline number was found: its weights were not released and the evaluation ran on Google's own robots and protocol, so it stands as single-team evidence. The closest outside measurement is adjacent context only."
-  },
-  {
-   "id": "CL-0009",
-   "title": "Octo fine-tunes to new robot setups with small target datasets",
-   "claim": "Octo can be adapted to new robot setups, sensory inputs and action spaces by adding adapters and fine-tuning with a small target-domain dataset (about 100 demonstrations per setup in the paper's experiments) and an accessible compute budget (Octo paper, Section III-C).",
-   "method": "Octo (Octo-Small / Octo-Base)",
-   "benchmark": "Fine-tuning to new setups (paper: real-robot targets)",
-   "source": {
-    "label": "Octo paper (arXiv:2405.12213), fine-tuning claim and experiments",
-    "url": "https://arxiv.org/abs/2405.12213"
-   },
-   "paper": "https://arxiv.org/abs/2405.12213",
-   "status": "partially_replicated",
-   "summary": "Two independent attempts support the fine-tuning claim in simulation. A TU Darmstadt master's thesis (RoboXim, Jacobs 2025) fine-tuned the released Octo-Small checkpoint on a new Unity-simulated Franka Panda using the authors' released script and default hyperparameters: with 200 demonstrations of a pick-cube task, success rose from 20% at the first checkpoint to over 90% after about 10k steps and reached 100% at 100k steps (50 rollouts per checkpoint). A separate user's custom-sim fine-tune (octo-models/octo issue #157) reached 60% success with language goals but 0% with image goals. Both attempts are single runs in simulation on different robots than the paper's real-robot fine-tuning setups, so they support the recipe working, not the paper's exact results.",
-   "evidence": [
-    {
-     "type": "paper",
-     "label": "TU Darmstadt master's thesis (RoboXim, Jacobs 2025): Octo-Small fine-tuned with the released script on 200 demos, 20% to over 90% success by 10k steps, 100% at 100k steps",
-     "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/TimSchneider/msc_tristan_vla_generalization.pdf",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "octo-models/octo issue #157: custom-sim fine-tune, 60% success with language goals, 0% with image goals",
-     "url": "https://github.com/octo-models/octo/issues/157",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "octo-models/octo: released fine-tuning script and default configuration used by both attempts",
-     "url": "https://github.com/octo-models/octo",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-11-30",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Fine-tuning to a new task and robot is the claim's subject; both attempts are simulation setups, not the paper's real-robot targets.",
-    "setup": "Thesis: Octo-Small, 200 demonstrations, batch 128, 100k steps, authors' script with default hyperparameters, 50 rollouts per checkpoint. Issue #157: custom simulator, details in the issue.",
-    "author_overlap": "None identified: TU Darmstadt and the issue reporter are independent of the Octo authors."
-   },
-   "collection": "landmark",
-   "landmark_note": "Octo fine-tuning with small datasets is the recipe many later generalist policies inherit; independent attempts confirm the recipe works in simulation but not the paper's exact real-robot results, which is the distinction to carry when reusing it."
-  },
-  {
-   "id": "CL-0010",
-   "title": "openpi Pi0.5 LIBERO checkpoint reaches 96.85% average",
-   "claim": "The openpi pi05_libero checkpoint (Pi0.5 fine-tuned on LIBERO for 30k steps) reaches 96.85% average success across the four LIBERO suites (Spatial 98.8, Object 98.2, Goal 98.0, LIBERO-10 92.4), per the openpi LIBERO example README.",
-   "method": "Pi0.5 (openpi)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "openpi examples/libero README results table",
-    "url": "https://github.com/Physical-Intelligence/openpi/blob/main/examples/libero/README.md"
-   },
-   "paper": "https://arxiv.org/abs/2504.16054",
-   "status": "replicated",
-   "summary": "An independent reproduction (Jinfeng50/openpi-libero-reproduction) evaluated the official pi05_libero checkpoint with the openpi LIBERO client at 50 episodes per task, seed 7: Spatial 98.2%, Object 98.8%, Goal 96.8%, LIBERO-10 92.6%, average 96.60% against the reported 96.85%, a near-exact match across all four suites. The same team fine-tuned pi05_base on LIBERO for 30k steps on their own hardware and reached 96.35%, matching the recipe's ballpark. Separately, a different evaluator measured the LeRobot re-implementation of Pi0.5 at 96.75% after following the documented settings (lerobot issue #2114, tracked as CL-0002); that run tests a re-implementation, not this checkpoint, so it is adjacent here. The replicated status rests on one independent reproduction of the official checkpoint.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "Jinfeng50/openpi-libero-reproduction: official pi05_libero checkpoint measured 96.60% average (500 episodes per suite, seed 7); own pi05_base fine-tune 96.35%",
-     "url": "https://github.com/Jinfeng50/openpi-libero-reproduction",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #2114: LeRobot re-implementation of Pi0.5 measured 96.75% (tracked as CL-0002); different checkpoint, adjacent here",
-     "url": "https://github.com/huggingface/lerobot/issues/2114",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-02",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same four LIBERO suites and the same openpi evaluation client as the reported table.",
-    "setup": "Independent run: 50 episodes per task, seed 7, official checkpoint, own hardware; openpi reference numbers per the README table.",
-    "author_overlap": "None identified: the reproduction repository is unaffiliated with Physical Intelligence."
-   }
-  },
-  {
-   "id": "CL-0011",
-   "title": "SmolVLA paper reports 87.3% average LIBERO success (0.45B model)",
-   "claim": "The SmolVLA paper (Table 2) reports 87.3% average success across the four LIBERO suites for the 0.45B model trained from scratch with VLM-only initialization (Spatial 90, Object 96, Goal 92, Long 71). Hugging Face also released the HuggingFaceVLA/smolvla_libero checkpoint, which is a different model from the paper's Table 2 runs and has no published reference score (as noted in the allenai vla-evaluation-harness reproduction report).",
-   "method": "SmolVLA (LeRobot)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "SmolVLA paper (arXiv:2506.01844), Table 2",
-    "url": "https://arxiv.org/abs/2506.01844"
-   },
-   "paper": "https://arxiv.org/abs/2506.01844",
-   "status": "partially_replicated",
-   "summary": "The paper's Table 2 numbers come from models trained from scratch (VLM-only initialization); evaluations of the released smolvla_libero checkpoint do not directly test them, because that checkpoint is a different model with no published reference score (per the allenai reproduction report: the paper's Spatial 90 model was initialized from the VLM only and trained 4x longer at twice the batch size). Comparable independent evidence - from-scratch training attempts - is community-grade: a self-trained reproduction reported in lerobot #2354 reached Spatial 83 / Object 96 / Goal 87 / Long 38 (average 76) against the reported 90/96/92/71, so Object matches, Spatial and Goal come within a few points, and Long is far off; issue #1369 reports another from-scratch run that could not match the paper, and the maintainer response redirected to the released checkpoint rather than providing training details. Evaluations of the released checkpoint (adjacent evidence, different artifact) land at 81.5-85.4% on Spatial with corrected settings: 85.4% over 500 episodes in the allenai harness and 81.5% over 200 matched episodes in zuoxingdong/smolvla-libero-eval; four-suite community runs of the checkpoint average about 73-83% (#3264, #3628, #2354). The allenai ablation shows eval configuration moves the checkpoint's score by tens of points (30.0% with the checkpoint's shipped defaults vs 85.4% with paper-style settings on the same 500 initial states, McNemar p about 1e-71), so low community scores on the checkpoint largely reflect configuration; they do not measure the paper's model and are not direct evidence about the claim. Policy-independent eval bugs (#2850 init-state sampling, #4390 MuJoCo 3.4.0+ regression) further affect comparability. Status: partially_replicated, resting on community-grade from-scratch attempts that match part of the table (Object) but not the full claim; no rigorous independent from-scratch reproduction of the paper protocol located.",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #2354: maintainer-consolidated reproduction thread; a from-scratch training attempt reports Spatial 83 / Object 96 / Goal 87 / Long 38 (avg 76) vs the paper's 90/96/92/71 - Object matches, Long far off (checkpoint-based reports in the same thread are adjacent)",
-     "url": "https://github.com/huggingface/lerobot/issues/2354",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #1369: from-scratch SmolVLA training on LIBERO could not match the paper; maintainer response pointed to the released checkpoint rather than training details",
-     "url": "https://github.com/huggingface/lerobot/issues/1369",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness: 500-episode LIBERO Spatial eval of the released checkpoint - 85.4% with paper-style settings vs 30.0% with shipped defaults on the same 500 states (+55.4 pp configuration effect); the report states the checkpoint has no published score and the paper's Spatial 90 is a different model (VLM-only init, 4x training, 2x batch). Adjacent: tests the released checkpoint, not the paper's model",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "adjacent"
-    },
-    {
-     "type": "repo",
-     "label": "zuoxingdong/smolvla-libero-eval: pinned third-party eval of the released checkpoint; 81.5% on LIBERO Spatial over 200 matched episodes; documents MuJoCo/render/control sensitivity. Adjacent: tests the released checkpoint",
-     "url": "https://github.com/zuoxingdong/smolvla-libero-eval",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #3264: released checkpoint, lerobot 0.5.1, 10 episodes per task: Object 93, Goal 81, Spatial 63, Long 56 (avg 73.25); closed as a duplicate of #2354. Adjacent: tests the released checkpoint",
-     "url": "https://github.com/huggingface/lerobot/issues/3264",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #4390: MuJoCo 3.4.0+ silently degrades LIBERO-Spatial task 5 (80% to 28%), a policy-independent eval axis that affects comparisons",
-     "url": "https://github.com/huggingface/lerobot/issues/4390",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-03",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Comparable attempts for the paper claim are from-scratch training runs on the same four LIBERO suites (#2354 comments, #1369). The allenai, zuoxingdong and issue-based checkpoint evaluations all test the released smolvla_libero checkpoint, which the allenai report identifies as a different model from the paper's Table 2 runs; they are listed as adjacent.",
-    "setup": "From-scratch reports are uncontrolled community runs (varying lerobot versions and hyperparameters, single seeds). Checkpoint evals: allenai 500 episodes per setting with Wilson intervals and paired statistics (lerobot 0.6.0, MuJoCo 3.2.3, chunk_size 1, no antipodal flip); zuoxingdong 200 matched episodes (MuJoCo 3.3.2, pinned checkpoint revision). Policy-independent eval bugs (#2850, #4390) affect comparability.",
-    "author_overlap": "None identified: the pinned eval repo and the issue reporters are unaffiliated with the SmolVLA authors; the reports live on the authors' own repository, which the maintainers use to consolidate them (#2354)."
-   }
-  },
-  {
-   "id": "CL-0012",
-   "title": "GR00T N1 fine-tuned on LIBERO reaches about 97% average success",
-   "claim": "NVIDIA's Isaac-GR00T LIBERO example README reports that GR00T N1 fine-tuned on each LIBERO suite (20K steps, global batch 640, state dropout 0.2) reaches Spatial 195/200 (97.65%), Goal 195/200 (97.5%), Object 197/200 (98.45%) and LIBERO-Long 189/200 (94.35%), about 97.0% average. The table first appeared with the N1.6 release and is retained unchanged for N1.7.",
-   "method": "GR00T N1 (Isaac-GR00T)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "NVIDIA Isaac-GR00T examples/LIBERO README results table",
-    "url": "https://github.com/NVIDIA/Isaac-GR00T/blob/main/examples/LIBERO/README.md"
-   },
-   "paper": "https://arxiv.org/abs/2503.14734",
-   "status": "replicated",
-   "summary": "An independent fine-tune reproduction (tj-chen-1209/Libero_GR00T) followed NVIDIA's recipe starting from the released nvidia/GR00T-N1.6-3B base model: Spatial 98.5%, Object 100%, Goal 97.0%, LIBERO-Long 95.5%, average 97.8% (782/800 episodes) against the published 97.0% average, and released the four fine-tuned checkpoints on Hugging Face. Separately, the allenai vla-evaluation-harness measured NVIDIA's official GR00T-N1.7 LIBERO-Object checkpoint (the LeRobot eval-ready conversion) at 99.0% over 100 episodes against the reported 98.45, consistent within noise. Two LeRobot-integration reports failed to reproduce GR00T results (issue #3228: GR00T-N1.5 under 7% on all suites; issue #3633: unofficial Hugging Face checkpoints jitter in place), but they cover a different model version and stack; the official N1.7 LeRobot-converted checkpoint reproduced in the allenai harness, so those failures appear specific to the versions and checkpoints tried. The replicated status rests mainly on one independent full-table fine-tune reproduction; single reproductions are limited evidence, and independent coverage of the N1.7 checkpoints themselves extends only to the Object suite.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "tj-chen-1209/Libero_GR00T: independent fine-tune of nvidia/GR00T-N1.6-3B with NVIDIA's recipe - 97.8% average (782/800) vs 97.0 published; fine-tuned checkpoints released on Hugging Face",
-     "url": "https://github.com/tj-chen-1209/Libero_GR00T",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness: official GR00T-N1.7 LIBERO-Object checkpoint measured 99.0% (100 episodes, seed 7) vs 98.45 reported",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #3228: GR00T-N1.5 via the LeRobot integration under 7% on all LIBERO suites (unresolved; different model version and stack)",
-     "url": "https://github.com/huggingface/lerobot/issues/3228",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "huggingface/lerobot issue #3633: unofficial Hugging Face GR00T checkpoints fail on LIBERO via LeRobot (jitter in place); the official N1.7 LeRobot conversion reproduced per the allenai harness",
-     "url": "https://github.com/huggingface/lerobot/issues/3633",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-03",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "tj-chen ran all four LIBERO suites through NVIDIA's own Isaac-GR00T eval harness at 200 episodes per suite, matching the README protocol; allenai ran LIBERO Object only (10 tasks x 10 episodes, seed 7) through its own harness in the standard libero container.",
-    "setup": "tj-chen fine-tuned the released nvidia/GR00T-N1.6-3B base model on their own hardware (about 100 GPU hours on 8 GPUs) following NVIDIA's recipe and published the resulting checkpoints; allenai evaluated NVIDIA's official N1.7 Object checkpoint (LeRobot conversion nvidia/gr00t17-lerobot-libero_object-640) on one H100.",
-    "author_overlap": "None identified: tj-chen-1209 lists no NVIDIA affiliation, and the allenai harness (AI2) is unaffiliated with NVIDIA."
-   }
-  },
-  {
-   "id": "CL-0013",
-   "title": "CogACT reaches 74.8% average on SIMPLER Google Robot (Visual Matching)",
-   "claim": "The CogACT paper (Table 1) reports 74.8% average success on the four SIMPLER Google Robot tasks under Visual Matching (Pick Coke Can 91.3, Move Near 85.0, Open/Close Drawer 71.8, Open Top Drawer and Place Apple 50.9), 61.3% under Variant Aggregation, and (Table 2) 51.3% average on the four WidowX tasks under Visual Matching. Pretrained checkpoints are released on Hugging Face.",
-   "method": "CogACT",
-   "benchmark": "SIMPLER",
-   "source": {
-    "label": "CogACT paper (arXiv:2411.19650), Tables 1-2",
-    "url": "https://arxiv.org/abs/2411.19650"
-   },
-   "paper": "https://arxiv.org/abs/2411.19650",
-   "status": "partially_replicated",
-   "summary": "An independent run (microsoft/CogACT issue #48) following the official evaluation instructions published one measured mismatch: Open Top Drawer and Place Apple under Visual Matching at 38.89% against the reported 50.9%, more than 10 points behind. The evaluator described the other seven Google Robot task results qualitatively as 'good' without publishing scores, so their agreement with the paper is asserted, not measured. A CogACT author re-verified 50.9% on their side, attributed a few percentage points of variation to simulator versions and random seeds, and agreed that 39% is unusually low; the issue remains open with the discrepancy unresolved. Even if all other task scores matched exactly, the single measured mismatch would pull the Visual Matching average below the claimed 74.8%. Adjacent evidence: the allenai vla-evaluation-harness reproduced DB-CogACT, a third-party re-training of CogACT by Dexmal, at 63.5% on SIMPLER WidowX against that model's own 69.5% reference - a different model, so adjacent here; the Dexmal model card quotes CogACT's 51.3% paper average as its baseline. The partially_replicated status rests on one measured task result plus qualitative support for the other seven from a single community run, and is tentative; episode counts and environment versions were not pinned in the report.",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "microsoft/CogACT issue #48: independent run measured Open Top Drawer and Place Apple (Visual Matching) at 38.89% vs 50.9% reported, and described the other seven task results qualitatively as good without publishing scores; author re-verified 50.9% and called 39% unusually low; open",
-     "url": "https://github.com/microsoft/CogACT/issues/48",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "pull_request",
-     "label": "allenai/vla-evaluation-harness PR #25: DB-CogACT (Dexmal's re-training of CogACT) reproduced at 63.5% on SIMPLER WidowX vs its own 69.5% reference; a different model, adjacent to the CogACT claim",
-     "url": "https://github.com/allenai/vla-evaluation-harness/pull/25",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-04",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same SIMPLER Google Robot tasks evaluated through the authors' official scripts and released checkpoints. The evaluator published exactly one score (38.89% on Open Top Drawer and Place Apple, Visual Matching); the other seven tasks are qualitative reports only. Episode counts and environment versions were not stated.",
-    "setup": "Single community run following the repo instructions; the authors note sensitivity to simulator versions and random seeds of a few percentage points, which does not account for the 12-point single-task gap.",
-    "author_overlap": "None identified: the issue reporter (Boltzmachine) shows no affiliation with the CogACT authors; the responding maintainer (arnoldland) is a CogACT author and their re-verification is the claim side, not independent evidence."
-   }
-  },
-  {
-   "id": "CL-0014",
-   "title": "X-VLA reports 98.1% average success on LIBERO",
-   "claim": "The X-VLA paper (Table 2) reports 98.1% average success across the four LIBERO suites for the 0.9B model (Spatial 98.2, Object 98.6, Goal 97.8, Long 97.6), plus SimplerEnv WidowX 95.8, CALVIN ABC-to-D average length 4.43, and RoboTwin-2.0 Easy 70.0. Official checkpoints are released on Hugging Face (2toINF).",
-   "method": "X-VLA (soft-prompt VLA, 0.9B)",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "X-VLA paper (arXiv:2510.10274), Table 2",
-    "url": "https://arxiv.org/abs/2510.10274"
-   },
-   "paper": "https://arxiv.org/abs/2510.10274",
-   "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness reproduced the official shared-weights checkpoint (2toINF/X-VLA-Libero) at 97.4% average against the reported 98.1% over 2000 episodes (4 suites x 10 tasks x 50 episodes; per-suite Spatial 97.8 vs 98.2, Object 98.6 vs 98.6, Goal 98.0 vs 97.8, Long 95.2 vs 97.6), with an 18-item pipeline audit showing no discrepancies. The same report reproduced the other headline benchmarks within small margins: CALVIN ABC-to-D average length 4.30 vs 4.43 (1000 sequences), SimplerEnv WidowX 94.8% vs 95.8%, RoboTwin-2.0 Easy 67.2% vs 67.15 for the released checkpoint (the paper's 70.0 was not matched task by task). One discrepancy is documented on SimplerEnv Google Robot: the harness measured 100% (VM) and 80.8% (VA) against the GitHub README's self-reported best rollouts of 98.3 and 84.0, while the paper's Table 2 reports lower aggregate values (VM 80.4, VA 75.7); the paper and repo numbers differ from each other, and the harness result straddles them. The report also records a sensitivity pitfall: feeding observation states instead of controller states drops LIBERO to about 42%, since the coordinate frames differ by roughly 90 degrees. The replicated status rests on one independent evaluation pipeline; it is rigorous and multi-benchmark but remains a single evaluator.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness X-VLA reproduction report: LIBERO 97.4% vs 98.1% (2000 episodes, 18-item pipeline audit clean); CALVIN 4.30 vs 4.43; SimplerEnv WidowX 94.8% vs 95.8%; RoboTwin Easy 67.2% vs 67.15 (checkpoint); documents Google Robot VM/VA paper-vs-repo discrepancy and the controller-states pitfall",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/xvla.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "last_checked": "2026-12-05",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Same four LIBERO suites with the official shared-weights checkpoint, 50 episodes per task (2000 total), matching the paper's protocol; the harness's 18-item pipeline audit found no discrepancies with the official evaluation path.",
-    "setup": "Independent evaluator (allenai vla-evaluation-harness) running the official 2toINF/X-VLA-Libero checkpoint in its own harness and containers; per-episode results archived in the repository (data/xvla-libero/).",
-    "author_overlap": "None identified: the allenai harness (AI2) is unaffiliated with the X-VLA authors (2toinf)."
-   }
-  },
-  {
-   "id": "CL-0015",
-   "title": "UniVLA reports 95.2% average success on LIBERO",
-   "claim": "The UniVLA paper (Table I, arXiv v1) and the OpenDriveLab/UniVLA README report 95.2% average success across the four LIBERO suites for the full-data model (Spatial 96.5, Object 96.8, Goal 95.6, Long 92.0). Other papers quote a slightly different average (95.4) for the same model. Pretrained and LIBERO-finetuned checkpoints (e.g. qwbu/univla-7b-224-sft-libero) are released.",
-   "method": "UniVLA",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "UniVLA paper (arXiv:2505.06111), Table I",
-    "url": "https://arxiv.org/abs/2505.06111"
-   },
-   "paper": "https://arxiv.org/abs/2505.06111",
-   "status": "untested",
-   "summary": "No independent run located so far reports a measured LIBERO success rate for UniVLA that can be compared with the table. Searched: the UniVLA issue tracker, the allenai vla-evaluation-harness reproduction reports (no UniVLA report), and the other entries' sources. Adjacent evidence only: in issues #26 and #7 users who fine-tuned on LIBERO-Spatial with far smaller effective batch sizes than the authors' setup (single GPU, or total batch 4 versus 128) reported success below 60% and below 5%; the maintainer attributed this to the batch-size and learning-rate mismatch, and in #7 the maintainer could not reproduce the user's training curve on one GPU either. These runs deviate from the published recipe, so they are not comparable attempts and do not count for or against the claim. Issue #54 raises a question about latent-action token indexing between training and evaluation; the maintainer replied it is negligible, and it is unresolved from the thread. The ledger will update this entry if a comparable evaluation of the released checkpoints appears.",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "OpenDriveLab/UniVLA issue #26: single-GPU LIBERO-Spatial fine-tune scored below 60%; maintainer points to batch size and learning rate; recipe deviates, not comparable",
-     "url": "https://github.com/OpenDriveLab/UniVLA/issues/26",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "OpenDriveLab/UniVLA issue #7: LIBERO-Spatial fine-tune with total batch 4 (authors use 128) scored below 5%; maintainer could not reproduce the user's curve either; recipe deviates, not comparable",
-     "url": "https://github.com/OpenDriveLab/UniVLA/issues/7",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "OpenDriveLab/UniVLA issue #54 (open): question about latent-action token selection between training and evaluation; maintainer says the impact is negligible",
-     "url": "https://github.com/OpenDriveLab/UniVLA/issues/54",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-06",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Not applicable: no comparable attempt found. The adjacent runs use the same LIBERO-Spatial suite but a different training batch setup.",
-    "setup": "Adjacent runs used 1-2 GPUs with total batch sizes far below the authors' 128; no evaluation of the released checkpoints with measured scores was found.",
-    "author_overlap": "Not applicable: the issue reporters are unaffiliated; maintainer replies are claim-side, not evidence."
-   }
-  },
-  {
-   "id": "CL-0016",
-   "title": "VLA-JEPA reports 97.2% average success on LIBERO",
-   "claim": "The VLA-JEPA project page and paper (arXiv:2602.10098) report 97.2% average success across the four LIBERO suites (Spatial 96.2, Object 99.6, Goal 97.2, LIBERO-10 95.8), from a released checkpoint (VLA-JEPA-LIBERO) evaluated with the authors' own code.",
-   "method": "VLA-JEPA",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "VLA-JEPA project page, LIBERO results table",
-    "url": "https://ginwind.github.io/VLA-JEPA/"
-   },
-   "paper": "https://arxiv.org/abs/2602.10098",
-   "status": "partially_replicated",
-   "summary": "One independent evaluator (VLA-JEPA issue #21) ran the released LIBERO checkpoint with the official code and reported around 96.6% against 97.2%, close to the claim; the number is a single self-reported figure and the episode count was not stated. The same evaluator retrained the model following the paper's configuration and got around 95.7%, and said the gap appeared when reproducing the pretraining stage from scratch; fine-tuning from the released pretrain checkpoint came close to the paper result. Issue #25 reports that a 30k-step fine-tune from the released pretrain checkpoint scored 68.7 versus 79.5 on LIBERO-Plus (a different benchmark); the authors replied that the released training code differed slightly from the code that produced the checkpoint and said they have fixed it. Issue #16 reports 70-80% from the released checkpoint in a partial log (30 of 41 episodes) with no resolution in the thread, so it is adjacent: setup details are not given. A second source tests a converted artifact on one suite: the allenai vla-evaluation-harness measured lerobot/VLA-JEPA-LIBERO on LIBERO-Long at 96.0% (100 episodes, seed 7) and the LeRobot docs list 96 successes of 100 on that suite, but the same docs table shows 93.0% in its rate column, which does not match 96 of 100, and its overall 96.5% does not match its own success counts (387 of 400 is 96.75%). Because that table is internally inconsistent and the checkpoint is a LeRobot conversion, it is adjacent and not compared against the 95.8% Long claim here. Status is tentative: one measured overall result that is close to the claim, plus an unresolved retraining gap.",
-   "evidence": [
-    {
-     "type": "issue",
-     "label": "ginwind/VLA-JEPA issue #21: released LIBERO checkpoint evaluated at about 96.6% vs 97.2% reported; independent retrain about 95.7%; gap in pretraining reproduction; episode count not stated",
-     "url": "https://github.com/ginwind/VLA-JEPA/issues/21",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "issue",
-     "label": "ginwind/VLA-JEPA issue #25: 30k fine-tune scored 68.7 vs 79.5 on LIBERO-Plus (different benchmark); authors say the released training code differed from the one used for the checkpoint and was fixed",
-     "url": "https://github.com/ginwind/VLA-JEPA/issues/25",
-     "role": "adjacent"
-    },
-    {
-     "type": "issue",
-     "label": "ginwind/VLA-JEPA issue #16: released checkpoint reported at 70-80% in a partial log; setup not given, unresolved",
-     "url": "https://github.com/ginwind/VLA-JEPA/issues/16",
-     "role": "adjacent"
-    },
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness: LeRobot-converted VLA-JEPA-LIBERO checkpoint scored 96.0% on LIBERO-10 only (100 episodes); single suite, converted artifact",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "adjacent"
-    },
-    {
-     "type": "docs",
-     "label": "LeRobot VLA-JEPA docs: expected-results table lists 96 successes of 100 on libero_10 beside 93.0%; rates and counts are inconsistent",
-     "url": "https://huggingface.co/docs/lerobot/en/vla_jepa",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-07",
-   "checked_by": "Claim Ledger agent, reviewed against the cited pages",
-   "checks": {
-    "task_match": "Issue #21 used the released LIBERO checkpoint with the authors' code on the four LIBERO suites; the allenai run covers LIBERO-10 only through the LeRobot conversion.",
-    "setup": "Issue #21 reports hardware as 8x H20 for the retrain; episode counts and seeds for the 96.6% evaluation were not stated. The allenai run used 10 tasks x 10 episodes, seed 7.",
-    "author_overlap": "None identified: the issue reporters and the allenai harness are unaffiliated with the VLA-JEPA authors; the authors' replies are claim-side."
-   }
-  },
-  {
-   "id": "CL-0017",
-   "title": "FastWAM LeRobot checkpoint reports 94.0% success on LIBERO-10",
-   "claim": "The LeRobot policy docs at v0.6.0 report the released FastWAM checkpoint (ZibinDong/fastwam_libero_uncond_2cam224) at 94.0% success on LIBERO-10 over 500 episodes and a 96.4% average across the four LIBERO suites; the checkpoint's model card states 97.6% success on all LIBERO tasks. FastWAM (arXiv:2603.16666) is a world action model built on Wan2.2 with an action diffusion expert.",
-   "method": "FastWAM",
-   "benchmark": "LIBERO",
-   "source": {
-    "label": "LeRobot FastWAM policy docs at v0.6.0, LIBERO results table",
-    "url": "https://github.com/huggingface/lerobot/blob/v0.6.0/docs/source/policy_fastwam_README.md"
-   },
-   "paper": "https://arxiv.org/abs/2603.16666",
-   "status": "not_reproduced",
-   "summary": "An independent harness (allenai vla-evaluation-harness) ran the same released checkpoint at the LeRobot v0.6.0 pin. The checkpoint fails to load without overriding its baked-in local tokenizer_model_id, which the report calls an upstream defect. Separately, on rollout the harness reports 0 of 10 episodes through its model-server bridge and 0 of 20 with the documented lerobot-eval reproduction command; the published 94.0 on LIBERO-10 is not reproducible at that tag. This status is scoped to the LeRobot v0.6.0 port of this checkpoint, and the failing runs are much smaller than the published 500 episodes. After the port, the authors updated the repo (the action scheduler shift default changed to 1.0, with 5.0 required to reproduce the original checkpoints' setting, plus native LeRobot v3.0 support) and released a new optional-IDM checkpoint reported at 95.8% on LIBERO-Long; those are author-side updates to different artifacts, not an independent rerun of this one.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness LeRobot reproduction report: the FastWAM checkpoint fails to load without the tokenizer_model_id override ('upstream defect'); separately it scored 0/10 through the bridge and 0/20 with the documented lerobot-eval v0.6.0 command on LIBERO-10",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/lerobot.md",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "repo",
-     "label": "ZibinDong/fastwam_libero_uncond_2cam224 model card: 'Checkpoint trained and evaluated on LIBERO tasks: 97.6% SR on all tasks'; LeRobot-format release with Wan2.2 sidecar files",
-     "url": "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224",
-     "role": "adjacent"
-    },
-    {
-     "type": "repo",
-     "label": "FastWAM repo updates after the v0.6.0 port: scheduler shift default changed to 1.0 (set 5.0 for the original checkpoints), native LeRobot v3.0 support, new optional-IDM checkpoint reported at 95.8% on LIBERO-Long",
-     "url": "https://github.com/yuantianyuan01/FastWAM",
-     "role": "adjacent"
-    }
-   ],
-   "checks": {
-    "task_match": "Same checkpoint and same suite: allenai ran ZibinDong/fastwam_libero_uncond_2cam224 on LIBERO-10 with the LeRobot doc's own reproduction command.",
-    "setup": "lerobot-eval at the v0.6.0 pin, 0/20 with the documented command; bridge run 0/10 (10 tasks x 10 episodes, seed 7, one H100). The published number used 500 episodes per suite.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with the FastWAM authors (Tsinghua / Galaxea AI)."
-   },
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs, the LeRobot policy doc at v0.6.0 and the FastWAM repo"
-  },
-  {
-   "id": "CL-0018",
-   "title": "StarVLA reports up to 96.6% average on LIBERO and 58.6-65.3% on SimplerEnv WidowX across variants",
-   "claim": "The StarVLA framework README reports, for Qwen3-VL-OFT as a single policy, 97.8% on LIBERO Spatial and a 96.6% four-suite average, and SimplerEnv WidowX Visual Matching averages of 58.6% (Qwen2.5-VL-FAST) to 65.3% (Qwen3-VL-GR00T) from the authors' shipped eval logs. StarVLA is a framework with pluggable backbones and action heads; there is no formal paper and results are published in the repo.",
-   "method": "StarVLA",
-   "benchmark": "LIBERO, SimplerEnv",
-   "source": {
-    "label": "StarVLA repo README results (branch starVLA)",
-    "url": "https://github.com/starVLA/starVLA"
-   },
-   "status": "partially_replicated",
-   "summary": "The allenai vla-evaluation-harness reproduced Qwen3-VL-OFT on LIBERO Spatial at 96.8% vs 97.8% reported (500 episodes, within the binomial 95% CI), Qwen3-VL-GR00T on SimplerEnv WidowX at 66.7% vs 65.3%, and Qwen2.5-VL-FAST at 64.6% vs 58.6%. The fourth combination, Qwen3-VL-OFT on SimplerEnv, reached 20.8%; re-running the authors' own eval logic in allenai's environment gave the same low number, pointing to an environment difference rather than an integration bug. The harness cites 42.7% as the reported score for that combination in its summary row, while its own reported-scores table lists 59.6% for the variant, so the exact reference is unclear; 20.8% sits far below either. The harness did not evaluate the CALVIN or RoboTwin numbers. An earlier LIBERO attempt on a Q2.5-GR00T checkpoint (29.6% vs 95.4%) was excluded by the harness, likely a wrong checkpoint.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness StarVLA reproduction report: LIBERO Spatial 96.8% vs 97.8% (within CI); SimplerEnv WidowX 66.7% vs 65.3% (Qwen3-GR00T) and 64.6% vs 58.6% (Q2.5-FAST); Qwen3-OFT on SimplerEnv 20.8% vs 42.7%, gap traced to the environment",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/starvla.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same benchmarks and official checkpoints (StarVLA/Qwen3-VL-OFT-LIBERO-4in1, StarVLA/Qwen3VL-GR00T-Bridge-RT-1, StarVLA/Qwen-FAST-Bridge-RT-1).",
-    "setup": "LIBERO Spatial 10 tasks x 50 episodes; SimplerEnv 4 tasks x 24 episodes with the reference adaptive ensemble (horizon 7, alpha 0.1); reported SimplerEnv numbers come from the authors' shipped eval logs.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with the StarVLA authors."
-   },
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the StarVLA repo"
-  },
-  {
-   "id": "CL-0019",
-   "title": "Cosmos Policy reports 67.1% average success on 24 RoboCasa atomic tasks",
-   "claim": "The Cosmos Policy paper (arXiv:2601.16163) reports 67.1% mean success over seeds 195-197 on 24 RoboCasa atomic tasks for the released nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint, a video-diffusion policy fine-tuned from Cosmos-Predict2-2B (50 demonstrations per task).",
-   "method": "Cosmos Policy",
-   "benchmark": "RoboCasa",
-   "source": {
-    "label": "Cosmos Policy paper (arXiv:2601.16163), RoboCasa results",
-    "url": "https://arxiv.org/abs/2601.16163"
-   },
-   "paper": "https://arxiv.org/abs/2601.16163",
-   "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness ran the official checkpoint on the 24 RoboCasa tasks (50 episodes each, policy sampling seed 195): pooled 782 of 1,181 episodes succeeded (66.2%, task mean 66.3%), within the 95% CI (about +/-2.7 pp) of the reported 67.1% three-seed mean. Documented deviations: per-episode initial states unseeded where upstream seeds them deterministically, RoboCasa v0.2 on robosuite 1.5.0 instead of the upstream pre-v0.2 pin on 1.5.1, default controller config, and 19 episodes lost to an EGL error excluded. The run covers one seed against the paper's three-seed mean.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness Cosmos Policy reproduction report: 66.2% pooled (task mean 66.3%) vs 67.1% reported, within the 95% CI",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/cosmos_policy.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same 24 RoboCasa atomic tasks and the official nvidia/Cosmos-Policy-RoboCasa-Predict2-2B checkpoint.",
-    "setup": "50 episodes per task, seed 195 only (paper averages seeds 195-197); simulator and controller deviations documented in the report.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with NVIDIA."
-   },
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
-  },
-  {
-   "id": "CL-0020",
-   "title": "Real-Time Chunking recovers success lost to inference delay on 12 Kinetix levels",
-   "claim": "The Real-Time Chunking paper (arXiv:2506.07339, Fig. 5) reports that RTC keeps flow-policy success near the undelayed level as inference delay grows on 12 Kinetix levels. As digitized from Fig. 5 by the allenai reproduction report, at delay d = 0..4 soft RTC scores about 0.922, 0.893, 0.843, 0.747, 0.618 against naive chunking's 0.915, 0.753, 0.708, 0.584, 0.493 (12-level averages, official checkpoints and eval code).",
-   "method": "Real-Time Chunking (RTC)",
-   "benchmark": "Kinetix",
-   "source": {
-    "label": "RTC paper (arXiv:2506.07339), Fig. 5",
-    "url": "https://arxiv.org/abs/2506.07339"
-   },
-   "paper": "https://arxiv.org/abs/2506.07339",
-   "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness re-ran the official eval script (2048 rollouts x 12 levels, official checkpoints) and matched Fig. 5 within 0.7 pp for RTC, hard masking and naive (BID within 1.9 pp). Against an adjusted reference run (Kinetix v3 success reading, f32 physics), its own sync harness passed both pre-registered criteria in 17 of 20 conditions; its 10 Hz wall-clock simulation with injected latency matched the sync harness in 18 of 20 and the adjusted reference in 19 of 20. This checks that a wall-clock implementation of the protocol agrees with the paper's sync protocol in simulation; it does not independently validate physical-robot deployment. One level (trampoline, naive d=1) is bistable in floating point: GPU matmul precision, which depends on batch size and device count, selects between 0.49 and 0.65 solve rates. The horizon sweep (s = 2-7) is not yet run in the harness modes.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness RTC reproduction report: official eval matches Fig. 5 within 0.7 pp; sync harness passes both criteria in 17/20 conditions, 10 Hz wall-clock latency simulation matches sync in 18/20 and the adjusted reference in 19/20; trampoline floating-point bistability documented",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/rtc.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same 12 Kinetix levels, methods (naive, RTC soft/hard, BID) and official checkpoints (bc/31, bc/7).",
-    "setup": "Harness pins Kinetix v3.0.0 vs the paper's cf7453e (different success reading, handled via a matched reference run), f32 physics dots; live mode at 10 Hz; RNG streams differ, so trajectories match only statistically.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with Physical Intelligence."
-   },
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the paper"
-  },
-  {
-   "id": "CL-0021",
-   "title": "DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX",
-   "claim": "Dexbotic's DB-CogACT, a CogACT 7B fine-tune on the DexboticVLM stack (arXiv:2510.23511), reports a 94.9% four-suite LIBERO average (Spatial 93.8, Object 97.8, Goal 96.2, Long 91.8), a 4.06 average chain length on CALVIN ABC->D and 69.5% on SimplerEnv WidowX Visual Matching, with a separate official checkpoint per benchmark.",
-   "method": "DB-CogACT",
-   "benchmark": "LIBERO, CALVIN, SimplerEnv",
-   "source": {
-    "label": "Dexbotic repo and released checkpoint cards",
-    "url": "https://github.com/Dexmal/dexbotic"
-   },
-   "paper": "https://arxiv.org/abs/2510.23511",
-   "status": "partially_replicated",
-   "summary": "The allenai vla-evaluation-harness reproduced LIBERO at 94.7% vs 94.9% (4 suites x 10 tasks x 50 episodes, seed 7, all 18 pipeline-audit items matching) and CALVIN ABC->D at 4.02 vs 4.06 (1000 sequences of 5 chained subtasks). SimplerEnv WidowX came out at 63.5% vs the reported 69.5% (about -6 pp on average, 4 tasks x 24 episodes); the per-task reported scores on the checkpoint card (Spoon 87.5, Carrot 65.3, Stack 29.2, Eggplant 95.8) diverge much more per task (Carrot -32 pp, Stack +12.5 pp) than the average suggests. Its RoboTwin 2.0 evaluation is not yet run. DB-CogACT is a Dexbotic fine-tune of CogACT; the base model's claims are tracked separately (CL-0013).",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness Dexbotic reproduction report: LIBERO 94.7% vs 94.9% and CALVIN 4.02 vs 4.06 reproduced; SimplerEnv WidowX 63.5% vs 69.5% reported",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/dexbotic.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same benchmarks and the official per-benchmark Dexmal checkpoints (libero-db-cogact, calvin-db-cogact, simpler-db-cogact).",
-    "setup": "LIBERO 4x10x50 episodes seed 7; CALVIN 1000 sequences; SimplerEnv 4x24 episodes with chunk_size 5 matching the reference replan step; per-task reported SimplerEnv scores from the Dexmal/simpler-db-cogact card.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with Dexmal."
-   },
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the allenai harness reproduction docs and the Dexbotic repo"
-  },
-  {
-   "id": "CL-0022",
-   "title": "RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots",
-   "claim": "The RT-1 paper (arXiv:2212.06817, Sec. 6.2 and Table 2) reports 97% success on more than 200 evaluated instructions sampled from its training distribution, 76% on 21 unseen instructions, and 83% and 59% on its distractor- and background-robustness evaluations; against baselines trained on the same data, that is 25% above the next best on seen tasks, 36% above on distractors and 18% above on backgrounds. The model is trained on over 700 distinct instructions and about 130k demonstrations from 13 robots. Code and checkpoints were later released in google-research/robotics_transformer.",
-   "method": "RT-1",
-   "benchmark": "Google EDR real-robot task suite",
-   "source": {
-    "label": "RT-1 paper (arXiv:2212.06817)",
-    "url": "https://arxiv.org/abs/2212.06817"
-   },
-   "paper": "https://arxiv.org/abs/2212.06817",
-   "status": "untested",
-   "collection": "landmark",
-   "landmark_note": "RT-1 anchors the modern VLA line, but its headline results (97% on 200+ seen instructions, 76% on unseen) have never had a comparable independent rerun: reproducing them needs Google's robot fleet and its 130k-episode demonstration set. No comparable independent rerun was found; untested means unmeasured outside the original team, not wrong.",
-   "summary": "No comparable independent rerun of the real-robot evaluations (97% on 200+ seen instructions, 76% on 21 unseen instructions, 83% distractor and 59% background robustness) was found. The released code and checkpoints make the model runnable, but the claims are bound to a real robot fleet outsiders do not have. Adjacent evidence: SIMPLER (arXiv:2405.05941) evaluates RT-1 checkpoints in real-to-sim environments and documents a large real-to-sim gap, but it shares Google-affiliated co-authors with RT-1, so it is not independent; RT-1-X results come from a different model.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "google-research/robotics_transformer: released RT-1 inference code and checkpoints; no independent evaluation of the real-robot task set",
-     "url": "https://github.com/google-research/robotics_transformer",
-     "role": "adjacent"
-    },
-    {
-     "type": "paper",
-     "label": "SIMPLER (arXiv:2405.05941): real-to-sim evaluation of RT-1 checkpoints; shares Google co-authors with RT-1 and tests sim proxies, not the real 700-instruction claim",
-     "url": "https://arxiv.org/abs/2405.05941",
-     "role": "adjacent"
-    }
-   ],
-   "last_checked": "2026-12-09",
-   "checked_by": "Claim Ledger agent, reviewed against the RT-1 paper, the released repo and SIMPLER"
-  },
-  {
-   "id": "CL-0023",
-   "title": "Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",
-   "claim": "The Transporter Networks paper (CoRL 2020, Sec. 4.1 and Table 2) reports, in the original Ravens simulation with a 0-100 metric that gives partial credit on multi-step tasks (best-validation model, mean over 100 unseen test runs per task), 100.0 on block-insertion and 56.2 on stack-block-pyramid when trained with 100 demonstrations.",
-   "method": "Transporter Networks",
-   "benchmark": "Ravens (simulation)",
-   "source": {
-    "label": "Transporter Networks paper (CoRL 2020), Table 2",
-    "url": "https://proceedings.mlr.press/v155/zeng21a/zeng21a.pdf"
-   },
-   "paper": "https://proceedings.mlr.press/v155/zeng21a.html",
-   "status": "partially_replicated",
-   "collection": "landmark",
-   "landmark_note": "A replication number only means something against the same metric: this port's binary pyramid completion (85.0) and its partial-credit pyramid reward (91.8) would tell different stories against the paper's 56.2 partial-credit result. Match the metric and the task before comparing replication numbers.",
-   "summary": "An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion scored 100.0, matching the paper, and stack-block-pyramid scored 91.8 on cumulative partial-credit reward, above the paper's 56.2. The port also reports a binary pyramid completion of 85.0, which is a different metric and cannot be compared with the paper's partial-credit 56.2. Scope: these two Ravens tasks only; nothing follows about the paper's physical-robot results, the other eight tasks, exact test seeds, or why the port scored higher. A separate TU Delft student rerun of the original TensorFlow code on a different task (assembling-kits) found an accuracy of 0.22 at 1k training steps vs 0.79 at 40k steps with 100 demos, showing the published numbers are sensitive to training budget; it is adjacent, not a same-task result.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "thomaschabal/transporter-nets-torch: independent PyTorch port, 40k steps, 100 test cases; at 100 demos block-insertion 100.0 (matches) and stack-block-pyramid 91.8 cumulative reward vs 56.2 in the paper; binary pyramid completion 85.0 is a different metric",
-     "url": "https://github.com/thomaschabal/transporter-nets-torch",
-     "role": "independent_attempt"
-    },
-    {
-     "type": "other",
-     "label": "TU Delft student rerun of the original TensorFlow Ravens: assembling-kits accuracy 0.22 at 1k training steps vs 0.79 at 40k (100 demos); training-budget sensitivity, different task",
-     "url": "https://hackmd.io/@JesseDolfin/BkMA5SBXh",
-     "role": "adjacent"
-    }
-   ],
-   "checks": {
-    "task_match": "Same tasks (block-insertion, stack-block-pyramid in Ravens), same 100-demo training column and the same partial-credit metric for the 91.8 vs 56.2 comparison; the port's binary completion is a different metric and is excluded. The TU Delft rerun covers a different task (assembling-kits) and is adjacent.",
-    "setup": "Port: PyTorch reimplementation, 40k training steps, 100 test cases from the test set; paper: TensorFlow Ravens, best-validation model, mean of 100 unseen test runs; exact seeds not matched.",
-    "author_overlap": "None identified: the port author and the TU Delft students are unaffiliated with the paper's Google authors."
-   },
-   "last_checked": "2026-12-10",
-   "checked_by": "Claim Ledger agent, reviewed against the paper PDF, the port README and the TU Delft write-up"
-  },
-  {
-   "id": "CL-0024",
-   "title": "RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions",
-   "claim": "The RoboDojo benchmark paper (arXiv:2607.04434, Table 1, leaderboard frozen 2026-07-03) reports pi0.5, fine-tuned from pi05_base and evaluated on 42 bimanual simulation tasks, at an overall score of 11.41 and 6.91% success, averaged over five capability dimensions (Generalization 13.37/8.17%, Precision 12.40/5.50%, Long-Horizon 23.54/14.67%, Memory 5.78/4.56%, Open 1.98/1.67%; score and success rate x100, three training seeds, 50 trials per task).",
-   "method": "pi0.5 (RoboDojo benchmark)",
-   "benchmark": "RoboDojo",
-   "source": {
-    "label": "RoboDojo paper (arXiv:2607.04434), Table 1 leaderboard",
-    "url": "https://arxiv.org/abs/2607.04434"
-   },
-   "paper": "https://arxiv.org/abs/2607.04434",
-   "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the reported 11.41 / 6.91% (2,040 scored episodes of 2,100; 127 unstable layouts skipped per the published protocol). Per-dimension results sit within a few points of the reported three-seed means. The run used one training seed instead of three, so no standard deviation; everything else followed the official protocol, and the harness verified its adapter replays upstream's own evaluation loop exactly on checked tasks.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness RoboDojo reproduction: official leaderboard checkpoint, seed 0, overall 10.79 / 6.79% vs 11.41 / 6.91% reported; per-dimension table and adapter-vs-upstream validation documented",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robodojo.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same 42 tasks, metrics (score and success) and checkpoint (RoboDojo-released pi0.5 leaderboard weights); benchmark pinned at c3af1ac vs the paper's 2026-07-03 freeze.",
-    "setup": "One training seed (0) instead of three, so no std; 127 of 2,100 episodes skipped as unstable layouts per the protocol; throughput constraints documented.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboDojo authors and Physical Intelligence."
-   },
-   "last_checked": "2026-12-10",
-   "checked_by": "Claim Ledger agent, reviewed against the RoboDojo paper Table 1 and the allenai reproduction doc"
-  },
-  {
-   "id": "CL-0025",
-   "title": "RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite",
-   "claim": "The RoboMME benchmark paper (arXiv:2603.04639, Table 3) reports the pi0.5 baseline without memory at 17.93% average success across its 16 tasks (nine-run averages: three checkpoints x three seeds, 50 episodes per task), with counting-suite per-task scores of BinFill 30.00, PickXTimes 42.89, SwingXTimes 35.56 and StopCube 6.67 (suite mean 28.78).",
-   "method": "pi0.5 baseline (RoboMME benchmark)",
-   "benchmark": "RoboMME",
-   "source": {
-    "label": "RoboMME paper (arXiv:2603.04639), Table 3",
-    "url": "https://arxiv.org/abs/2603.04639"
-   },
-   "paper": "https://arxiv.org/abs/2603.04639",
-   "status": "replicated",
-   "summary": "The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCube 4.0%, mean 25.5% against the paper's per-task mean of 28.78% (-3.3 pp, within the noise of a 200-episode single-seed run against nine-run averages), with the same per-task ordering. One inconsistency to note: the harness doc quotes 22.72% as the paper's counting-suite figure, but Table 3's per-task numbers average to 28.78%; this entry compares against the paper's per-task numbers and treats the 22.72 quote as unresolved. The other 13 memory-augmented variants and the three remaining suites are not yet evaluated by the harness, so this status covers only the baseline on the counting suite.",
-   "evidence": [
-    {
-     "type": "repo",
-     "label": "allenai/vla-evaluation-harness RoboMME reproduction: official Yinpei/pi05_baseline checkpoint, counting suite 4x50 episodes one seed, mean 25.5% (per-task table); its quoted 22.72% reported figure conflicts with the paper Table 3 per-task mean of 28.78%",
-     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robomme.md",
-     "role": "independent_attempt"
-    }
-   ],
-   "checks": {
-    "task_match": "Same checkpoint (Yinpei/pi05_baseline), same counting suite (BinFill, PickXTimes, SwingXTimes, StopCube), 50 episodes per task; the other suites and variants are out of scope.",
-    "setup": "200 episodes, one seed, vs the paper's nine-run averages (3 checkpoints x 3 seeds); state truncation to 8D and prompt lowercasing documented by the harness; GPU render path, cpu re-run pending upstream issue #112.",
-    "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboMME authors."
-   },
-   "last_checked": "2026-12-10",
-   "checked_by": "Claim Ledger agent, reviewed against the RoboMME paper Table 3 (PDF) and the allenai reproduction doc"
   }
- ],
- "collections": {
-  "landmark": {
-   "title": "Landmark claims",
-   "intro": "Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader."
-  }
- }
 }
