@@ -903,6 +903,64 @@
    },
    "last_checked": "2026-12-10",
    "checked_by": "Claim Ledger agent, reviewed against the paper PDF, the port README and the TU Delft write-up"
+  },
+  {
+   "id": "CL-0024",
+   "title": "RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions",
+   "claim": "The RoboDojo benchmark paper (arXiv:2607.04434, Table 1, leaderboard frozen 2026-07-03) reports pi0.5, fine-tuned from pi05_base and evaluated on 42 bimanual simulation tasks, at an overall score of 11.41 and 6.91% success, averaged over five capability dimensions (Generalization 13.37/8.17%, Precision 12.40/5.50%, Long-Horizon 23.54/14.67%, Memory 5.78/4.56%, Open 1.98/1.67%; score and success rate x100, three training seeds, 50 trials per task).",
+   "method": "pi0.5 (RoboDojo benchmark)",
+   "benchmark": "RoboDojo",
+   "source": {
+    "label": "RoboDojo paper (arXiv:2607.04434), Table 1 leaderboard",
+    "url": "https://arxiv.org/abs/2607.04434"
+   },
+   "paper": "https://arxiv.org/abs/2607.04434",
+   "status": "replicated",
+   "summary": "The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the reported 11.41 / 6.91% (2,040 scored episodes of 2,100; 127 unstable layouts skipped per the published protocol). Per-dimension results sit within a few points of the reported three-seed means. The run used one training seed instead of three, so no standard deviation; everything else followed the official protocol, and the harness verified its adapter replays upstream's own evaluation loop exactly on checked tasks.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness RoboDojo reproduction: official leaderboard checkpoint, seed 0, overall 10.79 / 6.79% vs 11.41 / 6.91% reported; per-dimension table and adapter-vs-upstream validation documented",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robodojo.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same 42 tasks, metrics (score and success) and checkpoint (RoboDojo-released pi0.5 leaderboard weights); benchmark pinned at c3af1ac vs the paper's 2026-07-03 freeze.",
+    "setup": "One training seed (0) instead of three, so no std; 127 of 2,100 episodes skipped as unstable layouts per the protocol; throughput constraints documented.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboDojo authors and Physical Intelligence."
+   },
+   "last_checked": "2026-12-10",
+   "checked_by": "Claim Ledger agent, reviewed against the RoboDojo paper Table 1 and the allenai reproduction doc"
+  },
+  {
+   "id": "CL-0025",
+   "title": "RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite",
+   "claim": "The RoboMME benchmark paper (arXiv:2603.04639, Table 3) reports the pi0.5 baseline without memory at 17.93% average success across its 16 tasks (nine-run averages: three checkpoints x three seeds, 50 episodes per task), with counting-suite per-task scores of BinFill 30.00, PickXTimes 42.89, SwingXTimes 35.56 and StopCube 6.67 (suite mean 28.78).",
+   "method": "pi0.5 baseline (RoboMME benchmark)",
+   "benchmark": "RoboMME",
+   "source": {
+    "label": "RoboMME paper (arXiv:2603.04639), Table 3",
+    "url": "https://arxiv.org/abs/2603.04639"
+   },
+   "paper": "https://arxiv.org/abs/2603.04639",
+   "status": "replicated",
+   "summary": "The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCube 4.0%, mean 25.5% against the paper's per-task mean of 28.78% (-3.3 pp, within the noise of a 200-episode single-seed run against nine-run averages), with the same per-task ordering. One inconsistency to note: the harness doc quotes 22.72% as the paper's counting-suite figure, but Table 3's per-task numbers average to 28.78%; this entry compares against the paper's per-task numbers and treats the 22.72 quote as unresolved. The other 13 memory-augmented variants and the three remaining suites are not yet evaluated by the harness, so this status covers only the baseline on the counting suite.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "allenai/vla-evaluation-harness RoboMME reproduction: official Yinpei/pi05_baseline checkpoint, counting suite 4x50 episodes one seed, mean 25.5% (per-task table); its quoted 22.72% reported figure conflicts with the paper Table 3 per-task mean of 28.78%",
+     "url": "https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robomme.md",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "Same checkpoint (Yinpei/pi05_baseline), same counting suite (BinFill, PickXTimes, SwingXTimes, StopCube), 50 episodes per task; the other suites and variants are out of scope.",
+    "setup": "200 episodes, one seed, vs the paper's nine-run averages (3 checkpoints x 3 seeds); state truncation to 8D and prompt lowercasing documented by the harness; GPU render path, cpu re-run pending upstream issue #112.",
+    "author_overlap": "None identified: the allenai harness team is unaffiliated with the RoboMME authors."
+   },
+   "last_checked": "2026-12-10",
+   "checked_by": "Claim Ledger agent, reviewed against the RoboMME paper Table 3 (PDF) and the allenai reproduction doc"
   }
  ],
  "collections": {

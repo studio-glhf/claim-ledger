@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0024: RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac:...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0024: RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions">
+<meta property="og:description" content="The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac:...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions", "description": "The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the r", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0024</p>
+  <article class="card" id="CL-0024">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0024 &middot; pi0.5 (RoboDojo benchmark) &middot; RoboDojo</div>
+    <h1 class="claim-title">RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions</h1>
+    <p class="claim"><b>Claim:</b> The RoboDojo benchmark paper (arXiv:2607.04434, Table 1, leaderboard frozen 2026-07-03) reports pi0.5, fine-tuned from pi05_base and evaluated on 42 bimanual simulation tasks, at an overall score of 11.41 and 6.91% success, averaged over five capability dimensions (Generalization 13.37/8.17%, Precision 12.40/5.50%, Long-Horizon 23.54/14.67%, Memory 5.78/4.56%, Open 1.98/1.67%; score and success rate x100, three training seeds, 50 trials per task). <a href="https://arxiv.org/abs/2607.04434" rel="noopener">(RoboDojo paper (arXiv:2607.04434), Table 1 leaderboard)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the reported 11.41 / 6.91% (2,040 scored episodes of 2,100; 127 unstable layouts skipped per the published protocol). Per-dimension results sit within a few points of the reported three-seed means. The run used one training seed instead of three, so no standard deviation; everything else followed the official protocol, and the harness verified its adapter replays upstream&#x27;s own evaluation loop exactly on checked tasks.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robodojo.md" rel="noopener">allenai/vla-evaluation-harness RoboDojo reproduction: official leaderboard checkpoint, seed 0, overall 10.79 / 6.79% vs 11.41 / 6.91% reported; per-dimension table and adapter-vs-upstream validation documented</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same 42 tasks, metrics (score and success) and checkpoint (RoboDojo-released pi0.5 leaderboard weights); benchmark pinned at c3af1ac vs the paper&#x27;s 2026-07-03 freeze.</li>
+    <li><b>Setup:</b> One training seed (0) instead of three, so no std; 127 of 2,100 episodes skipped as unstable layouts per the protocol; throughput constraints documented.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with the RoboDojo authors and Physical Intelligence.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0024](https://studio-glhf.github.io/claim-ledger/badges/CL-0024.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html)</code>
+    <p class="meta">Last checked 2026-12-10. Claim Ledger agent, reviewed against the RoboDojo paper Table 1 and the allenai reproduction doc.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

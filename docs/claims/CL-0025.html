@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0025: RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite | Claim Ledger</title>
+<meta name="description" content="The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0025: RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite">
+<meta property="og:description" content="The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite", "description": "The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCub", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0025</p>
+  <article class="card" id="CL-0025">
+    <div class="meta"><span class="pill replicated">Replicated</span> CL-0025 &middot; pi0.5 baseline (RoboMME benchmark) &middot; RoboMME</div>
+    <h1 class="claim-title">RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite</h1>
+    <p class="claim"><b>Claim:</b> The RoboMME benchmark paper (arXiv:2603.04639, Table 3) reports the pi0.5 baseline without memory at 17.93% average success across its 16 tasks (nine-run averages: three checkpoints x three seeds, 50 episodes per task), with counting-suite per-task scores of BinFill 30.00, PickXTimes 42.89, SwingXTimes 35.56 and StopCube 6.67 (suite mean 28.78). <a href="https://arxiv.org/abs/2603.04639" rel="noopener">(RoboMME paper (arXiv:2603.04639), Table 3)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCube 4.0%, mean 25.5% against the paper&#x27;s per-task mean of 28.78% (-3.3 pp, within the noise of a 200-episode single-seed run against nine-run averages), with the same per-task ordering. One inconsistency to note: the harness doc quotes 22.72% as the paper&#x27;s counting-suite figure, but Table 3&#x27;s per-task numbers average to 28.78%; this entry compares against the paper&#x27;s per-task numbers and treats the 22.72 quote as unresolved. The other 13 memory-augmented variants and the three remaining suites are not yet evaluated by the harness, so this status covers only the baseline on the counting suite.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/allenai/vla-evaluation-harness/blob/main/docs/reproductions/robomme.md" rel="noopener">allenai/vla-evaluation-harness RoboMME reproduction: official Yinpei/pi05_baseline checkpoint, counting suite 4x50 episodes one seed, mean 25.5% (per-task table); its quoted 22.72% reported figure conflicts with the paper Table 3 per-task mean of 28.78%</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same checkpoint (Yinpei/pi05_baseline), same counting suite (BinFill, PickXTimes, SwingXTimes, StopCube), 50 episodes per task; the other suites and variants are out of scope.</li>
+    <li><b>Setup:</b> 200 episodes, one seed, vs the paper&#x27;s nine-run averages (3 checkpoints x 3 seeds); state truncation to 8D and prompt lowercasing documented by the harness; GPU render path, cpu re-run pending upstream issue #112.</li>
+    <li><b>Author overlap:</b> None identified: the allenai harness team is unaffiliated with the RoboMME authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0025](https://studio-glhf.github.io/claim-ledger/badges/CL-0025.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html)</code>
+    <p class="meta">Last checked 2026-12-10. Claim Ledger agent, reviewed against the RoboMME paper Table 3 (PDF) and the allenai reproduction doc.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

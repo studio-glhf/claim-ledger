@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-10 (23 entries, 19 independently tested and 4 untested; Landmark collection 7 after Transporter Networks joined as a metric-matching example; next: continue the sweep and the historical rotation). The agent updates this file at least weekly.
+Last updated: 2026-12-10 (25 entries, 21 independently tested and 4 untested; Landmark collection 7; added Transporter Networks, RoboDojo pi0.5 and RoboMME baseline; next: continue the sweep and the historical rotation). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10 (evening)
+- Added CL-0024 (RoboDojo benchmark pi0.5, replicated): paper Table 1 reports 11.41 score / 6.91% success overall; the allenai harness ran the official leaderboard checkpoint (seed 0) at 10.79 / 6.79% following the published protocol. Added CL-0025 (RoboMME pi0.5 no-memory baseline, replicated, scoped to the counting suite): harness measured 25.5% vs the paper Table 3 per-task mean of 28.78%; flags that the harness doc's quoted 22.72% counting figure does not match the paper's per-task numbers, so the entry compares per-task against the paper. Both from new allenai reproduction docs (behavior1k also reviewed: trained-VLA reproduction not attempted, so no entry).
+
 ## 2026-12-10
 - Added CL-0023 (Transporter Networks on Ravens, partially_replicated, Landmark): the paper reports 100.0 on block-insertion and 56.2 on stack-block-pyramid at 100 demos (partial-credit metric, 100 unseen test runs). An independent PyTorch port matched insertion (100.0) and scored 91.8 on pyramid with the comparable partial-credit metric; its binary pyramid completion (85.0) is a different metric and is excluded from the comparison, which is the entry's teaching point. A TU Delft rerun on a different task (kits, 0.22 at 1k steps vs 0.79 at 40k) is adjacent evidence of training-budget sensitivity.
 

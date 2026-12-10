@@ -33,6 +33,8 @@
 - [CL-0021: DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX](https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html): Partially replicated
 - [CL-0022: RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots](https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html): Untested
 - [CL-0023: Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)](https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html): Partially replicated
+- [CL-0024: RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions](https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html): Replicated
+- [CL-0025: RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite](https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html): Replicated
 
 ## Corrections
 

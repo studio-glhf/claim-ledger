@@ -12,6 +12,20 @@
    "date_modified": "2026-12-10T00:00:00Z"
   },
   {
+   "id": "CL-0024",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html",
+   "title": "[replicated] RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions",
+   "content_text": "The allenai vla-evaluation-harness ran the officially released RoboDojo pi0.5 leaderboard checkpoint (seed 0) on the same benchmark at commit c3af1ac: overall 10.79 score / 6.79% success against the reported 11.41 / 6.91% (2,040 scored episodes of 2,100; 127 unstable layouts skipped per the published protocol). Per-dimension results sit within a few points of the reported three-seed means. The run used one training seed instead of three, so no standard deviation; everything else followed the official protocol, and the harness verified its adapter replays upstream's own evaluation loop exactly on checked tasks.",
+   "date_modified": "2026-12-10T00:00:00Z"
+  },
+  {
+   "id": "CL-0025",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html",
+   "title": "[replicated] RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite",
+   "content_text": "The allenai vla-evaluation-harness ran the released Yinpei/pi05_baseline checkpoint on the counting suite (4 tasks x 50 episodes, one seed): BinFill 22.0%, PickXTimes 36.0%, SwingXTimes 40.0%, StopCube 4.0%, mean 25.5% against the paper's per-task mean of 28.78% (-3.3 pp, within the noise of a 200-episode single-seed run against nine-run averages), with the same per-task ordering. One inconsistency to note: the harness doc quotes 22.72% as the paper's counting-suite figure, but Table 3's per-task numbers average to 28.78%; this entry compares against the paper's per-task numbers and treats the 22.72 quote as unresolved. The other 13 memory-augmented variants and the three remaining suites are not yet evaluated by the harness, so this status covers only the baseline on the counting suite.",
+   "date_modified": "2026-12-10T00:00:00Z"
+  },
+  {
    "id": "CL-0002",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html",
    "title": "[replicated] LeRobot reproduces Pi0.5 LIBERO results (97.5% average)",

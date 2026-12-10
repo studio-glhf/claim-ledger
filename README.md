@@ -37,6 +37,8 @@ The ledger currently tracks reproduction status for these robot-learning and vis
 - **CL-0021** (DB-CogACT, LIBERO, CALVIN, SimplerEnv): DB-CogACT (Dexbotic) reports 94.9% average on LIBERO, 4.06 on CALVIN ABC->D and 69.5% on SimplerEnv WidowX — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0021.html)
 - **CL-0022** (RT-1, Google EDR real-robot task suite): RT-1 succeeds on 97% of over 200 evaluated seen instructions on real robots — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0022.html)
 - **CL-0023** (Transporter Networks, Ravens (simulation)): Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens) — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html)
+- **CL-0024** (pi0.5 (RoboDojo benchmark), RoboDojo): RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html)
+- **CL-0025** (pi0.5 baseline (RoboMME benchmark), RoboMME): RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html)
 <!-- claims-list:end -->
 
 Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.
