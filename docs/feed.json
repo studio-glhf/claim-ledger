@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0023",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html",
+   "title": "[partial] Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",
+   "content_text": "An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion scored 100.0, matching the paper, and stack-block-pyramid scored 91.8 on cumulative partial-credit reward, above the paper's 56.2. The port also reports a binary pyramid completion of 85.0, which is a different metric and cannot be compared with the paper's partial-credit 56.2. Scope: these two Ravens tasks only; nothing follows about the paper's physical-robot results, the other eight tasks, exact test seeds, or why the port scored higher. A separate TU Delft student rerun of the original TensorFlow code on a different task (assembling-kits) found an accuracy of 0.22 at 1k training steps vs 0.79 at 40k steps with 100 demos, showing the published numbers are sensitive to training budget; it is adjacent, not a same-task result.",
+   "date_modified": "2026-12-10T00:00:00Z"
+  },
+  {
    "id": "CL-0002",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0002.html",
    "title": "[replicated] LeRobot reproduces Pi0.5 LIBERO results (97.5% average)",

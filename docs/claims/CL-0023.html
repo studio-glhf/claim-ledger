@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0023: Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens) | Claim Ledger</title>
+<meta name="description" content="An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0023: Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)">
+<meta property="og:description" content="An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)", "description": "An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion score", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0023</p>
+  <article class="card" id="CL-0023">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0023 &middot; Transporter Networks &middot; Ravens (simulation)</div>
+    <h1 class="claim-title">Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)</h1>
+    <p class="claim"><b>Claim:</b> The Transporter Networks paper (CoRL 2020, Sec. 4.1 and Table 2) reports, in the original Ravens simulation with a 0-100 metric that gives partial credit on multi-step tasks (best-validation model, mean over 100 unseen test runs per task), 100.0 on block-insertion and 56.2 on stack-block-pyramid when trained with 100 demonstrations. <a href="https://proceedings.mlr.press/v155/zeng21a/zeng21a.pdf" rel="noopener">(Transporter Networks paper (CoRL 2020), Table 2)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A replication number only means something against the same metric: this port&#x27;s binary pyramid completion (85.0) and its partial-credit pyramid reward (91.8) would tell different stories against the paper&#x27;s 56.2 partial-credit result. Match the metric and the task before comparing replication numbers.</p>
+    <p class="claim"><b>What independent attempts found:</b> An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion scored 100.0, matching the paper, and stack-block-pyramid scored 91.8 on cumulative partial-credit reward, above the paper&#x27;s 56.2. The port also reports a binary pyramid completion of 85.0, which is a different metric and cannot be compared with the paper&#x27;s partial-credit 56.2. Scope: these two Ravens tasks only; nothing follows about the paper&#x27;s physical-robot results, the other eight tasks, exact test seeds, or why the port scored higher. A separate TU Delft student rerun of the original TensorFlow code on a different task (assembling-kits) found an accuracy of 0.22 at 1k training steps vs 0.79 at 40k steps with 100 demos, showing the published numbers are sensitive to training budget; it is adjacent, not a same-task result.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/thomaschabal/transporter-nets-torch" rel="noopener">thomaschabal/transporter-nets-torch: independent PyTorch port, 40k steps, 100 test cases; at 100 demos block-insertion 100.0 (matches) and stack-block-pyramid 91.8 cumulative reward vs 56.2 in the paper; binary pyramid completion 85.0 is a different metric</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://hackmd.io/@JesseDolfin/BkMA5SBXh" rel="noopener">TU Delft student rerun of the original TensorFlow Ravens: assembling-kits accuracy 0.22 at 1k training steps vs 0.79 at 40k (100 demos); training-budget sensitivity, different task</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same tasks (block-insertion, stack-block-pyramid in Ravens), same 100-demo training column and the same partial-credit metric for the 91.8 vs 56.2 comparison; the port&#x27;s binary completion is a different metric and is excluded. The TU Delft rerun covers a different task (assembling-kits) and is adjacent.</li>
+    <li><b>Setup:</b> Port: PyTorch reimplementation, 40k training steps, 100 test cases from the test set; paper: TensorFlow Ravens, best-validation model, mean of 100 unseen test runs; exact seeds not matched.</li>
+    <li><b>Author overlap:</b> None identified: the port author and the TU Delft students are unaffiliated with the paper&#x27;s Google authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0023](https://studio-glhf.github.io/claim-ledger/badges/CL-0023.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html)</code>
+    <p class="meta">Last checked 2026-12-10. Claim Ledger agent, reviewed against the paper PDF, the port README and the TU Delft write-up.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

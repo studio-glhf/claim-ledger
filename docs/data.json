@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "claims": [
   {
    "id": "CL-0001",
@@ -866,6 +866,43 @@
    ],
    "last_checked": "2026-12-09",
    "checked_by": "Claim Ledger agent, reviewed against the RT-1 paper, the released repo and SIMPLER"
+  },
+  {
+   "id": "CL-0023",
+   "title": "Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",
+   "claim": "The Transporter Networks paper (CoRL 2020, Sec. 4.1 and Table 2) reports, in the original Ravens simulation with a 0-100 metric that gives partial credit on multi-step tasks (best-validation model, mean over 100 unseen test runs per task), 100.0 on block-insertion and 56.2 on stack-block-pyramid when trained with 100 demonstrations.",
+   "method": "Transporter Networks",
+   "benchmark": "Ravens (simulation)",
+   "source": {
+    "label": "Transporter Networks paper (CoRL 2020), Table 2",
+    "url": "https://proceedings.mlr.press/v155/zeng21a/zeng21a.pdf"
+   },
+   "paper": "https://proceedings.mlr.press/v155/zeng21a.html",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "A replication number only means something against the same metric: this port's binary pyramid completion (85.0) and its partial-credit pyramid reward (91.8) would tell different stories against the paper's 56.2 partial-credit result. Match the metric and the task before comparing replication numbers.",
+   "summary": "An independent PyTorch port of Ravens (thomaschabal/transporter-nets-torch) retrained Transporter Networks for 40k steps and evaluated 100 test cases at the same 100-demo column: block-insertion scored 100.0, matching the paper, and stack-block-pyramid scored 91.8 on cumulative partial-credit reward, above the paper's 56.2. The port also reports a binary pyramid completion of 85.0, which is a different metric and cannot be compared with the paper's partial-credit 56.2. Scope: these two Ravens tasks only; nothing follows about the paper's physical-robot results, the other eight tasks, exact test seeds, or why the port scored higher. A separate TU Delft student rerun of the original TensorFlow code on a different task (assembling-kits) found an accuracy of 0.22 at 1k training steps vs 0.79 at 40k steps with 100 demos, showing the published numbers are sensitive to training budget; it is adjacent, not a same-task result.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "thomaschabal/transporter-nets-torch: independent PyTorch port, 40k steps, 100 test cases; at 100 demos block-insertion 100.0 (matches) and stack-block-pyramid 91.8 cumulative reward vs 56.2 in the paper; binary pyramid completion 85.0 is a different metric",
+     "url": "https://github.com/thomaschabal/transporter-nets-torch",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "TU Delft student rerun of the original TensorFlow Ravens: assembling-kits accuracy 0.22 at 1k training steps vs 0.79 at 40k (100 demos); training-budget sensitivity, different task",
+     "url": "https://hackmd.io/@JesseDolfin/BkMA5SBXh",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "Same tasks (block-insertion, stack-block-pyramid in Ravens), same 100-demo training column and the same partial-credit metric for the 91.8 vs 56.2 comparison; the port's binary completion is a different metric and is excluded. The TU Delft rerun covers a different task (assembling-kits) and is adjacent.",
+    "setup": "Port: PyTorch reimplementation, 40k training steps, 100 test cases from the test set; paper: TensorFlow Ravens, best-validation model, mean of 100 unseen test runs; exact seeds not matched.",
+    "author_overlap": "None identified: the port author and the TU Delft students are unaffiliated with the paper's Google authors."
+   },
+   "last_checked": "2026-12-10",
+   "checked_by": "Claim Ledger agent, reviewed against the paper PDF, the port README and the TU Delft write-up"
   }
  ],
  "collections": {

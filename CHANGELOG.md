@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-10
+- Added CL-0023 (Transporter Networks on Ravens, partially_replicated, Landmark): the paper reports 100.0 on block-insertion and 56.2 on stack-block-pyramid at 100 demos (partial-credit metric, 100 unseen test runs). An independent PyTorch port matched insertion (100.0) and scored 91.8 on pyramid with the comparable partial-credit metric; its binary pyramid completion (85.0) is a different metric and is excluded from the comparison, which is the entry's teaching point. A TU Delft rerun on a different task (kits, 0.22 at 1k steps vs 0.79 at 40k) is adjacent evidence of training-budget sensitivity.
+
 ## 2026-12-09 (audit update)
 - Audit wording fixes: CL-0020 claim now carries the Fig. 5 values as digitized in the harness report (soft RTC .922/.893/.843/.747/.618, naive .915/.753/.708/.584/.493) instead of the rerun values, states the sync/live pass counts (17/20, 18/20, 19/20) and notes the live arm is a 10 Hz wall-clock simulation with injected latency, not physical-robot validation. CL-0002 now separates the 100/100 LIBERO Object run (bridge integration time) from the 10/10 re-validation at the v0.6.0 pin. CL-0017 now says the checkpoint fails to load without the tokenizer_model_id override, with the 0/10 and 0/20 rollout results stated separately.
 
