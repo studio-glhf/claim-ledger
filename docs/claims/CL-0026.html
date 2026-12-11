@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0026: PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022) | Claim Ledger</title>
+<meta name="description" content="MINT-SJTU&#x27;s RoboScope Kit ran the released PerAct 600k checkpoint on the same 450 released test episodes (18 tasks x 25) eight times per side on one RTX...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0026: PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)">
+<meta property="og:description" content="MINT-SJTU&#x27;s RoboScope Kit ran the released PerAct 600k checkpoint on the same 450 released test episodes (18 tasks x 25) eight times per side on one RTX...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)", "description": "MINT-SJTU's RoboScope Kit ran the released PerAct 600k checkpoint on the same 450 released test episodes (18 tasks x 25) eight times per side on one RTX 4090 host: the Kit scored 1466/3600 (40.72%) an", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html", "dateModified": "2026-12-11", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0026</p>
+  <article class="card" id="CL-0026">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0026 &middot; PerAct (Perceiver-Actor) &middot; RLBench 18-task multi-task profile (simulation)</div>
+    <h1 class="claim-title">PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)</h1>
+    <p class="claim"><b>Claim:</b> The PerAct paper (CoRL 2022, Table 1) reports a single multi-task agent trained with 100 demonstrations per task at success rates averaging 42.67% unweighted over 18 RLBench tasks (25 evaluation episodes per task, binary 0/100 per episode; mean recomputed from the table&#x27;s 100-demo column: 768/18). <a href="https://peract.github.io/paper/peract_corl2022.pdf" rel="noopener">(PerAct paper (CoRL 2022), Table 1)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Three PerAct numbers circulate and they describe three different things: 42.67 is the paper&#x27;s Table 1 mean (100 demos, best-validation training run), 49.4 is RVT&#x27;s five-repeat evaluation of the released final checkpoint, and ~40.2-40.7 is an independent rerun of that same released checkpoint. A widely cited number is often a later paper&#x27;s re-evaluation, not the original score: check which model artifact and which evaluation protocol a number belongs to before citing it as the paper&#x27;s result.</p>
+    <p class="claim"><b>What independent attempts found:</b> MINT-SJTU&#x27;s RoboScope Kit ran the released PerAct 600k checkpoint on the same 450 released test episodes (18 tasks x 25) eight times per side on one RTX 4090 host: the Kit scored 1466/3600 (40.72%) and PerAct&#x27;s own eval.py run natively scored 1447/3600 (40.19%), a +0.53 pp difference (exact permutation test p = 0.48), with per-task differences Holm-corrected non-significant. Kit and native runs disagree on 13.9% of individual episode outcomes, no more than repeats of either side disagree with each other (14.2% vs 14.0%), because RLBench evaluation is nondeterministic (10 ms IK wall-clock budget, simulator state carryover, near-tied discrete policy choices). This lands near the paper&#x27;s 42.67% Table 1 mean, with two caveats: the rerun evaluates the released checkpoint as-is (eval_type=last), and the authors&#x27; README warns that checkpoint is the last from training, not necessarily the best per task; and the rerun is a released-checkpoint evaluation plus a harness parity check, not a retraining, and not a proof of equivalence. A provenance note: the widely cited 49.4% is not from PerAct&#x27;s Table 1; it is RVT&#x27;s own five-repeat evaluation of the released final model (Goyal et al. 2023), which shares author Dieter Fox with PerAct and is therefore adjacent rather than independent, and later work (RVT-2, 3D Diffuser Actor) cites that number rather than rerunning it. Scope: the released checkpoint on the 18-task RLBench profile only; the paper&#x27;s training run, real-robot results, and other RLBench task sets are untested.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/MINT-SJTU/RoboScope-Kit/blob/main/packages/roboscope-kit/RLBENCH_EVALUATION_PROTOCOL.md" rel="noopener">MINT-SJTU RoboScope Kit RLBench evaluation protocol: 8 Kit runs 1466/3600 (40.72%) vs 8 native PerAct eval.py runs 1447/3600 (40.19%), +0.53 pp, permutation test p=0.48; same runtime, released 600k checkpoint and 450 released episodes; run-to-run outcome disagreement ~14%</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2306.14896" rel="noopener">RVT (Goyal et al. 2023) evaluated the released final PerAct model five times on the same 25 variations per task and reports 49.4%; this is the source of the widely cited 49.4, not PerAct&#x27;s Table 1</a></li>
+    <li><a href="https://github.com/peract/peract" rel="noopener">peract/peract README: the downloadable 600k checkpoint is the last checkpoint from training, not necessarily the best for a given task</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same 18 RLBench tasks, same 25 released test episodes per task (test episodes 0-24 of PerAct&#x27;s released test split), same released 600k checkpoint evaluated as-is; no retraining, so the paper&#x27;s training run itself remains untested. RVT&#x27;s 49.4 uses the same checkpoint but its own episode draw and five repeats, so it measures evaluator reproducibility, not Table 1.</li>
+    <li><b>Setup:</b> Kit and native runs interleaved in two waves on one RTX 4090 host (208 CPU threads), PYTHONHASHSEED=0 pinned; nondeterminism from the 10 ms IK planning budget, simulator state carryover and near-tied policy decisions makes any single run noisy, so the comparison is statistical over 8 runs per side.</li>
+    <li><b>Author overlap:</b> None identified for the RoboScope Kit rerun (MINT-SJTU is unaffiliated with the PerAct authors). RVT shares Dieter Fox with PerAct, so its 49.4 evaluation is adjacent, not independent.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0026](https://studio-glhf.github.io/claim-ledger/badges/CL-0026.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html)</code>
+    <p class="meta">Last checked 2026-12-11. Claim Ledger agent, reviewed against the PerAct paper PDF (Table 1 mean recomputed), the peract/peract README, the RoboScope Kit protocol document, and the RVT paper.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

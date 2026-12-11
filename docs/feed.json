@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0026",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html",
+   "title": "[partial] PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)",
+   "content_text": "MINT-SJTU's RoboScope Kit ran the released PerAct 600k checkpoint on the same 450 released test episodes (18 tasks x 25) eight times per side on one RTX 4090 host: the Kit scored 1466/3600 (40.72%) and PerAct's own eval.py run natively scored 1447/3600 (40.19%), a +0.53 pp difference (exact permutation test p = 0.48), with per-task differences Holm-corrected non-significant. Kit and native runs disagree on 13.9% of individual episode outcomes, no more than repeats of either side disagree with each other (14.2% vs 14.0%), because RLBench evaluation is nondeterministic (10 ms IK wall-clock budget, simulator state carryover, near-tied discrete policy choices). This lands near the paper's 42.67% Table 1 mean, with two caveats: the rerun evaluates the released checkpoint as-is (eval_type=last), and the authors' README warns that checkpoint is the last from training, not necessarily the best per task; and the rerun is a released-checkpoint evaluation plus a harness parity check, not a retraining, and not a proof of equivalence. A provenance note: the widely cited 49.4% is not from PerAct's Table 1; it is RVT's own five-repeat evaluation of the released final model (Goyal et al. 2023), which shares author Dieter Fox with PerAct and is therefore adjacent rather than independent, and later work (RVT-2, 3D Diffuser Actor) cites that number rather than rerunning it. Scope: the released checkpoint on the 18-task RLBench profile only; the paper's training run, real-robot results, and other RLBench task sets are untested.",
+   "date_modified": "2026-12-11T00:00:00Z"
+  },
+  {
    "id": "CL-0023",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html",
    "title": "[partial] Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",

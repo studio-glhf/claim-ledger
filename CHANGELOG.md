@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11
+- Added CL-0026 (PerAct on 18 RLBench tasks, partially replicated, Landmark): paper Table 1 mean 42.67% (recomputed 768/18 from the 100-demo column); MINT-SJTU RoboScope Kit reran the released 600k checkpoint eight times per side at 40.72% (Kit) vs 40.19% (native eval.py, +0.53 pp, p=0.48), with ~14% run-to-run outcome disagreement. The entry records the provenance of the widely cited 49.4% (RVT's five-repeat evaluation of the released final model, author-overlapping, adjacent) and the README caveat that the released checkpoint is the last, not necessarily the best.
+
 ## 2026-12-10 (evening)
 - Added CL-0024 (RoboDojo benchmark pi0.5, replicated): paper Table 1 reports 11.41 score / 6.91% success overall; the allenai harness ran the official leaderboard checkpoint (seed 0) at 10.79 / 6.79% following the published protocol. Added CL-0025 (RoboMME pi0.5 no-memory baseline, replicated, scoped to the counting suite): harness measured 25.5% vs the paper Table 3 per-task mean of 28.78%; flags that the harness doc's quoted 22.72% counting figure does not match the paper's per-task numbers, so the entry compares per-task against the paper. Both from new allenai reproduction docs (behavior1k also reviewed: trained-VLA reproduction not attempted, so no entry).
 
