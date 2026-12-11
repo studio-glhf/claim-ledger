@@ -36,6 +36,7 @@
 - [CL-0024: RoboDojo benchmark reports pi0.5 at 11.41 score / 6.91% success across its five dimensions](https://studio-glhf.github.io/claim-ledger/claims/CL-0024.html): Replicated
 - [CL-0025: RoboMME reports the pi0.5 no-memory baseline at 17.93% average, 28.78% on its counting suite](https://studio-glhf.github.io/claim-ledger/claims/CL-0025.html): Replicated
 - [CL-0026: PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)](https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html): Partially replicated
+- [CL-0027: MolmoBot (H=1) reports 57.7% full success on PnP Into (F) and a 64.1 average across its Franka simulation tasks](https://studio-glhf.github.io/claim-ledger/claims/CL-0027.html): Untested
 
 ## Corrections
 

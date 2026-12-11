@@ -12,6 +12,13 @@
    "date_modified": "2026-12-11T00:00:00Z"
   },
   {
+   "id": "CL-0027",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0027.html",
+   "title": "[untested] MolmoBot (H=1) reports 57.7% full success on PnP Into (F) and a 64.1 average across its Franka simulation tasks",
+   "content_text": "The only rerun so far is same-org: AI2's own vla-evaluation-harness ran the released allenai/MolmoBot-DROID checkpoint on 200 episodes of the procthor-objaverse FrankaPickandPlaceHardBench and scored 57.0% (114/200), against the paper's 57.7% PnP Into (F) full-success figure. Because harness and model come from the same organization, this is adjacent evidence, not an independent attempt, and the comparison carries scope differences the harness doc itself notes: its run uses the procthor-objaverse scene set and 200 episodes, while the paper column it compares against is the PnP Into (F) task on the paper's held-out environments. Two citation errors in the harness doc are worth flagging for anyone reusing it: it attributes the 57.7 to \"Table 6\" and a \"MolmoBot (F=2)\" row, but Table 6 is an RB-Y1 data-mixture table and the figure is actually Table 1, MolmoBot (H=1) row, PnP Into (F) column (the second of the oracle/full pair). The doc's most useful finding is procedural: an early run with the wrong eval config scored 0/11, and four config pins proved load-bearing (absolute joint_pos actions, 66 ms control period, gripper clamping, task_horizon 600); with the paper's config the same checkpoint immediately scored 57.0%. The paper's other columns (Pick v1/v2, PnP Next-To, PnP Color), the RB-Y1 tasks and all real-robot results have no rerun at all.",
+   "date_modified": "2026-12-11T00:00:00Z"
+  },
+  {
    "id": "CL-0023",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0023.html",
    "title": "[partial] Transporter Networks reach 100.0 on block-insertion and 56.2 on stack-block-pyramid with 100 demos (Ravens)",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 (evening)
+- Added CL-0027 (MolmoBot H=1 PnP Into (F) 57.7%, untested): the only rerun is AI2's own harness (57.0% on 200 procthor-objaverse episodes), so same-org adjacent evidence only. Entry flags the harness doc's citation errors (paper figure is Table 1, MolmoBot (H=1) row, PnP Into (F) column, not "Table 6 / F=2") and its load-bearing config-pin finding (0/11 with the wrong eval config).
+
 ## 2026-12-11
 - Added CL-0026 (PerAct on 18 RLBench tasks, partially replicated, Landmark): paper Table 1 mean 42.67% (recomputed 768/18 from the 100-demo column); MINT-SJTU RoboScope Kit reran the released 600k checkpoint eight times per side at 40.72% (Kit) vs 40.19% (native eval.py, +0.53 pp, p=0.48), with ~14% run-to-run outcome disagreement. The entry records the provenance of the widely cited 49.4% (RVT's five-repeat evaluation of the released final model, author-overlapping, adjacent) and the README caveat that the released checkpoint is the last, not necessarily the best.
 
