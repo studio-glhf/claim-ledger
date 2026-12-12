@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0028: 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view) | Claim Ledger</title>
+<meta name="description" content="OpenRAL reran the authors&#x27; published multi-task checkpoint (diffuser_actor_peract.pth, loaded verbatim, not retrained) on 3 of the 18 tasks, 25 episodes...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0028: 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)">
+<meta property="og:description" content="OpenRAL reran the authors&#x27; published multi-task checkpoint (diffuser_actor_peract.pth, loaded verbatim, not retrained) on 3 of the 18 tasks, 25 episodes...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)", "description": "OpenRAL reran the authors' published multi-task checkpoint (diffuser_actor_peract.pth, loaded verbatim, not retrained) on 3 of the 18 tasks, 25 episodes each (seeds 0-24, max 25 macro-keyposes): open ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html", "dateModified": "2026-12-12", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0028</p>
+  <article class="card" id="CL-0028">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> CL-0028 &middot; 3D Diffuser Actor (multi-view) &middot; RLBench 18-task PerAct profile (simulation)</div>
+    <h1 class="claim-title">3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)</h1>
+    <p class="claim"><b>Claim:</b> The 3D Diffuser Actor paper (arXiv:2402.10885, Table 1, multi-view setup) reports an 81.3% average success rate across the 18 RLBench PerAct tasks, including 89.6% on open drawer, 96.8% on meat off grill and 96.0% on close jar (a 94.13% mean on those three). <a href="https://arxiv.org/abs/2402.10885" rel="noopener">(3D Diffuser Actor paper (arXiv:2402.10885), Table 1)</a></p>
+    
+    <p class="claim"><b>What independent attempts found:</b> OpenRAL reran the authors&#x27; published multi-task checkpoint (diffuser_actor_peract.pth, loaded verbatim, not retrained) on 3 of the 18 tasks, 25 episodes each (seeds 0-24, max 25 macro-keyposes): open drawer 88% (22/25), meat off grill 96% (24/25), close jar 76% (19/25), mean 86.67%. The model card frames this as &quot;in line with the 3D Diffuser Actor paper&#x27;s ~0.81 RLBench PerAct average&quot;, but that compares a 3-task subset mean with the paper&#x27;s 18-task mean: the paper&#x27;s own Table 1 scores on these exact three tasks are 89.6 / 96.8 / 96.0, mean 94.13%, so the like-task difference is -7.47 pp, concentrated in close jar (-20.0 pp); open drawer and meat off grill are within 2 pp. The subset happens to be three of the paper&#x27;s higher-scoring tasks, which is what makes the subset-to-benchmark comparison read as an improvement when the like-task comparison shows a shortfall. Caveats: the run samples episodes via task.reset() (the public config declares variation 0) and the result file lists no dataset or trace ID, so an exact episode/variation match with the paper&#x27;s protocol is unverified; RLBench&#x27;s sampling-based planner is nondeterministic and OpenRAL counts 3 of 75 episodes that hit planner path-failures as failures. Artifact caveat from the authors&#x27; repo: the released RLBench weights assume wxyz input quaternions while RLBench uses xyzw (the codebase added a quaternion_format switch; the released-checkpoint test scripts keep wxyz); this is recorded as an artifact caveat, not an explanation for the score gap. Scope: released-checkpoint rerun on 3 of 18 tasks only; the other 15 tasks, the single-view setup and any retraining are untested.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/OpenRAL/rskill-3d_diffuser_actor-franka_panda-rlbench" rel="noopener">OpenRAL rskill-3d_diffuser_actor RLBench evaluation (eval/rlbench.json and model card): released checkpoint verbatim, 3 tasks x 25 episodes, 88/96/76 mean 86.67%; card compares the subset mean to the paper&#x27;s 18-task 81.3% average; dataset and trace ID null</a></li>
+    <li><a href="https://github.com/OpenRAL/openral/blob/master/scenes/benchmark/rlbench_open_drawer.yaml" rel="noopener">OpenRAL benchmark config for rlbench_open_drawer: declares variation 0 and samples episodes via task.reset(), so the exact episode/variation match with the paper protocol is unverified</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/nickgkan/3d_diffuser_actor" rel="noopener">nickgkan/3d_diffuser_actor README (authors&#x27; own note): released RLBench weights assume wxyz quaternions while RLBench uses xyzw; quaternion_format switch added, test scripts keep wxyz for the released checkpoint</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same three RLBench PerAct tasks with the same released checkpoint and 25-episodes-per-task protocol, but episodes are freshly sampled via task.reset() (variation 0 declared) with no dataset or trace ID, so exact episode and variation match is unverified; the other 15 tasks are not run.</li>
+    <li><b>Setup:</b> CoppeliaSim 4.1.0 / PyRep sidecar, 8 GB Ada host, fp32, 100-step DDPM head; planner nondeterminism is acknowledged by OpenRAL (3 of 75 episodes counted as failures on planner path-failure).</li>
+    <li><b>Author overlap:</b> None identified: OpenRAL (openral.com; public contributors AdrianLlopart, pengyue-polaron, kittimzhe) shows no affiliation with the paper&#x27;s CMU / katefgroup authors (Ke, Gkanatsios, Fragkiadaki); org member and contributor lists checked.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0028](https://studio-glhf.github.io/claim-ledger/badges/CL-0028.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html)</code>
+    <p class="meta">Last checked 2026-12-12. Claim Ledger agent, reviewed against the paper HTML (Table 1), the OpenRAL eval JSON, model card and benchmark config, and the authors&#x27; README.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

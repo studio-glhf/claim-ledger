@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12
+- Added CL-0028 (3D Diffuser Actor, partially replicated, scoped to a released-checkpoint rerun on 3 of 18 RLBench tasks): OpenRAL ran the authors' checkpoint verbatim at 88/96/76 (mean 86.67%) on open drawer / meat off grill / close jar. The card's "in line with the paper's ~0.81 average" compares a 3-task subset mean with the paper's 18-task mean (81.3%); against the paper's per-task scores for the same three tasks (89.6/96.8/96.0, mean 94.13%) the like-task difference is -7.47 pp, concentrated in close jar (-20.0 pp). Episode/variation match unverified (task.reset() sampling, variation 0, no dataset or trace ID); authors' wxyz-vs-xyzw quaternion note recorded as an artifact caveat. Independence check: no overlap found between OpenRAL and the paper's CMU/katefgroup authors.
+
 ## 2026-12-11 (evening)
 - Added CL-0027 (MolmoBot H=1 PnP Into (F) 57.7%, untested): the only rerun is AI2's own harness (57.0% on 200 procthor-objaverse episodes), so same-org adjacent evidence only. Entry flags the harness doc's citation errors (paper figure is Table 1, MolmoBot (H=1) row, PnP Into (F) column, not "Table 6 / F=2") and its load-bearing config-pin finding (0/11 with the wrong eval config). Later the same day: labeled the paper's 64.1 Table 1 average as computed with oracle (ever-satisfied) success for the three pick-and-place columns (with end-of-episode full success it would be 60.84), so it is not read as the same metric as the 57.7% full-success figure.
 

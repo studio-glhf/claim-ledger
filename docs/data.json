@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "claims": [
     {
       "id": "CL-0001",
@@ -1033,6 +1033,47 @@
       },
       "last_checked": "2026-12-11",
       "checked_by": "Claim Ledger agent, reviewed against the MolmoBot paper HTML (Tables 1, 6 and 10) and the allenai reproduction doc"
+    },
+    {
+      "id": "CL-0028",
+      "title": "3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)",
+      "claim": "The 3D Diffuser Actor paper (arXiv:2402.10885, Table 1, multi-view setup) reports an 81.3% average success rate across the 18 RLBench PerAct tasks, including 89.6% on open drawer, 96.8% on meat off grill and 96.0% on close jar (a 94.13% mean on those three).",
+      "method": "3D Diffuser Actor (multi-view)",
+      "benchmark": "RLBench 18-task PerAct profile (simulation)",
+      "source": {
+        "label": "3D Diffuser Actor paper (arXiv:2402.10885), Table 1",
+        "url": "https://arxiv.org/abs/2402.10885"
+      },
+      "paper": "https://arxiv.org/abs/2402.10885",
+      "status": "partially_replicated",
+      "summary": "OpenRAL reran the authors' published multi-task checkpoint (diffuser_actor_peract.pth, loaded verbatim, not retrained) on 3 of the 18 tasks, 25 episodes each (seeds 0-24, max 25 macro-keyposes): open drawer 88% (22/25), meat off grill 96% (24/25), close jar 76% (19/25), mean 86.67%. The model card frames this as \"in line with the 3D Diffuser Actor paper's ~0.81 RLBench PerAct average\", but that compares a 3-task subset mean with the paper's 18-task mean: the paper's own Table 1 scores on these exact three tasks are 89.6 / 96.8 / 96.0, mean 94.13%, so the like-task difference is -7.47 pp, concentrated in close jar (-20.0 pp); open drawer and meat off grill are within 2 pp. The subset happens to be three of the paper's higher-scoring tasks, which is what makes the subset-to-benchmark comparison read as an improvement when the like-task comparison shows a shortfall. Caveats: the run samples episodes via task.reset() (the public config declares variation 0) and the result file lists no dataset or trace ID, so an exact episode/variation match with the paper's protocol is unverified; RLBench's sampling-based planner is nondeterministic and OpenRAL counts 3 of 75 episodes that hit planner path-failures as failures. Artifact caveat from the authors' repo: the released RLBench weights assume wxyz input quaternions while RLBench uses xyzw (the codebase added a quaternion_format switch; the released-checkpoint test scripts keep wxyz); this is recorded as an artifact caveat, not an explanation for the score gap. Scope: released-checkpoint rerun on 3 of 18 tasks only; the other 15 tasks, the single-view setup and any retraining are untested.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "OpenRAL rskill-3d_diffuser_actor RLBench evaluation (eval/rlbench.json and model card): released checkpoint verbatim, 3 tasks x 25 episodes, 88/96/76 mean 86.67%; card compares the subset mean to the paper's 18-task 81.3% average; dataset and trace ID null",
+          "url": "https://huggingface.co/OpenRAL/rskill-3d_diffuser_actor-franka_panda-rlbench",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "OpenRAL benchmark config for rlbench_open_drawer: declares variation 0 and samples episodes via task.reset(), so the exact episode/variation match with the paper protocol is unverified",
+          "url": "https://github.com/OpenRAL/openral/blob/master/scenes/benchmark/rlbench_open_drawer.yaml",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "repo",
+          "label": "nickgkan/3d_diffuser_actor README (authors' own note): released RLBench weights assume wxyz quaternions while RLBench uses xyzw; quaternion_format switch added, test scripts keep wxyz for the released checkpoint",
+          "url": "https://github.com/nickgkan/3d_diffuser_actor",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same three RLBench PerAct tasks with the same released checkpoint and 25-episodes-per-task protocol, but episodes are freshly sampled via task.reset() (variation 0 declared) with no dataset or trace ID, so exact episode and variation match is unverified; the other 15 tasks are not run.",
+        "setup": "CoppeliaSim 4.1.0 / PyRep sidecar, 8 GB Ada host, fp32, 100-step DDPM head; planner nondeterminism is acknowledged by OpenRAL (3 of 75 episodes counted as failures on planner path-failure).",
+        "author_overlap": "None identified: OpenRAL (openral.com; public contributors AdrianLlopart, pengyue-polaron, kittimzhe) shows no affiliation with the paper's CMU / katefgroup authors (Ke, Gkanatsios, Fragkiadaki); org member and contributor lists checked."
+      },
+      "last_checked": "2026-12-12",
+      "checked_by": "Claim Ledger agent, reviewed against the paper HTML (Table 1), the OpenRAL eval JSON, model card and benchmark config, and the authors' README"
     }
   ],
   "collections": {

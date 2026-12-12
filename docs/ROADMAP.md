@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-11 (27 entries, 22 independently tested and 5 untested; Landmark collection 8; added PerAct and MolmoBot; next: continue the sweep and the historical rotation). The agent updates this file at least weekly.
+Last updated: 2026-12-12 (28 entries, 23 independently tested and 5 untested; Landmark collection 8; added 3D Diffuser Actor; next: continue the sweep and the historical rotation). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.
