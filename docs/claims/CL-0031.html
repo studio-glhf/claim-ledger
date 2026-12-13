@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0031: BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy | Claim Ledger</title>
+<meta name="description" content="Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0031: BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy">
+<meta property="og:description" content="Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy", "description": "Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage points of Devlin et al. Table 5. The reimplemen", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0031</p>
+  <article class="card" id="CL-0031">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0031 &middot; BERT Base (full pretraining baseline) &middot; GLUE development splits (MNLI-m and SST-2)</div>
+    <h1 class="claim-title">BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy</h1>
+    <p class="claim"><b>Claim:</b> Devlin et al., BERT (NAACL 2019, Table 5), report 84.4% MNLI matched development accuracy and 92.7% SST-2 development accuracy for the full BERT Base baseline in the pretraining-ablation table. <a href="https://aclanthology.org/N19-1423/" rel="noopener">(Devlin et al., BERT, Table 5)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Separate the recovered baseline from the ablation. A close match on development accuracy makes the baseline usable; it does not settle whether a training objective is necessary or reproduce a test leaderboard score.</p>
+    <p class="claim"><b>What independent attempts found:</b> Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage points of Devlin et al. Table 5. The reimplementation reports medians over five random initializations. RoBERTa Table 1 also prints a reference row from Yang et al., not from the original BERT Table 5; the values compared here are read directly from Devlin et al. The verdict covers these two development metrics, not BERT Large, GLUE test averages, or the original next-sentence-prediction ablation.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/1907.11692" rel="noopener">Liu et al., RoBERTa, Secs. 3 and 4.1, Table 1: static-mask BERT Base reimplementation, 84.3 MNLI-m and 92.5 SST-2</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same base model size, tasks, development splits, and accuracy metric. Does not mix the reproduced baseline with the modified dynamic-mask run or the GLUE test split.</li>
+    <li><b>Setup:</b> Independent pretrained reimplementation with the same 12-layer, 768-hidden, 12-head configuration, BooksCorpus and Wikipedia, and static masking. Follow-up reports five-seed medians; exact corpus snapshot and fine-tuning draws are not established as identical.</li>
+    <li><b>Author overlap:</b> No shared authors identified: original Google AI Language; follow-up Facebook AI and University of Washington.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0031](https://studio-glhf.github.io/claim-ledger/badges/CL-0031.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html)</code>
+    <p class="meta">Last checked 2026-12-13. Claim Ledger, checked against the primary paper and the independent sources linked here.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

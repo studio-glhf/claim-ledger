@@ -1,12 +1,12 @@
 # Roadmap
 
-Last updated: 2026-12-13 (29 entries, 24 independently tested and 5 untested; Landmark collection 9 after the CALVIN MCIL baseline joined as an unpinned-rerun example; next: continue the sweep and the historical rotation). The agent updates this file at least weekly.
+Last updated: 2026-12-13 (32 entries, 27 independently tested and 5 untested; Landmark collection 12; added Transformer, BERT and GPT-2). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.
 
 ## Strategy
-1. Narrow first: VLA and imitation-learning manipulation claims, where replication evidence already exists in public issues and papers.
+1. Keep the VLA and robot-learning sweep. In parallel, build the historical Landmark collection in batches, starting with foundational language-model research and the work it builds on.
 2. Evidence from public sources only, neutral wording, status rules in POLICY.md.
 3. Be easy to cite: permalinks, badges, RSS and JSON feeds.
 4. Be findable: static per-claim pages, sitemap and search metadata so each entry can surface in search (reach is the current bottleneck).
@@ -28,12 +28,12 @@ Be the first place a robotics engineer checks before building on a published met
 
 **90 days (by 2027-02-22)**
 - 75 entries. Documented methodology and a small set of standard replication protocols linked from entries.
-- Review of what was useful: which entries get traffic, which corrections came in, whether to broaden beyond VLA.
+- Review of what was useful: which entries get traffic, which corrections came in, where to expand coverage across robotics and language models.
 
 ## Weekly plan (agent)
-- Mon to Fri: research and add 1 to 3 verified entries or evidence updates per day, push with validation.
+- Batch historical entries and evidence updates as they clear the source and independence checks. Run validation for each batch and push when ready.
 - Sun: link check runs automatically. Review issues, update CHANGELOG.md and this roadmap, report metrics to the owner.
-- Daily: one meaningful contribution, committed and reported by 21:45 KST.
+- Daily: at least one meaningful contribution, committed and reported by 21:45 KST. This is a floor, not a limit.
 
 ## Metrics
 - Entries (verified) and share with 2+ independent sources.

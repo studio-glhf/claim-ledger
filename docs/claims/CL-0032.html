@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0032: GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity | Claim Ledger</title>
+<meta name="description" content="EleutherAI&#x27;s GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI&#x27;s...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0032: GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity">
+<meta property="og:description" content="EleutherAI&#x27;s GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI&#x27;s...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity", "description": "EleutherAI's GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI's lambada_openai task reported 10.63 on the harn", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0032</p>
+  <article class="card" id="CL-0032">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0032 &middot; GPT-2 1.5B (GPT-2 XL release) &middot; LAMBADA (zero-shot perplexity)</div>
+    <h1 class="claim-title">GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity</h1>
+    <p class="claim"><b>Claim:</b> Radford et al., Language Models are Unsupervised Multitask Learners (2019, Table 3 and Secs. 3.1 and 3.3), report 8.63 LAMBADA perplexity for the 1,542M model without task training or fine-tuning. The paper uses invertible detokenizers for its main results. <a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" rel="noopener">(Radford et al., GPT-2 report, Table 3 and Secs. 3.1 and 3.3)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> The checkpoint and benchmark name do not identify the evaluation. Record the input preprocessing, scoring rule, and evaluator revision before treating a discrepancy as evidence that a paper is wrong.</p>
+    <p class="claim"><b>What independent attempts found:</b> EleutherAI&#x27;s GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI&#x27;s lambada_openai task reported 10.63 on the harness&#x27;s big_refactor branch. These runs agree to rounding with each other, not with the paper&#x27;s 8.63. They use the same harness family, so they do not independently rule out a shared evaluation difference. The exact original preprocessed test artifact and scoring implementation have not been matched here. The difference is descriptive, not proof of its cause. This verdict is about perplexity only: the paper&#x27;s 63.24% accuracy uses a stop-word filter and is a different target.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/EleutherAI/gpt-neo" rel="noopener">EleutherAI GPT-Neo README: GPT-2 1.5B at 10.634 LAMBADA perplexity using its evaluation harness</a></li>
+    <li><a href="https://github.com/EleutherAI/lm-evaluation-harness/issues/911" rel="noopener">Harness issue #911: released gpt2-xl scores 10.63 on lambada_openai; branch named, exact commit not given</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/EleutherAI/lm-evaluation-harness/issues/356" rel="noopener">Harness issue #356: distinguishes lambada_openai from the standard LAMBADA task</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same released GPT-2 size and intended zero-shot LAMBADA metric; names alone do not establish an exact match of dataset revision, text preprocessing, or perplexity normalization.</li>
+    <li><b>Setup:</b> Checkpoint evaluations, no retraining. Both use the EleutherAI harness family. Issue #911 names the big_refactor branch, not an immutable revision, and does not give an evaluated-item count. No guess about which detail caused the gap.</li>
+    <li><b>Author overlap:</b> No overlap found between the OpenAI report authors and the public rerun sources (EleutherAI GPT-Neo or the issue reporter).</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0032](https://studio-glhf.github.io/claim-ledger/badges/CL-0032.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html)</code>
+    <p class="meta">Last checked 2026-12-13. Claim Ledger, checked against the primary paper and the independent sources linked here.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

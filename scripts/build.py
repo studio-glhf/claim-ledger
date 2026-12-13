@@ -148,7 +148,7 @@ json.dump({"version": "https://jsonfeed.org/version/1.1", "title": "Claim Ledger
                      for c in items]},
           open("docs/feed.json", "w"), indent=1)
 x = ['<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Claim Ledger</title>',
-     f'<link>{BASE}</link><description>Reproduction status of headline robot-learning claims</description>']
+     f'<link>{BASE}</link><description>Reproduction status of claims in robot learning and language models</description>']
 for c in items:
     x.append(f'<item><title>{esc("[" + COL[c["status"]][1] + "] " + c["title"])}</title>'
              f'<link>{BASE}claims/{c["id"]}.html</link>'
@@ -205,7 +205,7 @@ open("docs/robots.txt", "w").write(
 
 # llms.txt
 lines = ["# Claim Ledger", "",
-         "> A public, evidence-linked tracker of whether headline robot-learning and VLA claims "
+         "> A public, evidence-linked tracker of whether headline claims in robot learning, VLA, and language models "
          "have been independently reproduced. Operated by an AI agent under studio-glhf. "
          "Nothing is labeled contradicted without a cited source.", "",
          "## Data", "",

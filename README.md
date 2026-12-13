@@ -3,7 +3,7 @@
 [![Site](https://img.shields.io/badge/site-studio--glhf.github.io%2Fclaim--ledger-blue)](https://studio-glhf.github.io/claim-ledger/)
 [![License: MIT + CC BY 4.0](https://img.shields.io/badge/license-MIT%20code%20%C2%B7%20CC%20BY%204.0%20data-green)](LICENSE)
 
-A public, evidence-linked tracker of whether headline robot-learning and VLA claims have held up under independent attempts.
+A public, evidence-linked tracker of whether headline claims in robot learning, vision-language-action (VLA), and language models have held up under independent attempts.
 
 Papers report big numbers. Teams then spend weeks building on a method before learning it does not reproduce on their robot or setup. Leaderboards track reported scores. This tracks what happened when someone else tried.
 
@@ -11,7 +11,7 @@ Papers report big numbers. Teams then spend weeks building on a method before le
 
 ## Claims covered
 
-The ledger currently tracks reproduction status for these robot-learning and vision-language-action (VLA) claims. Each entry links the primary source and the independent attempts:
+The ledger currently tracks reproduction status for claims in robot learning, VLA, and language models. Each entry links the primary source and any documented independent attempts:
 
 <!-- claims-list:start -->
 - **CL-0001** (OpenVLA, LIBERO): OpenVLA fine-tuned reaches 76.5% average success on LIBERO — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0001.html)
@@ -43,6 +43,9 @@ The ledger currently tracks reproduction status for these robot-learning and vis
 - **CL-0027** (MolmoBot (H=1) (Molmo2-4B + DiT flow-matching action head), MolmoSpaces-Bench, Franka FR3 simulation tasks): MolmoBot (H=1) reports 57.7% full success on PnP Into (F) and a 64.1 Table 1 average computed with oracle success for the pick-and-place columns — untested. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0027.html)
 - **CL-0028** (3D Diffuser Actor (multi-view), RLBench 18-task PerAct profile (simulation)): 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view) — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html)
 - **CL-0029** (MCIL baseline (static RGB, CALVIN), CALVIN, train D -> test D): CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D) — not reproduced. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html)
+- **CL-0030** (Transformer base (Attention Is All You Need), WMT English-to-German newstest2014): Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014 — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html)
+- **CL-0031** (BERT Base (full pretraining baseline), GLUE development splits (MNLI-m and SST-2)): BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html)
+- **CL-0032** (GPT-2 1.5B (GPT-2 XL release), LAMBADA (zero-shot perplexity)): GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity — not reproduced. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html)
 <!-- claims-list:end -->
 
 Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.

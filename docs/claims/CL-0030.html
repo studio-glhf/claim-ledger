@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0030: Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014 | Claim Ledger</title>
+<meta name="description" content="Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0030: Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014">
+<meta property="og:description" content="Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014", "description": "Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study used Tensor2Tensor-preprocessed training data it ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0030</p>
+  <article class="card" id="CL-0030">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0030 &middot; Transformer base (Attention Is All You Need) &middot; WMT English-to-German newstest2014</div>
+    <h1 class="claim-title">Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014</h1>
+    <p class="claim"><b>Claim:</b> Vaswani et al., Attention Is All You Need (NeurIPS 2017, Table 2), report 27.3 BLEU for Transformer base on the WMT English-to-German newstest2014 test set. The same table reports 28.4 for Transformer big, a separate configuration. <a href="https://arxiv.org/pdf/1706.03762v6" rel="noopener">(Vaswani et al., Attention Is All You Need, Table 2)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Match the model variant and the scorer. A close rerun of Transformer base tests the base result, not the big model or the paper&#x27;s training-cost comparisons. Reporting BLEU without the scoring recipe can hide a meaningful difference.</p>
+    <p class="claim"><b>What independent attempts found:</b> Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study used Tensor2Tensor-preprocessed training data it describes as matching the original setup (identified as WMT 2016 with 32,000 BPE merges) and scored tokenized, compound-split test text with multi-bleu.perl for comparability. This supports the base result on this test set; Table 1 provides one score, not a seed-variance estimate. As a separate comparison, fairseq reported 28.1 tokenized BLEU for its base model and 29.3 tokenized BLEU for its big model (28.6 detokenized SacreBLEU for that same big run). Fairseq reports a larger batch and higher learning rate for its improved results, so its big result does not independently reproduce the original 28.4 under the same recipe.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://aclanthology.org/P18-1167/" rel="noopener">Domhan (ACL 2018), Sec. 4 and Table 1: independent Transformer base reimplementation, 27.5 versus 27.3 BLEU</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://aclanthology.org/N19-4009/" rel="noopener">Ott et al. (NAACL 2019), Sec. 4.1 and Table 2: distinct fairseq training setup; shows tokenized and detokenized BLEU for its big model</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same English-to-German newstest2014 test; the comparison is against the study&#x27;s Transformer base reimplementation, not a check of every original architecture and training setting. The big model, English-to-French results and compute claims are outside this verdict.</li>
+    <li><b>Setup:</b> Sockeye reimplementation, not released weights. Domhan calls the Tensor2Tensor-preprocessed training data the same data used by Vaswani et al. and identifies it as WMT 2016; the original paper describes its training set as WMT 2014 and about 4.5M pairs. Exact historical corpus revision not pinned. Follow-up used tokenized, compound-split test text and multi-bleu.perl; Table 1 does not provide variance. The follow-up also describes its own training and WMT model settings; this is a result-level replication, not a full recipe match.</li>
+    <li><b>Author overlap:</b> No shared authors identified between Vaswani et al. and the Amazon-authored Domhan paper.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0030](https://studio-glhf.github.io/claim-ledger/badges/CL-0030.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html)</code>
+    <p class="meta">Last checked 2026-12-13. Claim Ledger, checked against the primary paper and the independent sources linked here.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

@@ -12,6 +12,27 @@
    "date_modified": "2026-12-13T00:00:00Z"
   },
   {
+   "id": "CL-0030",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html",
+   "title": "[replicated] Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014",
+   "content_text": "Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study used Tensor2Tensor-preprocessed training data it describes as matching the original setup (identified as WMT 2016 with 32,000 BPE merges) and scored tokenized, compound-split test text with multi-bleu.perl for comparability. This supports the base result on this test set; Table 1 provides one score, not a seed-variance estimate. As a separate comparison, fairseq reported 28.1 tokenized BLEU for its base model and 29.3 tokenized BLEU for its big model (28.6 detokenized SacreBLEU for that same big run). Fairseq reports a larger batch and higher learning rate for its improved results, so its big result does not independently reproduce the original 28.4 under the same recipe.",
+   "date_modified": "2026-12-13T00:00:00Z"
+  },
+  {
+   "id": "CL-0031",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html",
+   "title": "[replicated] BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy",
+   "content_text": "Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage points of Devlin et al. Table 5. The reimplementation reports medians over five random initializations. RoBERTa Table 1 also prints a reference row from Yang et al., not from the original BERT Table 5; the values compared here are read directly from Devlin et al. The verdict covers these two development metrics, not BERT Large, GLUE test averages, or the original next-sentence-prediction ablation.",
+   "date_modified": "2026-12-13T00:00:00Z"
+  },
+  {
+   "id": "CL-0032",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html",
+   "title": "[not reproduced] GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity",
+   "content_text": "EleutherAI's GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI's lambada_openai task reported 10.63 on the harness's big_refactor branch. These runs agree to rounding with each other, not with the paper's 8.63. They use the same harness family, so they do not independently rule out a shared evaluation difference. The exact original preprocessed test artifact and scoring implementation have not been matched here. The difference is descriptive, not proof of its cause. This verdict is about perplexity only: the paper's 63.24% accuracy uses a stop-word filter and is a different target.",
+   "date_modified": "2026-12-13T00:00:00Z"
+  },
+  {
    "id": "CL-0028",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html",
    "title": "[partial] 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)",

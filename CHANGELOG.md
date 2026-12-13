@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 (language-model Landmarks, batch 1)
+- CL-0030: Transformer base, 27.5 vs 27.3 BLEU on English-to-German newstest2014, replicated for the base result only.
+- CL-0031: BERT Base, replicated on MNLI-m and SST-2 development accuracy in the static-mask reimplementation.
+- CL-0032: GPT-2 1.5B, LAMBADA perplexity not reproduced by the documented released-weight reruns; historical preprocessing and evaluator parity unverified.
+- Updated the site and roadmap to cover foundational language-model research alongside robotics.
+
 ## 2026-12-13
 - Added CL-0029 (CALVIN MCIL static-RGB baseline D->D, not reproduced, Landmark): a 2024 Tampere bachelor's thesis reran the released env-D checkpoint at MTLC 41.3% (paper 53.9%) and mean chain 0.33 (paper 0.64). Scoped as an independent released-checkpoint rerun that fell short with no pinned code checkout, checkpoint revision or dataset version and identical (non-independent) repeats; the landmark lesson is that such a gap is evidence of a gap, not proof the paper is wrong. mees/calvin issue #32 (legacy single-step evaluator, LED bug, stale indices that maintainers say don't affect the long-horizon evaluator) recorded as adjacent context only; the delta-action leaderboard baseline kept as a separate variant. Also noted: the paper's Fig. 8 header counts 34 MTLC tasks, the leaderboard 32.
 

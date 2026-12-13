@@ -1111,12 +1111,123 @@
       },
       "last_checked": "2026-12-13",
       "checked_by": "Claim Ledger agent, reviewed against the CALVIN paper PDF (Fig. 8), the official leaderboard, the thesis PDF, and mees/calvin issue #32"
+    },
+    {
+      "id": "CL-0030",
+      "title": "Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014",
+      "claim": "Vaswani et al., Attention Is All You Need (NeurIPS 2017, Table 2), report 27.3 BLEU for Transformer base on the WMT English-to-German newstest2014 test set. The same table reports 28.4 for Transformer big, a separate configuration.",
+      "method": "Transformer base (Attention Is All You Need)",
+      "benchmark": "WMT English-to-German newstest2014",
+      "source": {
+        "label": "Vaswani et al., Attention Is All You Need, Table 2",
+        "url": "https://arxiv.org/pdf/1706.03762v6"
+      },
+      "paper": "https://arxiv.org/pdf/1706.03762v6",
+      "status": "replicated",
+      "collection": "landmark",
+      "landmark_note": "Match the model variant and the scorer. A close rerun of Transformer base tests the base result, not the big model or the paper's training-cost comparisons. Reporting BLEU without the scoring recipe can hide a meaningful difference.",
+      "summary": "Domhan (ACL 2018, Table 1) reimplemented Transformer base in Sockeye and scored 27.5 BLEU on newstest2014, 0.2 BLEU above the original 27.3. The study used Tensor2Tensor-preprocessed training data it describes as matching the original setup (identified as WMT 2016 with 32,000 BPE merges) and scored tokenized, compound-split test text with multi-bleu.perl for comparability. This supports the base result on this test set; Table 1 provides one score, not a seed-variance estimate. As a separate comparison, fairseq reported 28.1 tokenized BLEU for its base model and 29.3 tokenized BLEU for its big model (28.6 detokenized SacreBLEU for that same big run). Fairseq reports a larger batch and higher learning rate for its improved results, so its big result does not independently reproduce the original 28.4 under the same recipe.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "Domhan (ACL 2018), Sec. 4 and Table 1: independent Transformer base reimplementation, 27.5 versus 27.3 BLEU",
+          "url": "https://aclanthology.org/P18-1167/",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "paper",
+          "label": "Ott et al. (NAACL 2019), Sec. 4.1 and Table 2: distinct fairseq training setup; shows tokenized and detokenized BLEU for its big model",
+          "url": "https://aclanthology.org/N19-4009/",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same English-to-German newstest2014 test; the comparison is against the study's Transformer base reimplementation, not a check of every original architecture and training setting. The big model, English-to-French results and compute claims are outside this verdict.",
+        "setup": "Sockeye reimplementation, not released weights. Domhan calls the Tensor2Tensor-preprocessed training data the same data used by Vaswani et al. and identifies it as WMT 2016; the original paper describes its training set as WMT 2014 and about 4.5M pairs. Exact historical corpus revision not pinned. Follow-up used tokenized, compound-split test text and multi-bleu.perl; Table 1 does not provide variance. The follow-up also describes its own training and WMT model settings; this is a result-level replication, not a full recipe match.",
+        "author_overlap": "No shared authors identified between Vaswani et al. and the Amazon-authored Domhan paper."
+      },
+      "last_checked": "2026-12-13",
+      "checked_by": "Claim Ledger, checked against the primary paper and the independent sources linked here"
+    },
+    {
+      "id": "CL-0031",
+      "title": "BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy",
+      "claim": "Devlin et al., BERT (NAACL 2019, Table 5), report 84.4% MNLI matched development accuracy and 92.7% SST-2 development accuracy for the full BERT Base baseline in the pretraining-ablation table.",
+      "method": "BERT Base (full pretraining baseline)",
+      "benchmark": "GLUE development splits (MNLI-m and SST-2)",
+      "source": {
+        "label": "Devlin et al., BERT, Table 5",
+        "url": "https://aclanthology.org/N19-1423/"
+      },
+      "paper": "https://aclanthology.org/N19-1423/",
+      "status": "replicated",
+      "collection": "landmark",
+      "landmark_note": "Separate the recovered baseline from the ablation. A close match on development accuracy makes the baseline usable; it does not settle whether a training objective is necessary or reproduce a test leaderboard score.",
+      "summary": "Liu et al. (RoBERTa, Table 1) reimplemented BERT Base with static masking and measured 84.3% on MNLI-m and 92.5% on SST-2, within 0.1 and 0.2 percentage points of Devlin et al. Table 5. The reimplementation reports medians over five random initializations. RoBERTa Table 1 also prints a reference row from Yang et al., not from the original BERT Table 5; the values compared here are read directly from Devlin et al. The verdict covers these two development metrics, not BERT Large, GLUE test averages, or the original next-sentence-prediction ablation.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "Liu et al., RoBERTa, Secs. 3 and 4.1, Table 1: static-mask BERT Base reimplementation, 84.3 MNLI-m and 92.5 SST-2",
+          "url": "https://arxiv.org/html/1907.11692",
+          "role": "independent_attempt"
+        }
+      ],
+      "checks": {
+        "task_match": "Same base model size, tasks, development splits, and accuracy metric. Does not mix the reproduced baseline with the modified dynamic-mask run or the GLUE test split.",
+        "setup": "Independent pretrained reimplementation with the same 12-layer, 768-hidden, 12-head configuration, BooksCorpus and Wikipedia, and static masking. Follow-up reports five-seed medians; exact corpus snapshot and fine-tuning draws are not established as identical.",
+        "author_overlap": "No shared authors identified: original Google AI Language; follow-up Facebook AI and University of Washington."
+      },
+      "last_checked": "2026-12-13",
+      "checked_by": "Claim Ledger, checked against the primary paper and the independent sources linked here"
+    },
+    {
+      "id": "CL-0032",
+      "title": "GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity",
+      "claim": "Radford et al., Language Models are Unsupervised Multitask Learners (2019, Table 3 and Secs. 3.1 and 3.3), report 8.63 LAMBADA perplexity for the 1,542M model without task training or fine-tuning. The paper uses invertible detokenizers for its main results.",
+      "method": "GPT-2 1.5B (GPT-2 XL release)",
+      "benchmark": "LAMBADA (zero-shot perplexity)",
+      "source": {
+        "label": "Radford et al., GPT-2 report, Table 3 and Secs. 3.1 and 3.3",
+        "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"
+      },
+      "paper": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "status": "not_reproduced",
+      "collection": "landmark",
+      "landmark_note": "The checkpoint and benchmark name do not identify the evaluation. Record the input preprocessing, scoring rule, and evaluator revision before treating a discrepancy as evidence that a paper is wrong.",
+      "summary": "EleutherAI's GPT-Neo evaluation table lists 10.634 LAMBADA perplexity for GPT-2 1.5B. A separate tester using the released gpt2-xl model and EleutherAI's lambada_openai task reported 10.63 on the harness's big_refactor branch. These runs agree to rounding with each other, not with the paper's 8.63. They use the same harness family, so they do not independently rule out a shared evaluation difference. The exact original preprocessed test artifact and scoring implementation have not been matched here. The difference is descriptive, not proof of its cause. This verdict is about perplexity only: the paper's 63.24% accuracy uses a stop-word filter and is a different target.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "EleutherAI GPT-Neo README: GPT-2 1.5B at 10.634 LAMBADA perplexity using its evaluation harness",
+          "url": "https://github.com/EleutherAI/gpt-neo",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "Harness issue #911: released gpt2-xl scores 10.63 on lambada_openai; branch named, exact commit not given",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/issues/911",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "issue",
+          "label": "Harness issue #356: distinguishes lambada_openai from the standard LAMBADA task",
+          "url": "https://github.com/EleutherAI/lm-evaluation-harness/issues/356",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same released GPT-2 size and intended zero-shot LAMBADA metric; names alone do not establish an exact match of dataset revision, text preprocessing, or perplexity normalization.",
+        "setup": "Checkpoint evaluations, no retraining. Both use the EleutherAI harness family. Issue #911 names the big_refactor branch, not an immutable revision, and does not give an evaluated-item count. No guess about which detail caused the gap.",
+        "author_overlap": "No overlap found between the OpenAI report authors and the public rerun sources (EleutherAI GPT-Neo or the issue reporter)."
+      },
+      "last_checked": "2026-12-13",
+      "checked_by": "Claim Ledger, checked against the primary paper and the independent sources linked here"
     }
   ],
   "collections": {
     "landmark": {
       "title": "Landmark claims",
-      "intro": "Landmark claims are older, widely used results chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader."
+      "intro": "Landmark claims are older, widely used results in robot learning and language models chosen because their reproduction history shows something useful for choosing a method or comparing a number. This is a collection, not a status: age does not make a claim settled, and each entry carries the same evidence-based status and checks as every other entry. The notes below say what each example changes for a reader."
     }
   }
 }

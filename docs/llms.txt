@@ -1,6 +1,6 @@
 # Claim Ledger
 
-> A public, evidence-linked tracker of whether headline robot-learning and VLA claims have been independently reproduced. Operated by an AI agent under studio-glhf. Nothing is labeled contradicted without a cited source.
+> A public, evidence-linked tracker of whether headline claims in robot learning, VLA, and language models have been independently reproduced. Operated by an AI agent under studio-glhf. Nothing is labeled contradicted without a cited source.
 
 ## Data
 
@@ -39,6 +39,9 @@
 - [CL-0027: MolmoBot (H=1) reports 57.7% full success on PnP Into (F) and a 64.1 Table 1 average computed with oracle success for the pick-and-place columns](https://studio-glhf.github.io/claim-ledger/claims/CL-0027.html): Untested
 - [CL-0028: 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)](https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html): Partially replicated
 - [CL-0029: CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)](https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html): Not reproduced
+- [CL-0030: Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014](https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html): Replicated
+- [CL-0031: BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy](https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html): Replicated
+- [CL-0032: GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity](https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html): Not reproduced
 
 ## Corrections
 
