@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (language-model Landmarks, batch 2)
+- CL-0033: original GPT-3 175B reports 86.4% on 15-shot LAMBADA; untested, with API and alternative-model comparisons explicitly kept adjacent.
+- CL-0034: the independent Chinchilla Approach 3 refit did not recover the published allocation exponents; the broader near-equal scaling finding is outside the numeric-fit verdict.
+
 ## 2026-12-13 (language-model Landmarks, batch 1)
 - CL-0030: Transformer base, 27.5 vs 27.3 BLEU on English-to-German newstest2014, replicated for the base result only.
 - CL-0031: BERT Base, replicated on MNLI-m and SST-2 development accuracy in the static-mask reimplementation.

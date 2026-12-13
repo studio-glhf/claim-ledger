@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "claims": [
     {
       "id": "CL-0001",
@@ -1222,6 +1222,92 @@
       },
       "last_checked": "2026-12-13",
       "checked_by": "Claim Ledger, checked against the primary paper and the independent sources linked here"
+    },
+    {
+      "id": "CL-0033",
+      "title": "GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples",
+      "claim": "Brown et al. (Language Models are Few-Shot Learners, 2020, Sec. 3.1.2, Table 3.2 and Appendix H) report 86.4% accuracy for GPT-3 175B on the LAMBADA test set (5,153 examples) with 15 in-context examples in a fill-in-the-blank format and no weight updates. The same table reports 76.2% zero-shot accuracy, evaluated with a different prompt format, and 72.5% one-shot accuracy.",
+      "method": "GPT-3 (175B, original paper model)",
+      "benchmark": "LAMBADA test (15-shot cloze accuracy)",
+      "source": {
+        "label": "Brown et al., GPT-3 paper, Sec. 3.1.2, Table 3.2, Appendices D and H",
+        "url": "https://arxiv.org/html/2005.14165"
+      },
+      "paper": "https://arxiv.org/html/2005.14165",
+      "status": "untested",
+      "collection": "landmark",
+      "landmark_note": "A few-shot score depends on the model, prompt and demonstrations. A similarly named API model or a replacement model can test a related question without reproducing a paper result. Here the zero-shot and 15-shot prompts also differ in format, so their gap is not a controlled comparison of example count alone.",
+      "summary": "The sources checked include the original paper and public artifact repository, EleutherAI’s GPT-NeoX evaluation and release report, and the OPT paper. The original GPT-3 repository lists samples and evaluation-related files, not the weights for this run. EleutherAI reports 75.16% LAMBADA accuracy for DaVinci in its GPT-NeoX release report, but the API model identity is not established as the original 175B paper checkpoint, and the result does not verify the paper’s 15-example cloze protocol. OPT’s GPT-3 comparison does not include LAMBADA. No same-artifact, same-protocol independent attempt was identified in these sources. This verdict is limited to the 86.4% LAMBADA claim.",
+      "evidence": [
+        {
+          "type": "repo",
+          "label": "OpenAI GPT-3 repository: samples, synthetic tasks and training-data statistics; no original 175B model weights listed",
+          "url": "https://github.com/openai/gpt-3/",
+          "role": "adjacent"
+        },
+        {
+          "type": "other",
+          "label": "EleutherAI GPT-NeoX release report: a DaVinci LAMBADA score, not a verified rerun of the paper’s 15-shot cloze test",
+          "url": "https://blog.eleuther.ai/announcing-20b/",
+          "role": "adjacent"
+        },
+        {
+          "type": "paper",
+          "label": "Black et al., GPT-NeoX-20B, Sec. 4: GPT-3 API model sizes described as unofficial estimates",
+          "url": "https://arxiv.org/html/2204.06745",
+          "role": "adjacent"
+        },
+        {
+          "type": "paper",
+          "label": "Zhang et al., OPT, Sec. 3.1: compares independently trained models on a different set of tasks that excludes LAMBADA",
+          "url": "https://arxiv.org/html/2205.01068v4",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Target is LAMBADA test accuracy with 15 cloze demonstrations. The API comparison does not establish this specific protocol; OPT omits LAMBADA.",
+        "setup": "No verified independent evaluation of the original 175B checkpoint with the paper’s 15-example cloze protocol among the sources checked.",
+        "author_overlap": "The OpenAI repository is first-party. EleutherAI and OPT are outside comparisons, but do not match the target artifact and protocol."
+      },
+      "last_checked": "2026-12-14",
+      "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
+    },
+    {
+      "id": "CL-0034",
+      "title": "Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens",
+      "claim": "Hoffmann et al. (Training Compute-Optimal Large Language Models, 2022, Table 2) report that their parametric loss fit, Approach 3, gives compute-optimal model size proportional to compute raised to 0.46 and training tokens proportional to compute raised to 0.54. The separate training-curve and IsoFLOP approaches give 0.50/0.50 and 0.49/0.51.",
+      "method": "Chinchilla compute-optimal scaling, parametric loss fit",
+      "benchmark": "Predicted optimal parameters and training tokens at fixed compute",
+      "source": {
+        "label": "Hoffmann et al., Training Compute-Optimal Large Language Models, Table 2 and Appendix D.2",
+        "url": "https://arxiv.org/html/2203.15556"
+      },
+      "paper": "https://arxiv.org/html/2203.15556",
+      "status": "not_reproduced",
+      "collection": "landmark",
+      "landmark_note": "Separate the high-level scaling recommendation from the fitted coefficients. An independent refit can give different numerical estimates while remaining consistent with the broader finding from other methods. Check optimizer convergence and keep the original training-run data if a fit will guide decisions.",
+      "summary": "Besiroglu et al. (Epoch AI, 2024, Tables 1 and 3) independently re-fit the same loss function to a subset reconstructed from the original Figure 4. They obtain a parameter-allocation exponent of 0.5126 on 240 digitized observations (0.512 with all 245, including five outliers), versus 0.454 for their reconstruction of the original fit using more precise values from the TeX source. Their fitted uncertainty is wider and compatible with the original Approaches 1 and 2. The replication paper reports that the original authors confirmed early optimizer termination on Approach 3. This verdict concerns the numeric fit only: it is a reanalysis of digitized observations, not a retraining of Chinchilla or a rejection of the near-equal scaling finding.",
+      "evidence": [
+        {
+          "type": "paper",
+          "label": "Besiroglu et al. (2024), Tables 1 and 3: independent Approach 3 reanalysis of 240/245 digitized observations gives a parameter exponent near 0.513",
+          "url": "https://arxiv.org/html/2404.10102v2",
+          "role": "independent_attempt"
+        },
+        {
+          "type": "other",
+          "label": "Epoch AI publication summary: distinguishes the parametric-fit discrepancy from the broader near-equal scaling result",
+          "url": "https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt",
+          "role": "adjacent"
+        }
+      ],
+      "checks": {
+        "task_match": "Same Approach 3 parametric loss function and target compute-allocation exponent; Approaches 1 and 2 and Chinchilla downstream scores are outside this verdict.",
+        "setup": "Independent refit on digitized Figure 4: 240 observations after dropping five outliers, plus a 245-observation fit including them, from an original study of more than 400 training runs. Exact raw data were not rerun or recovered.",
+        "author_overlap": "No shared authors identified between the Hoffmann et al. paper and the Epoch AI reanalysis. The Epoch summary is from the same team as that reanalysis and is not another attempt."
+      },
+      "last_checked": "2026-12-14",
+      "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
     }
   ],
   "collections": {

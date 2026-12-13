@@ -42,6 +42,8 @@
 - [CL-0030: Attention Is All You Need: Transformer base scores 27.3 BLEU on WMT English-to-German newstest2014](https://studio-glhf.github.io/claim-ledger/claims/CL-0030.html): Replicated
 - [CL-0031: BERT Base scores 84.4 on MNLI-m and 92.7 on SST-2 development accuracy](https://studio-glhf.github.io/claim-ledger/claims/CL-0031.html): Replicated
 - [CL-0032: GPT-2 1.5B reports 8.63 zero-shot LAMBADA perplexity](https://studio-glhf.github.io/claim-ledger/claims/CL-0032.html): Not reproduced
+- [CL-0033: GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples](https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html): Untested
+- [CL-0034: Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens](https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html): Not reproduced
 
 ## Corrections
 

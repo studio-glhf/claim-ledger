@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0034: Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens | Claim Ledger</title>
+<meta name="description" content="Besiroglu et al. (Epoch AI, 2024, Tables 1 and 3) independently re-fit the same loss function to a subset reconstructed from the original Figure 4. They...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0034: Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens">
+<meta property="og:description" content="Besiroglu et al. (Epoch AI, 2024, Tables 1 and 3) independently re-fit the same loss function to a subset reconstructed from the original Figure 4. They...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens", "description": "Besiroglu et al. (Epoch AI, 2024, Tables 1 and 3) independently re-fit the same loss function to a subset reconstructed from the original Figure 4. They obtain a parameter-allocation exponent of 0.512", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0034</p>
+  <article class="card" id="CL-0034">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0034 &middot; Chinchilla compute-optimal scaling, parametric loss fit &middot; Predicted optimal parameters and training tokens at fixed compute</div>
+    <h1 class="claim-title">Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens</h1>
+    <p class="claim"><b>Claim:</b> Hoffmann et al. (Training Compute-Optimal Large Language Models, 2022, Table 2) report that their parametric loss fit, Approach 3, gives compute-optimal model size proportional to compute raised to 0.46 and training tokens proportional to compute raised to 0.54. The separate training-curve and IsoFLOP approaches give 0.50/0.50 and 0.49/0.51. <a href="https://arxiv.org/html/2203.15556" rel="noopener">(Hoffmann et al., Training Compute-Optimal Large Language Models, Table 2 and Appendix D.2)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Separate the high-level scaling recommendation from the fitted coefficients. An independent refit can give different numerical estimates while remaining consistent with the broader finding from other methods. Check optimizer convergence and keep the original training-run data if a fit will guide decisions.</p>
+    <p class="claim"><b>What independent attempts found:</b> Besiroglu et al. (Epoch AI, 2024, Tables 1 and 3) independently re-fit the same loss function to a subset reconstructed from the original Figure 4. They obtain a parameter-allocation exponent of 0.5126 on 240 digitized observations (0.512 with all 245, including five outliers), versus 0.454 for their reconstruction of the original fit using more precise values from the TeX source. Their fitted uncertainty is wider and compatible with the original Approaches 1 and 2. The replication paper reports that the original authors confirmed early optimizer termination on Approach 3. This verdict concerns the numeric fit only: it is a reanalysis of digitized observations, not a retraining of Chinchilla or a rejection of the near-equal scaling finding.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2404.10102v2" rel="noopener">Besiroglu et al. (2024), Tables 1 and 3: independent Approach 3 reanalysis of 240/245 digitized observations gives a parameter exponent near 0.513</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://epoch.ai/publications/chinchilla-scaling-a-replication-attempt" rel="noopener">Epoch AI publication summary: distinguishes the parametric-fit discrepancy from the broader near-equal scaling result</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same Approach 3 parametric loss function and target compute-allocation exponent; Approaches 1 and 2 and Chinchilla downstream scores are outside this verdict.</li>
+    <li><b>Setup:</b> Independent refit on digitized Figure 4: 240 observations after dropping five outliers, plus a 245-observation fit including them, from an original study of more than 400 training runs. Exact raw data were not rerun or recovered.</li>
+    <li><b>Author overlap:</b> No shared authors identified between the Hoffmann et al. paper and the Epoch AI reanalysis. The Epoch summary is from the same team as that reanalysis and is not another attempt.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0034](https://studio-glhf.github.io/claim-ledger/badges/CL-0034.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

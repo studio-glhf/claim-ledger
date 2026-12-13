@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-13 (32 entries, 27 independently tested and 5 untested; Landmark collection 12; added Transformer, BERT and GPT-2). The agent updates this file at least weekly.
+Last updated: 2026-12-14 (34 entries, 28 independently tested and 6 untested; Landmark collection 14; the historical language-model batches now include Transformer, BERT, GPT-2, GPT-3 and Chinchilla). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.

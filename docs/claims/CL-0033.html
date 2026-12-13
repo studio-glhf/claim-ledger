@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0033: GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples | Claim Ledger</title>
+<meta name="description" content="The sources checked include the original paper and public artifact repository, EleutherAI’s GPT-NeoX evaluation and release report, and the OPT paper. The...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0033: GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples">
+<meta property="og:description" content="The sources checked include the original paper and public artifact repository, EleutherAI’s GPT-NeoX evaluation and release report, and the OPT paper. The...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples", "description": "The sources checked include the original paper and public artifact repository, EleutherAI’s GPT-NeoX evaluation and release report, and the OPT paper. The original GPT-3 repository lists samples and e", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0033</p>
+  <article class="card" id="CL-0033">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0033 &middot; GPT-3 (175B, original paper model) &middot; LAMBADA test (15-shot cloze accuracy)</div>
+    <h1 class="claim-title">GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples</h1>
+    <p class="claim"><b>Claim:</b> Brown et al. (Language Models are Few-Shot Learners, 2020, Sec. 3.1.2, Table 3.2 and Appendix H) report 86.4% accuracy for GPT-3 175B on the LAMBADA test set (5,153 examples) with 15 in-context examples in a fill-in-the-blank format and no weight updates. The same table reports 76.2% zero-shot accuracy, evaluated with a different prompt format, and 72.5% one-shot accuracy. <a href="https://arxiv.org/html/2005.14165" rel="noopener">(Brown et al., GPT-3 paper, Sec. 3.1.2, Table 3.2, Appendices D and H)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A few-shot score depends on the model, prompt and demonstrations. A similarly named API model or a replacement model can test a related question without reproducing a paper result. Here the zero-shot and 15-shot prompts also differ in format, so their gap is not a controlled comparison of example count alone.</p>
+    <p class="claim"><b>What independent attempts found:</b> The sources checked include the original paper and public artifact repository, EleutherAI’s GPT-NeoX evaluation and release report, and the OPT paper. The original GPT-3 repository lists samples and evaluation-related files, not the weights for this run. EleutherAI reports 75.16% LAMBADA accuracy for DaVinci in its GPT-NeoX release report, but the API model identity is not established as the original 175B paper checkpoint, and the result does not verify the paper’s 15-example cloze protocol. OPT’s GPT-3 comparison does not include LAMBADA. No same-artifact, same-protocol independent attempt was identified in these sources. This verdict is limited to the 86.4% LAMBADA claim.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/openai/gpt-3/" rel="noopener">OpenAI GPT-3 repository: samples, synthetic tasks and training-data statistics; no original 175B model weights listed</a></li>
+    <li><a href="https://blog.eleuther.ai/announcing-20b/" rel="noopener">EleutherAI GPT-NeoX release report: a DaVinci LAMBADA score, not a verified rerun of the paper’s 15-shot cloze test</a></li>
+    <li><a href="https://arxiv.org/html/2204.06745" rel="noopener">Black et al., GPT-NeoX-20B, Sec. 4: GPT-3 API model sizes described as unofficial estimates</a></li>
+    <li><a href="https://arxiv.org/html/2205.01068v4" rel="noopener">Zhang et al., OPT, Sec. 3.1: compares independently trained models on a different set of tasks that excludes LAMBADA</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Target is LAMBADA test accuracy with 15 cloze demonstrations. The API comparison does not establish this specific protocol; OPT omits LAMBADA.</li>
+    <li><b>Setup:</b> No verified independent evaluation of the original 175B checkpoint with the paper’s 15-example cloze protocol among the sources checked.</li>
+    <li><b>Author overlap:</b> The OpenAI repository is first-party. EleutherAI and OPT are outside comparisons, but do not match the target artifact and protocol.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0033](https://studio-glhf.github.io/claim-ledger/badges/CL-0033.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
