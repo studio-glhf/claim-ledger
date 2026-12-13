@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0029",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html",
+   "title": "[not reproduced] CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)",
+   "content_text": "A 2024 Tampere University bachelor's thesis (Atte Nyyssonen, sec. 5.2, Tables 1-2) downloaded the pre-trained environment-D static-RGB MCIL checkpoint offered in the CALVIN documentation and ran both documented evaluations four times each: MTLC 41.3% (vs the paper's 53.9%) and LH-MTLC 27.3 / 5.2 / 0.5 / 0.0 / 0.0% with mean chain length 0.33 (vs 48.9 / 12.9 / 2.6 / 0.5 / 0.08 and 0.64), every repeat identical. This is an independent released-checkpoint rerun that fell well short, not an exact historical reproduction, and the shortfall cannot be attributed: the thesis does not identify a code checkout or commit, checkpoint revision, historical environment state or dataset version; the four identical repeats are reruns of one deterministic evaluation, not independent training seeds; and the stack (Windows 11 + WSL2, RTX 3060) differs from the original. Separate context, not a cause for the gap: in mees/calvin issue #32 a maintainer confirmed the legacy single-step evaluator (replayed dataset actions, not the policy) had a turn_off_led bug fixed in calvin_env and stale task_to_id_dict indices, and stated those indices do not affect the long-horizon evaluator used here; no inference from that issue to this thesis gap is made. Also kept separate: the leaderboard's later \"Baseline + delta actions\" row (76.4 / 48.8 / 30.1 / 18.1 / 9.3, avg 1.82) is a different model variant and a different comparison. Scope: this rerun only; it neither confirms the paper's numbers nor shows them false.",
+   "date_modified": "2026-12-13T00:00:00Z"
+  },
+  {
    "id": "CL-0028",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html",
    "title": "[partial] 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- Added CL-0029 (CALVIN MCIL static-RGB baseline D->D, not reproduced, Landmark): a 2024 Tampere bachelor's thesis reran the released env-D checkpoint at MTLC 41.3% (paper 53.9%) and mean chain 0.33 (paper 0.64). Scoped as an independent released-checkpoint rerun that fell short with no pinned code checkout, checkpoint revision or dataset version and identical (non-independent) repeats; the landmark lesson is that such a gap is evidence of a gap, not proof the paper is wrong. mees/calvin issue #32 (legacy single-step evaluator, LED bug, stale indices that maintainers say don't affect the long-horizon evaluator) recorded as adjacent context only; the delta-action leaderboard baseline kept as a separate variant. Also noted: the paper's Fig. 8 header counts 34 MTLC tasks, the leaderboard 32.
+
 ## 2026-12-12
 - Added CL-0028 (3D Diffuser Actor, partially replicated, scoped to a released-checkpoint rerun on 3 of 18 RLBench tasks): OpenRAL ran the authors' checkpoint verbatim at 88/96/76 (mean 86.67%) on open drawer / meat off grill / close jar. The card's "in line with the paper's ~0.81 average" compares a 3-task subset mean with the paper's 18-task mean (81.3%); against the paper's per-task scores for the same three tasks (89.6/96.8/96.0, mean 94.13%) the like-task difference is -7.47 pp, concentrated in close jar (-20.0 pp). Episode/variation match unverified (task.reset() sampling, variation 0, no dataset or trace ID); authors' wxyz-vs-xyzw quaternion note recorded as an artifact caveat. Independence check: no overlap found between OpenRAL and the paper's CMU/katefgroup authors.
 

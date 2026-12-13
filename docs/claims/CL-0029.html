@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0029: CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D) | Claim Ledger</title>
+<meta name="description" content="A 2024 Tampere University bachelor&#x27;s thesis (Atte Nyyssonen, sec. 5.2, Tables 1-2) downloaded the pre-trained environment-D static-RGB MCIL checkpoint...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0029: CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)">
+<meta property="og:description" content="A 2024 Tampere University bachelor&#x27;s thesis (Atte Nyyssonen, sec. 5.2, Tables 1-2) downloaded the pre-trained environment-D static-RGB MCIL checkpoint...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)", "description": "A 2024 Tampere University bachelor's thesis (Atte Nyyssonen, sec. 5.2, Tables 1-2) downloaded the pre-trained environment-D static-RGB MCIL checkpoint offered in the CALVIN documentation and ran both ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0029</p>
+  <article class="card" id="CL-0029">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0029 &middot; MCIL baseline (static RGB, CALVIN) &middot; CALVIN, train D -&gt; test D</div>
+    <h1 class="claim-title">CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)</h1>
+    <p class="claim"><b>Claim:</b> The CALVIN paper (arXiv:2112.03227v4, Fig. 8) and the official leaderboard report the MCIL baseline with static-RGB input, trained and tested on environment D, at 53.9% MTLC single-task success and long-horizon success rates of 48.9 / 12.9 / 2.6 / 0.5 / 0.08% for 1-5 instructions in a row (1000 chains), mean chain length 0.64. (The paper&#x27;s Fig. 8 header counts 34 MTLC tasks; the leaderboard header says 32.) <a href="https://arxiv.org/pdf/2112.03227v4" rel="noopener">(CALVIN paper (arXiv:2112.03227v4), Fig. 8, and official leaderboard)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A rerun that falls short without a pinned artifact revision is evidence of a gap, not proof the paper is wrong. This independent rerun scored far below the reported figures, but it records no code checkout, checkpoint revision or dataset version, and its identical repeated runs are not independent training seeds, so the shortfall cannot be attributed to the paper, the artifacts or the evaluation stack. Pin revisions before running, and report gaps with the unknowns attached.</p>
+    <p class="claim"><b>What independent attempts found:</b> A 2024 Tampere University bachelor&#x27;s thesis (Atte Nyyssonen, sec. 5.2, Tables 1-2) downloaded the pre-trained environment-D static-RGB MCIL checkpoint offered in the CALVIN documentation and ran both documented evaluations four times each: MTLC 41.3% (vs the paper&#x27;s 53.9%) and LH-MTLC 27.3 / 5.2 / 0.5 / 0.0 / 0.0% with mean chain length 0.33 (vs 48.9 / 12.9 / 2.6 / 0.5 / 0.08 and 0.64), every repeat identical. This is an independent released-checkpoint rerun that fell well short, not an exact historical reproduction, and the shortfall cannot be attributed: the thesis does not identify a code checkout or commit, checkpoint revision, historical environment state or dataset version; the four identical repeats are reruns of one deterministic evaluation, not independent training seeds; and the stack (Windows 11 + WSL2, RTX 3060) differs from the original. Separate context, not a cause for the gap: in mees/calvin issue #32 a maintainer confirmed the legacy single-step evaluator (replayed dataset actions, not the policy) had a turn_off_led bug fixed in calvin_env and stale task_to_id_dict indices, and stated those indices do not affect the long-horizon evaluator used here; no inference from that issue to this thesis gap is made. Also kept separate: the leaderboard&#x27;s later &quot;Baseline + delta actions&quot; row (76.4 / 48.8 / 30.1 / 18.1 / 9.3, avg 1.82) is a different model variant and a different comparison. Scope: this rerun only; it neither confirms the paper&#x27;s numbers nor shows them false.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://trepo.tuni.fi/bitstream/handle/10024/156468/NyyssonenAtte.pdf" rel="noopener">Atte Nyyssonen, Tampere University bachelor&#x27;s thesis (2024), sec. 5.2 Tables 1-2: downloaded pre-trained env-D static-RGB MCIL checkpoint, documented eval commands, four identical repeats: MTLC 41.3%; LH-MTLC 27.3/5.2/0.5/0/0, mean chain 0.33</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/mees/calvin/issues/32" rel="noopener">mees/calvin issue #32 (maintainer response): legacy single-step evaluator (replayed dataset actions) had a turn_off_led bug, fixed in calvin_env, and stale task_to_id_dict indices that the maintainer says do not affect the long-horizon evaluator; adjacent context only, not evidence about this gap</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Same environment D train/test split, same pre-trained static-RGB MCIL checkpoint distributed in the CALVIN docs, same MTLC and LH-MTLC evaluations run with the documented commands; but no code checkout, checkpoint revision or dataset version is recorded, so the exact artifact the paper measured is not pinned. The leaderboard&#x27;s delta-action baseline is a different model variant and is excluded.</li>
+    <li><b>Setup:</b> Windows 11 + WSL2 with CUDA, RTX 3060, environment-D dataset downloaded per the CALVIN documentation; four repeated runs produced identical results, indicating a deterministic evaluation rather than independent training seeds.</li>
+    <li><b>Author overlap:</b> None identified: a Tampere University bachelor&#x27;s thesis, unaffiliated with the Freiburg CALVIN authors.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0029](https://studio-glhf.github.io/claim-ledger/badges/CL-0029.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html)</code>
+    <p class="meta">Last checked 2026-12-13. Claim Ledger agent, reviewed against the CALVIN paper PDF (Fig. 8), the official leaderboard, the thesis PDF, and mees/calvin issue #32.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

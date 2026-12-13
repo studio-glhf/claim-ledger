@@ -38,6 +38,7 @@
 - [CL-0026: PerAct reports a 42.67% unweighted mean over 18 RLBench tasks with 100 demos per task (CoRL 2022)](https://studio-glhf.github.io/claim-ledger/claims/CL-0026.html): Partially replicated
 - [CL-0027: MolmoBot (H=1) reports 57.7% full success on PnP Into (F) and a 64.1 Table 1 average computed with oracle success for the pick-and-place columns](https://studio-glhf.github.io/claim-ledger/claims/CL-0027.html): Untested
 - [CL-0028: 3D Diffuser Actor reports an 81.3% average over the 18 RLBench PerAct tasks (multi-view)](https://studio-glhf.github.io/claim-ledger/claims/CL-0028.html): Partially replicated
+- [CL-0029: CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)](https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html): Not reproduced
 
 ## Corrections
 
