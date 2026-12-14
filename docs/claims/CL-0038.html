@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0038: GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens) | Claim Ledger</title>
+<meta name="description" content="The GluonNLP team (AWS, no author overlap) evaluated the released glove.42B.300d vectors on the GoogleAnalogyTestSet with the vocabulary capped at 300K...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0038.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0038: GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens)">
+<meta property="og:description" content="The GluonNLP team (AWS, no author overlap) evaluated the released glove.42B.300d vectors on the GoogleAnalogyTestSet with the vocabulary capped at 300K...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0038.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens)", "description": "The GluonNLP team (AWS, no author overlap) evaluated the released glove.42B.300d vectors on the GoogleAnalogyTestSet with the vocabulary capped at 300K frequent tokens and out-of-vocabulary questions ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0038.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0038</p>
+  <article class="card" id="CL-0038">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0038 &middot; GloVe (global log-bilinear regression over co-occurrence counts) &middot; Google word analogy task (Mikolov et al. 2013)</div>
+    <h1 class="claim-title">GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens)</h1>
+    <p class="claim"><b>Claim:</b> Pennington et al. (GloVe: Global Vectors for Word Representation, EMNLP 2014, abstract and Table 2) report that GloVe with 300-dimensional vectors trained on a 42B-token corpus reaches 81.9% semantic, 69.3% syntactic and 75.0% total accuracy on the word analogy task of Mikolov et al. (19,544 questions), outperforming the word2vec Skip-gram and CBOW models and other publicly available vectors compared in the same table. The same table shows a smaller within-corpus margin at 6B tokens and 300 dimensions: GloVe 71.7 total vs the authors&#x27; own retrained Skip-gram at 69.1. <a href="https://aclanthology.org/D14-1162.pdf" rel="noopener">(Pennington et al., GloVe, Sec. 4 and Table 2 (word analogy results))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Two parts of this headline have fared differently. The released 42B vectors land near the reported syntactic number but clearly below the reported semantic number under an independent, vocabulary-filtered evaluation. And the broader claim that GloVe outperforms related models held only by a small within-corpus margin in the paper&#x27;s own table, and was not supported by a later controlled comparison that matched hyperparameters across methods.</p>
+    <p class="claim"><b>What independent attempts found:</b> The GluonNLP team (AWS, no author overlap) evaluated the released glove.42B.300d vectors on the GoogleAnalogyTestSet with the vocabulary capped at 300K frequent tokens and out-of-vocabulary questions skipped: semantic 0.747 (3CosAdd) / 0.751 (3CosMul) and syntactic 0.670 (3CosAdd) / 0.702 (3CosMul), against the paper&#x27;s 81.9 / 69.3. The syntactic result matches within a point; the semantic result is about 7 points below the paper, with protocol differences (vocabulary cap and OOV filtering) documented on the evaluation page. On the comparative claim, the paper&#x27;s own same-corpus comparison (GloVe 71.7 vs its retrained Skip-gram 69.1 at 6B/300d) shows a 2.6-point margin, and Levy, Goldberg and Dagan (Bar-Ilan, independent) found the ordering reversed under matched hyperparameters on 1.5B tokens: GloVe 56.9/59.6 vs SGNS 67.6/68.8 on the Google analogy set (3CosAdd/3CosMul), concluding there is mostly no global advantage between method families. Verdict: partially replicated. The absolute 75.0% total is approached but not matched on the released artifact under a documented filtered protocol, and the superiority-over-word2vec part is not supported under controlled conditions. Verdict limited to the Table 2 analogy results quoted above.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://nlp.gluon.ai/examples/word_embedding_evaluation/word_embedding_evaluation.html" rel="noopener">GluonNLP word-embedding evaluation: released glove.42B.300d scores semantic 0.747/0.751 and syntactic 0.670/0.702 (3CosAdd/3CosMul) on the GoogleAnalogyTestSet with 300K vocabulary cap and OOV filtering (paper: 81.9/69.3)</a></li>
+    <li><a href="https://aclanthology.org/Q15-1016.pdf" rel="noopener">Levy, Goldberg and Dagan, TACL 2015: under matched hyperparameters GloVe trails SGNS on the Google analogy set (56.9/59.6 vs 67.6/68.8); no global advantage between method families</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://aclanthology.org/D14-1162.pdf" rel="noopener">GloVe paper Table 2 (first-party, adjacent): the authors&#x27; own retrained Skip-gram at 6B/300d reaches 69.1 total vs GloVe 71.7, a 2.6-point within-corpus margin</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> GluonNLP evaluates the exact released artifact (glove.42B.300d) on the same analogy task. Levy et al. retrain GloVe on a different corpus (1.5B-token Wikipedia) at 500 dimensions, so their numbers test the comparative claim, not the 75.0% figure.</li>
+    <li><b>Setup:</b> GluonNLP caps the analogy search vocabulary at 300K frequent tokens and skips OOV questions; the paper&#x27;s evaluation protocol is not fully specified on these points, so the semantic gap may partly reflect protocol. Levy controls hyperparameters deliberately and finds the method-family ordering reverses.</li>
+    <li><b>Author overlap:</b> GluonNLP (AWS/Apache MXNet) and Levy et al. (Bar-Ilan) share no authors with the Stanford GloVe team. The paper&#x27;s own Skip-gram retraining is first-party and is labeled adjacent, not independent.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0038](https://studio-glhf.github.io/claim-ledger/badges/CL-0038.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0038.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

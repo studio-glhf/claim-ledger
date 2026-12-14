@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0037: word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension | Claim Ledger</title>
+<meta name="description" content="No same-corpus rerun of the paper&#x27;s exact numbers exists: the Table 3 training data is an LDC corpus mixture and the Table 4 data is a Google News subset,...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0037.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0037: word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension">
+<meta property="og:description" content="No same-corpus rerun of the paper&#x27;s exact numbers exists: the Table 3 training data is an LDC corpus mixture and the Table 4 data is a Google News subset,...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0037.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension", "description": "No same-corpus rerun of the paper's exact numbers exists: the Table 3 training data is an LDC corpus mixture and the Table 4 data is a Google News subset, neither public. Independent teams did re-test", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0037.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0037</p>
+  <article class="card" id="CL-0037">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0037 &middot; word2vec Skip-gram (and CBOW) log-linear models &middot; Semantic-Syntactic Word Relationship test set (Google analogy set)</div>
+    <h1 class="claim-title">word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension</h1>
+    <p class="claim"><b>Claim:</b> Mikolov et al. (Efficient Estimation of Word Representations in Vector Space, 2013, Tables 3 and 4) report that on their new Semantic-Syntactic Word Relationship test set (8,869 semantic and 10,675 syntactic questions), Skip-gram vectors reach 55% semantic and 59% syntactic accuracy when trained on the same 320M-word corpus at 640 dimensions as RNNLM (9/36), NNLM (23/53) and CBOW (24/64); and that a 300-dimensional Skip-gram trained on 783M words reaches 50.0 semantic, 55.9 syntactic and 53.3 total accuracy, far above the best previously public vectors (Collobert-Weston NNLM: 11.0 total). The abstract also reports that high-quality vectors can be learned from 1.6 billion words in less than a day. <a href="https://arxiv.org/html/1301.3781v3" rel="noopener">(Mikolov et al., Efficient Estimation of Word Representations in Vector Space, Sec. 4, Tables 3-5)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> The architecture-ordering claim (Skip-gram far ahead of CBOW on semantic analogies, CBOW slightly ahead on syntactic ones) was independently re-tested and holds. The exact numbers were never rerun on the original corpora, which are not public (an LDC mixture and a Google News subset), so magnitude claims rest on the paper. A later controlled study found that much of the margin over count-based methods comes from tunable hyperparameters, which scopes the abstract&#x27;s &#x27;large improvements&#x27; framing.</p>
+    <p class="claim"><b>What independent attempts found:</b> No same-corpus rerun of the paper&#x27;s exact numbers exists: the Table 3 training data is an LDC corpus mixture and the Table 4 data is a Google News subset, neither public. Independent teams did re-test the architecture ordering on public data. The GloVe paper&#x27;s authors (Stanford, no overlap with the Google team) retrained Skip-gram and CBOW with the word2vec tool on 6B tokens: SG 73.0 semantic / 66.0 syntactic vs CBOW 63.6 / 67.4, reproducing both orderings from Table 3 (Skip-gram well ahead on semantic, CBOW slightly ahead on syntactic) at roughly 8x more data and correspondingly higher scores. Baroni et al. (Trento, independent) trained CBOW with the word2vec toolkit on a 2.8B-token corpus and found predict models clearly beat count models on most lexical-semantic benchmarks including analogies, supporting the &#x27;large improvements&#x27; direction while noting that analogy accuracy also depends on the vocabulary search space (they searched 300K words vs the paper&#x27;s ~1M). Levy, Goldberg and Dagan (Bar-Ilan, independent) later showed in a controlled comparison that much of the predict-over-count margin transfers to count methods once hyperparameters are matched, observing no global advantage to any method family. Verdict: the architecture ordering is independently reproduced; the exact Table 3/4 numbers are untested on the original data, and the size of the practical advantage over well-tuned count models is contested. Verdict limited to the claims quoted above.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://aclanthology.org/D14-1162.pdf" rel="noopener">Pennington et al., GloVe, Table 2: word2vec retrained on 6B tokens (SG 73.0/66.0/69.1 vs CBOW 63.6/67.4/65.7) reproduces both Table 3 orderings at a different scale</a></li>
+    <li><a href="https://aclanthology.org/P14-1023.pdf" rel="noopener">Baroni et al., Don&#x27;t count, predict! (ACL 2014): word2vec CBOW predict vectors clearly beat count vectors on most benchmarks including analogies; flags vocabulary search size as a protocol factor</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://aclanthology.org/Q15-1016.pdf" rel="noopener">Levy, Goldberg and Dagan, TACL 2015: controlled comparison attributes much of the predict-over-count margin to transferable hyperparameters; no global advantage to any method family</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> All three follow-ups evaluate on the paper&#x27;s own Semantic-Syntactic (Google analogy) test set or closely related lexical-semantic benchmarks. The GloVe and Levy evaluations use the same analogy questions; Baroni uses the same analogy set plus other tasks.</li>
+    <li><b>Setup:</b> No attempt used the paper&#x27;s original training corpora (LDC mixture, Google News), which are not public, so every comparison is at a different corpus scale. Baroni notes the analogy search vocabulary differs (300K vs ~1M words), which moves accuracy independently of vector quality.</li>
+    <li><b>Author overlap:</b> GloVe (Stanford), Baroni et al. (Trento) and Levy et al. (Bar-Ilan) share no authors with the Google team. The GloVe paper&#x27;s retraining used the authors&#x27; own copy of the word2vec tool.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0037](https://studio-glhf.github.io/claim-ledger/badges/CL-0037.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0037.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

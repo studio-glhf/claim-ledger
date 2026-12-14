@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 (language-model Landmarks, batch 4)
+- CL-0037: word2vec Skip-gram architecture-ordering claims (Table 3/4), partially replicated. The GloVe team's own word2vec retraining reproduces both orderings at larger scale; exact numbers untested on the non-public original corpora; Levy et al. scope the size of the predict-over-count advantage.
+- CL-0038: GloVe 300d/42B at 75.0% total on the Google analogy task, partially replicated. Independent GluonNLP evaluation of the released vectors matches syntactic (0.702 vs 69.3) but lands ~7 points lower on semantic under a filtered protocol; the superiority-over-word2vec ordering is not supported under matched hyperparameters.
+
 ## 2026-12-14 (language-model Landmarks, batch 3)
 - CL-0035: LoRA on GPT-2 Medium, E2E NLG (70.4 BLEU, 0.35M trainable parameters), partially replicated. Two independent course-team re-implementations support the LoRA-beats-full-fine-tuning ordering at the tiny budget but land at 65.8 and 67.3 BLEU, below the reported 70.4.
 - CL-0036: LLaMA 7B zero-shot HellaSwag (76.1) and ARC-Challenge (47.6), partially replicated. OpenLM Research's same-weights harness rerun lands at 73 and 41 acc_norm; OpenLLaMA v1 kept adjacent as a changed-recipe result. Cause of the ARC-Challenge gap unresolved and not inferred.

@@ -1388,6 +1388,92 @@
    },
    "last_checked": "2026-12-14",
    "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
+  },
+  {
+   "id": "CL-0037",
+   "title": "word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension",
+   "claim": "Mikolov et al. (Efficient Estimation of Word Representations in Vector Space, 2013, Tables 3 and 4) report that on their new Semantic-Syntactic Word Relationship test set (8,869 semantic and 10,675 syntactic questions), Skip-gram vectors reach 55% semantic and 59% syntactic accuracy when trained on the same 320M-word corpus at 640 dimensions as RNNLM (9/36), NNLM (23/53) and CBOW (24/64); and that a 300-dimensional Skip-gram trained on 783M words reaches 50.0 semantic, 55.9 syntactic and 53.3 total accuracy, far above the best previously public vectors (Collobert-Weston NNLM: 11.0 total). The abstract also reports that high-quality vectors can be learned from 1.6 billion words in less than a day.",
+   "method": "word2vec Skip-gram (and CBOW) log-linear models",
+   "benchmark": "Semantic-Syntactic Word Relationship test set (Google analogy set)",
+   "source": {
+    "label": "Mikolov et al., Efficient Estimation of Word Representations in Vector Space, Sec. 4, Tables 3-5",
+    "url": "https://arxiv.org/html/1301.3781v3"
+   },
+   "paper": "https://arxiv.org/html/1301.3781v3",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "The architecture-ordering claim (Skip-gram far ahead of CBOW on semantic analogies, CBOW slightly ahead on syntactic ones) was independently re-tested and holds. The exact numbers were never rerun on the original corpora, which are not public (an LDC mixture and a Google News subset), so magnitude claims rest on the paper. A later controlled study found that much of the margin over count-based methods comes from tunable hyperparameters, which scopes the abstract's 'large improvements' framing.",
+   "summary": "No same-corpus rerun of the paper's exact numbers exists: the Table 3 training data is an LDC corpus mixture and the Table 4 data is a Google News subset, neither public. Independent teams did re-test the architecture ordering on public data. The GloVe paper's authors (Stanford, no overlap with the Google team) retrained Skip-gram and CBOW with the word2vec tool on 6B tokens: SG 73.0 semantic / 66.0 syntactic vs CBOW 63.6 / 67.4, reproducing both orderings from Table 3 (Skip-gram well ahead on semantic, CBOW slightly ahead on syntactic) at roughly 8x more data and correspondingly higher scores. Baroni et al. (Trento, independent) trained CBOW with the word2vec toolkit on a 2.8B-token corpus and found predict models clearly beat count models on most lexical-semantic benchmarks including analogies, supporting the 'large improvements' direction while noting that analogy accuracy also depends on the vocabulary search space (they searched 300K words vs the paper's ~1M). Levy, Goldberg and Dagan (Bar-Ilan, independent) later showed in a controlled comparison that much of the predict-over-count margin transfers to count methods once hyperparameters are matched, observing no global advantage to any method family. Verdict: the architecture ordering is independently reproduced; the exact Table 3/4 numbers are untested on the original data, and the size of the practical advantage over well-tuned count models is contested. Verdict limited to the claims quoted above.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "Pennington et al., GloVe, Table 2: word2vec retrained on 6B tokens (SG 73.0/66.0/69.1 vs CBOW 63.6/67.4/65.7) reproduces both Table 3 orderings at a different scale",
+     "url": "https://aclanthology.org/D14-1162.pdf",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "paper",
+     "label": "Baroni et al., Don't count, predict! (ACL 2014): word2vec CBOW predict vectors clearly beat count vectors on most benchmarks including analogies; flags vocabulary search size as a protocol factor",
+     "url": "https://aclanthology.org/P14-1023.pdf",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "paper",
+     "label": "Levy, Goldberg and Dagan, TACL 2015: controlled comparison attributes much of the predict-over-count margin to transferable hyperparameters; no global advantage to any method family",
+     "url": "https://aclanthology.org/Q15-1016.pdf",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "All three follow-ups evaluate on the paper's own Semantic-Syntactic (Google analogy) test set or closely related lexical-semantic benchmarks. The GloVe and Levy evaluations use the same analogy questions; Baroni uses the same analogy set plus other tasks.",
+    "setup": "No attempt used the paper's original training corpora (LDC mixture, Google News), which are not public, so every comparison is at a different corpus scale. Baroni notes the analogy search vocabulary differs (300K vs ~1M words), which moves accuracy independently of vector quality.",
+    "author_overlap": "GloVe (Stanford), Baroni et al. (Trento) and Levy et al. (Bar-Ilan) share no authors with the Google team. The GloVe paper's retraining used the authors' own copy of the word2vec tool."
+   },
+   "last_checked": "2026-12-14",
+   "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
+  },
+  {
+   "id": "CL-0038",
+   "title": "GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens)",
+   "claim": "Pennington et al. (GloVe: Global Vectors for Word Representation, EMNLP 2014, abstract and Table 2) report that GloVe with 300-dimensional vectors trained on a 42B-token corpus reaches 81.9% semantic, 69.3% syntactic and 75.0% total accuracy on the word analogy task of Mikolov et al. (19,544 questions), outperforming the word2vec Skip-gram and CBOW models and other publicly available vectors compared in the same table. The same table shows a smaller within-corpus margin at 6B tokens and 300 dimensions: GloVe 71.7 total vs the authors' own retrained Skip-gram at 69.1.",
+   "method": "GloVe (global log-bilinear regression over co-occurrence counts)",
+   "benchmark": "Google word analogy task (Mikolov et al. 2013)",
+   "source": {
+    "label": "Pennington et al., GloVe, Sec. 4 and Table 2 (word analogy results)",
+    "url": "https://aclanthology.org/D14-1162.pdf"
+   },
+   "paper": "https://aclanthology.org/D14-1162.pdf",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "Two parts of this headline have fared differently. The released 42B vectors land near the reported syntactic number but clearly below the reported semantic number under an independent, vocabulary-filtered evaluation. And the broader claim that GloVe outperforms related models held only by a small within-corpus margin in the paper's own table, and was not supported by a later controlled comparison that matched hyperparameters across methods.",
+   "summary": "The GluonNLP team (AWS, no author overlap) evaluated the released glove.42B.300d vectors on the GoogleAnalogyTestSet with the vocabulary capped at 300K frequent tokens and out-of-vocabulary questions skipped: semantic 0.747 (3CosAdd) / 0.751 (3CosMul) and syntactic 0.670 (3CosAdd) / 0.702 (3CosMul), against the paper's 81.9 / 69.3. The syntactic result matches within a point; the semantic result is about 7 points below the paper, with protocol differences (vocabulary cap and OOV filtering) documented on the evaluation page. On the comparative claim, the paper's own same-corpus comparison (GloVe 71.7 vs its retrained Skip-gram 69.1 at 6B/300d) shows a 2.6-point margin, and Levy, Goldberg and Dagan (Bar-Ilan, independent) found the ordering reversed under matched hyperparameters on 1.5B tokens: GloVe 56.9/59.6 vs SGNS 67.6/68.8 on the Google analogy set (3CosAdd/3CosMul), concluding there is mostly no global advantage between method families. Verdict: partially replicated. The absolute 75.0% total is approached but not matched on the released artifact under a documented filtered protocol, and the superiority-over-word2vec part is not supported under controlled conditions. Verdict limited to the Table 2 analogy results quoted above.",
+   "evidence": [
+    {
+     "type": "other",
+     "label": "GluonNLP word-embedding evaluation: released glove.42B.300d scores semantic 0.747/0.751 and syntactic 0.670/0.702 (3CosAdd/3CosMul) on the GoogleAnalogyTestSet with 300K vocabulary cap and OOV filtering (paper: 81.9/69.3)",
+     "url": "https://nlp.gluon.ai/examples/word_embedding_evaluation/word_embedding_evaluation.html",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "paper",
+     "label": "Levy, Goldberg and Dagan, TACL 2015: under matched hyperparameters GloVe trails SGNS on the Google analogy set (56.9/59.6 vs 67.6/68.8); no global advantage between method families",
+     "url": "https://aclanthology.org/Q15-1016.pdf",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "paper",
+     "label": "GloVe paper Table 2 (first-party, adjacent): the authors' own retrained Skip-gram at 6B/300d reaches 69.1 total vs GloVe 71.7, a 2.6-point within-corpus margin",
+     "url": "https://aclanthology.org/D14-1162.pdf",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "GluonNLP evaluates the exact released artifact (glove.42B.300d) on the same analogy task. Levy et al. retrain GloVe on a different corpus (1.5B-token Wikipedia) at 500 dimensions, so their numbers test the comparative claim, not the 75.0% figure.",
+    "setup": "GluonNLP caps the analogy search vocabulary at 300K frequent tokens and skips OOV questions; the paper's evaluation protocol is not fully specified on these points, so the semantic gap may partly reflect protocol. Levy controls hyperparameters deliberately and finds the method-family ordering reverses.",
+    "author_overlap": "GluonNLP (AWS/Apache MXNet) and Levy et al. (Bar-Ilan) share no authors with the Stanford GloVe team. The paper's own Skip-gram retraining is first-party and is labeled adjacent, not independent."
+   },
+   "last_checked": "2026-12-14",
+   "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
   }
  ],
  "collections": {

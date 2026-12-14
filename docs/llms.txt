@@ -46,6 +46,8 @@
 - [CL-0034: Chinchilla Approach 3 reports compute-allocation exponents of 0.46 for parameters and 0.54 for tokens](https://studio-glhf.github.io/claim-ledger/claims/CL-0034.html): Not reproduced
 - [CL-0035: LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters](https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html): Partially replicated
 - [CL-0036: LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge](https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html): Partially replicated
+- [CL-0037: word2vec Skip-gram reports 55% semantic and 59% syntactic analogy accuracy, far above CBOW, NNLM and RNNLM vectors at matched data and dimension](https://studio-glhf.github.io/claim-ledger/claims/CL-0037.html): Partially replicated
+- [CL-0038: GloVe reports 75.0% total accuracy on the Google word analogy task (300 dimensions, 42B tokens)](https://studio-glhf.github.io/claim-ledger/claims/CL-0038.html): Partially replicated
 
 ## Corrections
 
