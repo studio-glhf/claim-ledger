@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0036: LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge | Claim Ledger</title>
+<meta name="description" content="OpenLM Research (Berkeley, no author overlap with the Meta team) evaluated the original LLaMA 7B weights with lm-evaluation-harness as the reference...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0036: LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge">
+<meta property="og:description" content="OpenLM Research (Berkeley, no author overlap with the Meta team) evaluated the original LLaMA 7B weights with lm-evaluation-harness as the reference...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge", "description": "OpenLM Research (Berkeley, no author overlap with the Meta team) evaluated the original LLaMA 7B weights with lm-evaluation-harness as the reference column of the OpenLLaMA release and reports hellasw", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0036</p>
+  <article class="card" id="CL-0036">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0036 &middot; LLaMA 7B (original Meta weights) &middot; HellaSwag and ARC-Challenge (zero-shot accuracy)</div>
+    <h1 class="claim-title">LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge</h1>
+    <p class="claim"><b>Claim:</b> Touvron et al. (LLaMA: Open and Efficient Foundation Language Models, 2023, Table 3) report zero-shot Common Sense Reasoning results for LLaMA-7B including 76.1 on HellaSwag and 47.6 on ARC-Challenge, evaluated in the zero-shot setting used in the language-modeling community. This entry covers those two 7B results; the other tasks and model sizes in Table 3 are outside its scope. <a href="https://arxiv.org/pdf/2302.13971" rel="noopener">(Touvron et al., LLaMA, Sec. 3.1 and Table 3 (zero-shot Common Sense Reasoning))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> An evaluation score depends on the scorer as well as the weights. Here an independent team ran the original 7B checkpoint under a public harness and landed close on HellaSwag but clearly lower on ARC-Challenge, while a changed-recipe open retraining tested a related but different question. Neither result settles why the ARC-Challenge numbers differ; the gap is recorded, not explained.</p>
+    <p class="claim"><b>What independent attempts found:</b> OpenLM Research (Berkeley, no author overlap with the Meta team) evaluated the original LLaMA 7B weights with lm-evaluation-harness as the reference column of the OpenLLaMA release and reports hellaswag acc_norm 0.73 and arc_challenge acc_norm 0.41: 3.1 points below the paper on HellaSwag and 6.6 points below on ARC-Challenge. The OpenLLaMA documentation states that its LLaMA rerun numbers differ from the paper because of different evaluation protocols and points to lm-evaluation-harness issue #443, where similar differences are discussed. Under the same harness, OpenLLaMA v1 7B (1T tokens on RedPajama, the same architecture, context length and training hyperparameters but a different training-data recipe) scores 0.72 and 0.38 acc_norm; that is a changed-recipe adjacent result, not a rerun of the original artifact. Whether the ARC-Challenge gap comes from metric normalization, prompting or scoring details is unresolved, and this entry does not infer a cause. Verdict scoped to the two Table 3 rows named in the claim.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/openlm-research/open_llama_7b" rel="noopener">OpenLLaMA model card evaluation table: original LLaMA 7B under lm-evaluation-harness at hellaswag acc_norm 0.73 and arc_challenge acc_norm 0.41 (paper: 76.1 and 47.6)</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/openlm-research/open_llama" rel="noopener">OpenLLaMA repository: v1 7B trained on 1T RedPajama tokens with the original hyperparameters but a different data recipe; scores 0.72 / 0.38 acc_norm under the same harness (changed recipe, adjacent)</a></li>
+    <li><a href="https://github.com/EleutherAI/lm-evaluation-harness/issues/443" rel="noopener">lm-evaluation-harness issue #443: protocol-related differences between harness and paper LLaMA numbers, cited by the OpenLLaMA documentation</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The OpenLM evaluation covers HellaSwag and ARC-Challenge zero-shot on the original 7B weights, matching the claim&#x27;s tasks and artifact. The harness reports acc_norm for these tasks; the paper does not fully specify its scorer, so metric normalization may differ.</li>
+    <li><b>Setup:</b> Same weights, different evaluation harness and protocol. OpenLLaMA v1 keeps the architecture and training hyperparameters but changes the training data (RedPajama for v1, a different mixture for v2), so it is recorded as adjacent, not as an attempt on the original artifact.</li>
+    <li><b>Author overlap:</b> OpenLM Research (Geng and Liu, Berkeley AI Research) is independent of the Meta LLaMA team. The OpenLLaMA README thanks one LLaMA co-author for discussions and feedback, recorded here as context; no shared authorship.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0036](https://studio-glhf.github.io/claim-ledger/badges/CL-0036.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

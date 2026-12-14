@@ -19,6 +19,20 @@
    "date_modified": "2026-12-14T00:00:00Z"
   },
   {
+   "id": "CL-0035",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html",
+   "title": "[partial] LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters",
+   "content_text": "Two independent from-scratch re-implementations (both Cornell CS 4782 Spring 2026 course teams, no overlap with the Microsoft authors) reran the GPT-2 Medium / E2E pipeline. weitaosu/lora reports LoRA at 65.8 BLEU against its own full fine-tuning at 65.5, so the LoRA-beats-fine-tuning ordering holds in its runs, but the absolute score lands about 4.6 BLEU below the paper's 70.4; the team attributes the gap mainly to undocumented input preprocessing. justinlxiang/adaptive-lora-rank-allocation matched the official e2e-metrics harness and the paper's beam-search decoding (including the EOS token list) and reports paper-aligned uniform rank-4 LoRA at 67.30 BLEU, 3.1 BLEU below the paper row and 0.9 below the paper's printed full-fine-tuning 68.2; that team did not run its own full fine-tuning baseline, so its ordering comparison is cross-pipeline. Its rank-reallocation extensions (late-ramp r=4 at 68.39, AdaLoRA-Lite at 68.85) close part of the gap without matching the paper row. Both attempts are single runs and document setup differences (fp16 vs the paper's fp32, a 0.39M vs 0.35M parameter-counting convention, seed variance). The qualitative claim is supported by the weitaosu ordering and by both teams finding a 0.35-0.39M adapter competitive with full fine-tuning; the reported 70.4 BLEU is not reproduced by either attempt. This verdict is limited to the GPT-2 Medium E2E row of Table 3.",
+   "date_modified": "2026-12-14T00:00:00Z"
+  },
+  {
+   "id": "CL-0036",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0036.html",
+   "title": "[partial] LLaMA 7B reports 76.1 zero-shot accuracy on HellaSwag and 47.6 on ARC-Challenge",
+   "content_text": "OpenLM Research (Berkeley, no author overlap with the Meta team) evaluated the original LLaMA 7B weights with lm-evaluation-harness as the reference column of the OpenLLaMA release and reports hellaswag acc_norm 0.73 and arc_challenge acc_norm 0.41: 3.1 points below the paper on HellaSwag and 6.6 points below on ARC-Challenge. The OpenLLaMA documentation states that its LLaMA rerun numbers differ from the paper because of different evaluation protocols and points to lm-evaluation-harness issue #443, where similar differences are discussed. Under the same harness, OpenLLaMA v1 7B (1T tokens on RedPajama, the same architecture, context length and training hyperparameters but a different training-data recipe) scores 0.72 and 0.38 acc_norm; that is a changed-recipe adjacent result, not a rerun of the original artifact. Whether the ARC-Challenge gap comes from metric normalization, prompting or scoring details is unresolved, and this entry does not infer a cause. Verdict scoped to the two Table 3 rows named in the claim.",
+   "date_modified": "2026-12-14T00:00:00Z"
+  },
+  {
    "id": "CL-0029",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0029.html",
    "title": "[not reproduced] CALVIN reports its MCIL static-RGB baseline at 53.9% MTLC and 0.64 mean chain length (train D, test D)",

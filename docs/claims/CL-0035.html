@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0035: LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters | Claim Ledger</title>
+<meta name="description" content="Two independent from-scratch re-implementations (both Cornell CS 4782 Spring 2026 course teams, no overlap with the Microsoft authors) reran the GPT-2...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0035: LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters">
+<meta property="og:description" content="Two independent from-scratch re-implementations (both Cornell CS 4782 Spring 2026 course teams, no overlap with the Microsoft authors) reran the GPT-2...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters", "description": "Two independent from-scratch re-implementations (both Cornell CS 4782 Spring 2026 course teams, no overlap with the Microsoft authors) reran the GPT-2 Medium / E2E pipeline. weitaosu/lora reports LoRA", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0035</p>
+  <article class="card" id="CL-0035">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0035 &middot; GPT-2 Medium with LoRA (rank 4 on attention query/value projections) &middot; E2E NLG Challenge (official metric scripts)</div>
+    <h1 class="claim-title">LoRA on GPT-2 Medium reports 70.4 BLEU on the E2E NLG Challenge with 0.35M trainable parameters</h1>
+    <p class="claim"><b>Claim:</b> Hu et al. (LoRA: Low-Rank Adaptation of Large Language Models, 2021, Table 3) report that GPT-2 Medium with rank-4 LoRA on the query and value projections trains 0.35M parameters and scores 70.4 +/- 0.1 BLEU (NIST 8.85 +/- 0.02, METEOR 46.8 +/- 0.2, ROUGE-L 71.8 +/- 0.1, CIDEr 2.53 +/- 0.02) on the E2E NLG Challenge, above full fine-tuning of all 354.92M parameters (68.2 BLEU) and above several adapter and prefix-style baselines with comparable or larger trainable budgets. The paper text states that LoRA outperforms several baselines with comparable or fewer trainable parameters. <a href="https://arxiv.org/html/2106.09685v2" rel="noopener">(Hu et al., LoRA, Sec. 5.4 and Table 3 (GPT-2 medium/large on E2E NLG))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> LoRA is one of the most widely used parameter-efficient fine-tuning methods, so its headline E2E row is load-bearing for later work. Two separate questions live in that row: the exact reported score, and the qualitative claim that a tiny low-rank adapter matches or beats full fine-tuning. Independent attempts can support the ordering while missing the number; the two should not be merged into one verdict.</p>
+    <p class="claim"><b>What independent attempts found:</b> Two independent from-scratch re-implementations (both Cornell CS 4782 Spring 2026 course teams, no overlap with the Microsoft authors) reran the GPT-2 Medium / E2E pipeline. weitaosu/lora reports LoRA at 65.8 BLEU against its own full fine-tuning at 65.5, so the LoRA-beats-fine-tuning ordering holds in its runs, but the absolute score lands about 4.6 BLEU below the paper&#x27;s 70.4; the team attributes the gap mainly to undocumented input preprocessing. justinlxiang/adaptive-lora-rank-allocation matched the official e2e-metrics harness and the paper&#x27;s beam-search decoding (including the EOS token list) and reports paper-aligned uniform rank-4 LoRA at 67.30 BLEU, 3.1 BLEU below the paper row and 0.9 below the paper&#x27;s printed full-fine-tuning 68.2; that team did not run its own full fine-tuning baseline, so its ordering comparison is cross-pipeline. Its rank-reallocation extensions (late-ramp r=4 at 68.39, AdaLoRA-Lite at 68.85) close part of the gap without matching the paper row. Both attempts are single runs and document setup differences (fp16 vs the paper&#x27;s fp32, a 0.39M vs 0.35M parameter-counting convention, seed variance). The qualitative claim is supported by the weitaosu ordering and by both teams finding a 0.35-0.39M adapter competitive with full fine-tuning; the reported 70.4 BLEU is not reproduced by either attempt. This verdict is limited to the GPT-2 Medium E2E row of Table 3.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/weitaosu/lora" rel="noopener">weitaosu/lora (Cornell CS 4782 team): E2E BLEU LoRA 65.8 vs own full fine-tuning 65.5 (paper: 70.4 vs 68.2); ordering reproduced, absolute score not; cites undocumented preprocessing</a></li>
+    <li><a href="https://github.com/justinlxiang/adaptive-lora-rank-allocation" rel="noopener">justinlxiang/adaptive-lora-rank-allocation (separate Cornell CS 4782 team): paper-aligned uniform r=4 at 67.30 BLEU on the official e2e-metrics harness, 3.1 below the paper row; extensions reach 68.85</a></li>
+  </ul>
+
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Both attempts target the same Table 3 row: GPT-2 Medium, LoRA on query/value projections, E2E NLG Challenge scored with the official metric scripts. justinlxiang documents matching the paper&#x27;s beam-10, length-penalty-0.9 decoding and EOS list. weitaosu also covers DART and WebNLG, which are outside this entry&#x27;s claim.</li>
+    <li><b>Setup:</b> Documented differences: fp16 vs the paper&#x27;s fp32 (justinlxiang), undocumented input preprocessing across the LoRA and Prefix-Tuning codebases (weitaosu), a 0.39M vs 0.35M parameter-counting convention, and single runs where the paper reports a 3-seed mean with confidence intervals.</li>
+    <li><b>Author overlap:</b> No author overlap with the LoRA team (Microsoft and CMU). Both attempts are final projects for the same course (Cornell CS 4782, Spring 2026) by separate teams with separate codebases, so they are independent of the original authors while sharing an assignment context.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0035](https://studio-glhf.github.io/claim-ledger/badges/CL-0035.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0035.html)</code>
+    <p class="meta">Last checked 2026-12-14. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
