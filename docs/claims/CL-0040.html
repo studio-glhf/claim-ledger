@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0040: T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation | Claim Ledger</title>
+<meta name="description" content="An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0040.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0040: T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation">
+<meta property="og:description" content="An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0040.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation", "description": "An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39 and 5.19 points below the paper. It used the ori", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0040.html", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0040</p>
+  <article class="card" id="CL-0040">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0040 &middot; Original T5-Base (220M, text-to-text fine-tuning) &middot; SQuAD v1.1 validation (exact match and token F1)</div>
+    <h1 class="claim-title">T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation</h1>
+    <p class="claim"><b>Claim:</b> Raffel et al. (2020, Sec. 3.7 and Table 14) report 85.44 exact match and 92.08 F1 for T5-Base (220M parameters) on SQuAD validation. The table uses the test split for most other tasks, but its caption explicitly makes SQuAD an exception. These are the final T5-Base results, not the earlier experimental baseline&#x27;s results. <a href="https://jmlr.org/papers/volume21/20-074/20-074.pdf" rel="noopener">(Raffel et al., Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, Sec. 3.7 and Table 14)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Check the split for each column of a benchmark table. Here the paper&#x27;s headline SQuAD result is a validation score, unlike most of the neighboring results. Getting the split right makes the comparison meaningful, but does not make different fine-tuning pipelines equivalent.</p>
+    <p class="claim"><b>What independent attempts found:</b> An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39 and 5.19 points below the paper. It used the original t5-base model identifier, Hugging Face&#x27;s seq2seq QA example, AdaFactor, a reported batch size of 128 and a 512-token input limit. The Transformers maintainer says the example was not designed to replicate the paper. A separate four-epoch tutorial checkpoint (valhalla/t5-base-squad) also reports lower scores, 81.5610 exact match and 89.9601 F1, but its card does not explicitly name the evaluated split, so it is adjacent evidence. The documented attempt did not recover the paper score; it is a single run with unpinned revisions and does not establish that the original pipeline fails or what caused the gap.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/huggingface/transformers/issues/20659" rel="noopener">Transformers issue #20659: independent T5-Base fine-tuning attempt, validation 79.054 exact match / 86.895 F1 after four epochs</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/valhalla/t5-base-squad" rel="noopener">valhalla/t5-base-squad: changed-recipe tutorial checkpoint, 81.5610 exact match / 89.9601 F1; evaluated split not stated on card</a></li>
+    <li><a href="https://github.com/google-research/text-to-text-transfer-transformer" rel="noopener">Official T5 repository: released checkpoints and original TensorFlow training and evaluation workflow</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The paper and outside fine-tuning report use SQuAD validation, exact match and F1. The attempt names Hugging Face&#x27;s squad dataset, rather than squad_v2. It does not report a count or dataset revision for verifying the exact examples evaluated.</li>
+    <li><b>Setup:</b> The paper uses multi-task pretraining and its own TensorFlow pipeline; the outside attempt starts from the t5-base release by model identifier and uses a separate Hugging Face fine-tuning example. Input packing, scheduler, checkpoint selection and exact model revision were not verified to match. The two metrics after four epochs are reported for one run, not a seed average.</li>
+    <li><b>Author overlap:</b> The outside issue report is by lucky-bai. No overlap identified with Raffel et al.; the linked original T5 code and checkpoints are first-party.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0040](https://studio-glhf.github.io/claim-ledger/badges/CL-0040.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0040.html)</code>
+    <p class="meta">Last checked 2026-12-15. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

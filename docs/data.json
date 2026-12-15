@@ -1517,6 +1517,49 @@
    },
    "last_checked": "2026-12-15",
    "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
+  },
+  {
+   "id": "CL-0040",
+   "title": "T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation",
+   "claim": "Raffel et al. (2020, Sec. 3.7 and Table 14) report 85.44 exact match and 92.08 F1 for T5-Base (220M parameters) on SQuAD validation. The table uses the test split for most other tasks, but its caption explicitly makes SQuAD an exception. These are the final T5-Base results, not the earlier experimental baseline's results.",
+   "method": "Original T5-Base (220M, text-to-text fine-tuning)",
+   "benchmark": "SQuAD v1.1 validation (exact match and token F1)",
+   "source": {
+    "label": "Raffel et al., Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, Sec. 3.7 and Table 14",
+    "url": "https://jmlr.org/papers/volume21/20-074/20-074.pdf"
+   },
+   "paper": "https://jmlr.org/papers/volume21/20-074/20-074.pdf",
+   "status": "not_reproduced",
+   "collection": "landmark",
+   "landmark_note": "Check the split for each column of a benchmark table. Here the paper's headline SQuAD result is a validation score, unlike most of the neighboring results. Getting the split right makes the comparison meaningful, but does not make different fine-tuning pipelines equivalent.",
+   "summary": "An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39 and 5.19 points below the paper. It used the original t5-base model identifier, Hugging Face's seq2seq QA example, AdaFactor, a reported batch size of 128 and a 512-token input limit. The Transformers maintainer says the example was not designed to replicate the paper. A separate four-epoch tutorial checkpoint (valhalla/t5-base-squad) also reports lower scores, 81.5610 exact match and 89.9601 F1, but its card does not explicitly name the evaluated split, so it is adjacent evidence. The documented attempt did not recover the paper score; it is a single run with unpinned revisions and does not establish that the original pipeline fails or what caused the gap.",
+   "evidence": [
+    {
+     "type": "issue",
+     "label": "Transformers issue #20659: independent T5-Base fine-tuning attempt, validation 79.054 exact match / 86.895 F1 after four epochs",
+     "url": "https://github.com/huggingface/transformers/issues/20659",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "valhalla/t5-base-squad: changed-recipe tutorial checkpoint, 81.5610 exact match / 89.9601 F1; evaluated split not stated on card",
+     "url": "https://huggingface.co/valhalla/t5-base-squad",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Official T5 repository: released checkpoints and original TensorFlow training and evaluation workflow",
+     "url": "https://github.com/google-research/text-to-text-transfer-transformer",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "The paper and outside fine-tuning report use SQuAD validation, exact match and F1. The attempt names Hugging Face's squad dataset, rather than squad_v2. It does not report a count or dataset revision for verifying the exact examples evaluated.",
+    "setup": "The paper uses multi-task pretraining and its own TensorFlow pipeline; the outside attempt starts from the t5-base release by model identifier and uses a separate Hugging Face fine-tuning example. Input packing, scheduler, checkpoint selection and exact model revision were not verified to match. The two metrics after four epochs are reported for one run, not a seed average.",
+    "author_overlap": "The outside issue report is by lucky-bai. No overlap identified with Raffel et al.; the linked original T5 code and checkpoints are first-party."
+   },
+   "last_checked": "2026-12-15",
+   "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
   }
  ],
  "collections": {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15 (language-model Landmarks, batch 6)
+- CL-0040: T5-Base SQuAD validation (85.44 exact match / 92.08 F1), not reproduced in the documented independent fine-tune (79.054 / 86.895). The split matches; the paper's full fine-tuning protocol is not verified to match.
+
 ## 2026-12-15 (language-model Landmarks, batch 5)
 - CL-0039: RoBERTa Large matched MNLI development accuracy (90.2%), replicated at the released-checkpoint evaluation level. Two outside evaluations report 90.59% and 90.60%; neither repeats the paper's five fine-tuning runs.
 

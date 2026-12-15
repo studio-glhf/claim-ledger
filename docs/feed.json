@@ -12,6 +12,13 @@
    "date_modified": "2026-12-15T00:00:00Z"
   },
   {
+   "id": "CL-0040",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0040.html",
+   "title": "[not reproduced] T5-Base reports 85.44 exact match and 92.08 F1 on SQuAD validation",
+   "content_text": "An outside fine-tuning attempt (lucky-bai, Transformers issue #20659) reports validation exact match of 79.054 and F1 of 86.895 after four epochs, 6.39 and 5.19 points below the paper. It used the original t5-base model identifier, Hugging Face's seq2seq QA example, AdaFactor, a reported batch size of 128 and a 512-token input limit. The Transformers maintainer says the example was not designed to replicate the paper. A separate four-epoch tutorial checkpoint (valhalla/t5-base-squad) also reports lower scores, 81.5610 exact match and 89.9601 F1, but its card does not explicitly name the evaluated split, so it is adjacent evidence. The documented attempt did not recover the paper score; it is a single run with unpinned revisions and does not establish that the original pipeline fails or what caused the gap.",
+   "date_modified": "2026-12-15T00:00:00Z"
+  },
+  {
    "id": "CL-0033",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html",
    "title": "[untested] GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples",
