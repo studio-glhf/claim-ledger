@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "claims": [
   {
    "id": "CL-0001",
@@ -1473,6 +1473,49 @@
     "author_overlap": "GluonNLP (AWS/Apache MXNet) and Levy et al. (Bar-Ilan) share no authors with the Stanford GloVe team. The paper's own Skip-gram retraining is first-party and is labeled adjacent, not independent."
    },
    "last_checked": "2026-12-14",
+   "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
+  },
+  {
+   "id": "CL-0039",
+   "title": "RoBERTa Large reports 90.2% accuracy on the matched MNLI development split",
+   "claim": "Liu et al. (2019, Table 5, single-task development results) report 90.2% accuracy on MNLI matched for the 24-layer RoBERTa model pretrained for 500,000 steps on 160 GB of text. The number is a median across five fine-tuning runs, not a test-set ensemble score.",
+   "method": "RoBERTa Large, single-task MNLI fine-tuning",
+   "benchmark": "MultiNLI matched development split (accuracy)",
+   "source": {
+    "label": "Liu et al., RoBERTa, Sec. 5.1 and Table 5 (single-task development results)",
+    "url": "https://arxiv.org/html/1907.11692"
+   },
+   "paper": "https://arxiv.org/html/1907.11692",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "Rerunning a released fine-tuned checkpoint can check a reported benchmark score. It does not verify the median across fresh fine-tuning runs or tell us which pretraining choices produced the result.",
+   "summary": "Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face's automatic evaluator) on the matched development split, about 0.4 percentage points above the paper's 90.2%. These are two evaluation reports on a released checkpoint, not independent training runs. The paper reports a five-run median; neither evaluation estimates that run-to-run variation. The verdict applies to the matched development score only, not the GLUE test ensemble, the mismatched split, or the effects of pretraining changes.",
+   "evidence": [
+    {
+     "type": "other",
+     "label": "Pisaneschi course presentation, GLUE MNLI results: released fairseq roberta.large.mnli at 90.59% on matched development",
+     "url": "https://pisalore.github.io/roberta_results/",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Hugging Face autoevaluation record, submitted by kslnet: 90.60% accuracy on multi_nli validation_matched",
+     "url": "https://huggingface.co/FacebookAI/roberta-large-mnli/commit/a7197e10fd20c407e18db0be36a70c816374ba44",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "Official fairseq RoBERTa documentation: roberta.large.mnli is RoBERTa Large already fine-tuned on MNLI",
+     "url": "https://github.com/facebookresearch/fairseq/blob/main/examples/roberta/README.md",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "Matched MultiNLI development accuracy only. Pisaneschi's slides distinguish matched and mismatched; the Hugging Face record explicitly names validation_matched.",
+    "setup": "Both reports identify the released Large MNLI checkpoint by name (fairseq and Hugging Face distributions); matching the exact weight revisions between those distributions and the paper's individual runs was not verified. The checked-in course evaluation script defaults to Base and the mismatched split, so it is a guide rather than an exact record of the reported Large matched run.",
+    "author_overlap": "No paper-author overlap identified for Pisaneschi or the outside Hugging Face evaluation submitter. The latter ran on a FacebookAI model page but the recorded evaluation is credited to kslnet. The official fairseq documentation is first-party, not an independent attempt."
+   },
+   "last_checked": "2026-12-15",
    "checked_by": "Claim Ledger, checked against the primary paper and linked follow-up sources"
   }
  ],

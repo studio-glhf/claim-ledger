@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0039",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html",
+   "title": "[replicated] RoBERTa Large reports 90.2% accuracy on the matched MNLI development split",
+   "content_text": "Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face's automatic evaluator) on the matched development split, about 0.4 percentage points above the paper's 90.2%. These are two evaluation reports on a released checkpoint, not independent training runs. The paper reports a five-run median; neither evaluation estimates that run-to-run variation. The verdict applies to the matched development score only, not the GLUE test ensemble, the mismatched split, or the effects of pretraining changes.",
+   "date_modified": "2026-12-15T00:00:00Z"
+  },
+  {
    "id": "CL-0033",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0033.html",
    "title": "[untested] GPT-3 175B reports 86.4% on LAMBADA with 15 cloze examples",

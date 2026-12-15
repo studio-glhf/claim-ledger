@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0039: RoBERTa Large reports 90.2% accuracy on the matched MNLI development split | Claim Ledger</title>
+<meta name="description" content="Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face&#x27;s automatic...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0039: RoBERTa Large reports 90.2% accuracy on the matched MNLI development split">
+<meta property="og:description" content="Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face&#x27;s automatic...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RoBERTa Large reports 90.2% accuracy on the matched MNLI development split", "description": "Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face's automatic evaluator) on the matched development split, about 0.4", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0039</p>
+  <article class="card" id="CL-0039">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0039 &middot; RoBERTa Large, single-task MNLI fine-tuning &middot; MultiNLI matched development split (accuracy)</div>
+    <h1 class="claim-title">RoBERTa Large reports 90.2% accuracy on the matched MNLI development split</h1>
+    <p class="claim"><b>Claim:</b> Liu et al. (2019, Table 5, single-task development results) report 90.2% accuracy on MNLI matched for the 24-layer RoBERTa model pretrained for 500,000 steps on 160 GB of text. The number is a median across five fine-tuning runs, not a test-set ensemble score. <a href="https://arxiv.org/html/1907.11692" rel="noopener">(Liu et al., RoBERTa, Sec. 5.1 and Table 5 (single-task development results))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Rerunning a released fine-tuned checkpoint can check a reported benchmark score. It does not verify the median across fresh fine-tuning runs or tell us which pretraining choices produced the result.</p>
+    <p class="claim"><b>What independent attempts found:</b> Two outside evaluations of the released MNLI-fine-tuned model report 90.59% (Pisaneschi, fairseq) and 90.60% (kslnet via Hugging Face&#x27;s automatic evaluator) on the matched development split, about 0.4 percentage points above the paper&#x27;s 90.2%. These are two evaluation reports on a released checkpoint, not independent training runs. The paper reports a five-run median; neither evaluation estimates that run-to-run variation. The verdict applies to the matched development score only, not the GLUE test ensemble, the mismatched split, or the effects of pretraining changes.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://pisalore.github.io/roberta_results/" rel="noopener">Pisaneschi course presentation, GLUE MNLI results: released fairseq roberta.large.mnli at 90.59% on matched development</a></li>
+    <li><a href="https://huggingface.co/FacebookAI/roberta-large-mnli/commit/a7197e10fd20c407e18db0be36a70c816374ba44" rel="noopener">Hugging Face autoevaluation record, submitted by kslnet: 90.60% accuracy on multi_nli validation_matched</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/facebookresearch/fairseq/blob/main/examples/roberta/README.md" rel="noopener">Official fairseq RoBERTa documentation: roberta.large.mnli is RoBERTa Large already fine-tuned on MNLI</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Matched MultiNLI development accuracy only. Pisaneschi&#x27;s slides distinguish matched and mismatched; the Hugging Face record explicitly names validation_matched.</li>
+    <li><b>Setup:</b> Both reports identify the released Large MNLI checkpoint by name (fairseq and Hugging Face distributions); matching the exact weight revisions between those distributions and the paper&#x27;s individual runs was not verified. The checked-in course evaluation script defaults to Base and the mismatched split, so it is a guide rather than an exact record of the reported Large matched run.</li>
+    <li><b>Author overlap:</b> No paper-author overlap identified for Pisaneschi or the outside Hugging Face evaluation submitter. The latter ran on a FacebookAI model page but the recorded evaluation is credited to kslnet. The official fairseq documentation is first-party, not an independent attempt.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0039](https://studio-glhf.github.io/claim-ledger/badges/CL-0039.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html)</code>
+    <p class="meta">Last checked 2026-12-15. Claim Ledger, checked against the primary paper and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

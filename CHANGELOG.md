@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-15 (language-model Landmarks, batch 5)
+- CL-0039: RoBERTa Large matched MNLI development accuracy (90.2%), replicated at the released-checkpoint evaluation level. Two outside evaluations report 90.59% and 90.60%; neither repeats the paper's five fine-tuning runs.
+
 ## 2026-12-14 (language-model Landmarks, batch 4)
 - CL-0037: word2vec Skip-gram architecture-ordering claims (Table 3/4), partially replicated. The GloVe team's own word2vec retraining reproduces both orderings at larger scale; exact numbers untested on the non-public original corpora; Levy et al. scope the size of the predict-over-count advantage.
 - CL-0038: GloVe 300d/42B at 75.0% total on the Google analogy task, partially replicated. Independent GluonNLP evaluation of the released vectors matches syntactic (0.702 vs 69.3) but lands ~7 points lower on semantic under a filtered protocol; the superiority-over-word2vec ordering is not supported under matched hyperparameters.
