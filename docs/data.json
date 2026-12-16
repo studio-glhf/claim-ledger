@@ -1607,12 +1607,12 @@
   {
    "id": "CL-0042",
    "title": "GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B",
-   "claim": "Black et al. (2022, Table 2) report 51.8% (standard error 0.5 points) on zero-shot HellaSwag for GPT-J 6B, a comparison model in the GPT-NeoX paper. A paper coauthor subsequently clarified that the table uses unnormalized accuracy. This entry does not cover GPT-NeoX's own HellaSwag result or the paper's five-shot table.",
+   "claim": "Black et al. (2022, Table 2) report 51.8% (reported as 0.518 ± 0.005) on zero-shot HellaSwag for GPT-J 6B, a comparison model in the GPT-NeoX paper. A paper coauthor subsequently clarified that the table uses unnormalized accuracy. This entry does not cover GPT-NeoX's own HellaSwag result or the paper's five-shot table.",
    "method": "GPT-J 6B (comparison model in Black et al.)",
    "benchmark": "HellaSwag, zero-shot unnormalized accuracy",
    "source": {
     "url": "https://aclanthology.org/2022.bigscience-1.9.pdf",
-    "label": "Black et al., GPT-NeoX-20B, Appendix A, Table 2 (GPT-J 6B comparator)"
+    "label": "Black et al., GPT-NeoX-20B, Appendix E, Table 2 (GPT-J 6B comparator)"
    },
    "paper": "https://aclanthology.org/2022.bigscience-1.9.pdf",
    "status": "not_reproduced",
