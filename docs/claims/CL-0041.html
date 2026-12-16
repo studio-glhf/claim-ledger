@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0041: ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36 | Claim Ledger</title>
+<meta name="description" content="Mercier independently pretrained a roughly 14M-parameter PyTorch reimplementation on OpenWebText for one million steps and fine-tuned it with five seeds...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0041: ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36">
+<meta property="og:description" content="Mercier independently pretrained a roughly 14M-parameter PyTorch reimplementation on OpenWebText for one million steps and fine-tuned it with five seeds...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36", "description": "Mercier independently pretrained a roughly 14M-parameter PyTorch reimplementation on OpenWebText for one million steps and fine-tuned it with five seeds per downstream task. Five of its eight printed ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0041</p>
+  <article class="card" id="CL-0041">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0041 &middot; ELECTRA-Small-OWT (14M parameter class, OpenWebText variant) &middot; Eight GLUE development tasks, one reported metric per task</div>
+    <h1 class="claim-title">ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36</h1>
+    <p class="claim"><b>Claim:</b> The official ELECTRA repository lists median development scores of 56.8 CoLA, 88.3 SST-2, 87.4 MRPC, 86.8 STS-B, 88.3 QQP, 78.9 MNLI, 87.9 QNLI and 68.5 RTE for ELECTRA-Small-OWT. The unweighted mean of these eight printed scores is 80.36. This is the OpenWebText variant, not the separate ELECTRA-Small result of 79.9 in the paper&#x27;s Table 1, and the mean is not an official GLUE score. <a href="https://github.com/google-research/electra" rel="noopener">(Official ELECTRA release, Expected Results, ELECTRA-Small-OWT row)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A comparable checkpoint label and a reported suite average are not enough on their own. The eight task rows can be compared directly, while the paper&#x27;s separate Small checkpoint and official aggregate need their own comparisons.</p>
+    <p class="claim"><b>What independent attempts found:</b> Mercier independently pretrained a roughly 14M-parameter PyTorch reimplementation on OpenWebText for one million steps and fine-tuned it with five seeds per downstream task. Five of its eight printed task scores were within 2 points of the first-party medians. CoLA fell from 56.8 to 53.5 and RTE from 68.5 to 61.5. The unweighted mean recomputed from Mercier&#x27;s printed scores is 78.79, versus 80.36 from the released reference row. Mercier&#x27;s table prints 79.2 for that mean; the discrepancy is unresolved, so the comparison uses the visible task rows. Its separate 76.7 GLUE aggregate uses different metrics and a WNLI convention. The rerun preserves much of the profile but differs in tokenizer, preprocessing and some fine-tuning details; it does not test the original paper&#x27;s matched-compute ELECTRA-versus-BERT claim.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/pdf/2104.02756" rel="noopener">Mercier, Efficient transfer learning for NLP with ELECTRA, Table 2: one OWT pretraining run, five fine-tuning seeds per task</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/cccwam/rc2020_electra" rel="noopener">Mercier’s reimplementation code and task table, the same study rather than a second attempt</a></li>
+    <li><a href="https://nlp.stanford.edu/pubs/clark2020electra.pdf" rel="noopener">Clark et al., Table 1: a different ELECTRA-Small setup, not the matched OpenWebText reference</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Compare the same eight reported metrics: CoLA MCC, STS-B Spearman correlation, and accuracy on the other tasks. No official GLUE aggregate is inferred. The original numbers are medians; the follow-up reports means over its fine-tuning seeds.</li>
+    <li><b>Setup:</b> Both reference and reimplementation use OpenWebText and a small ELECTRA model. The reimplementation uses byte-level BPE instead of WordPiece, dynamic text segmentation, and no task-specific duplication for MRPC and STS-B. It retrains rather than rerunning the released checkpoint.</li>
+    <li><b>Author overlap:</b> No shared authors found between the Mercier study and Clark et al. The course repository and study are one source of evidence.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0041](https://studio-glhf.github.io/claim-ledger/badges/CL-0041.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html)</code>
+    <p class="meta">Last checked 2026-12-16. Claim Ledger, checked against the primary sources and linked follow-ups.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

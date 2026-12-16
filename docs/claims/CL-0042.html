@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0042: GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B | Claim Ledger</title>
+<meta name="description" content="An outside evaluator ran the Hugging Face release of GPT-J 6B on all examples selected by HellaSwag task version 0 in lm-evaluation-harness, with zero...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0042: GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B">
+<meta property="og:description" content="An outside evaluator ran the Hugging Face release of GPT-J 6B on all examples selected by HellaSwag task version 0 in lm-evaluation-harness, with zero...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B", "description": "An outside evaluator ran the Hugging Face release of GPT-J 6B on all examples selected by HellaSwag task version 0 in lm-evaluation-harness, with zero shots and no example limit. The run reports 49.54", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0042</p>
+  <article class="card" id="CL-0042">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0042 &middot; GPT-J 6B (comparison model in Black et al.) &middot; HellaSwag, zero-shot unnormalized accuracy</div>
+    <h1 class="claim-title">GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B</h1>
+    <p class="claim"><b>Claim:</b> Black et al. (2022, Table 2) report 51.8% (standard error 0.5 points) on zero-shot HellaSwag for GPT-J 6B, a comparison model in the GPT-NeoX paper. A paper coauthor subsequently clarified that the table uses unnormalized accuracy. This entry does not cover GPT-NeoX&#x27;s own HellaSwag result or the paper&#x27;s five-shot table. <a href="https://aclanthology.org/2022.bigscience-1.9.pdf" rel="noopener">(Black et al., GPT-NeoX-20B, Appendix A, Table 2 (GPT-J 6B comparator))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> The same benchmark and checkpoint name can produce two different scores depending on how answer choices are ranked. Match the raw accuracy to the raw accuracy, and keep length-normalized scoring separate.</p>
+    <p class="claim"><b>What independent attempts found:</b> An outside evaluator ran the Hugging Face release of GPT-J 6B on all examples selected by HellaSwag task version 0 in lm-evaluation-harness, with zero shots and no example limit. The run reports 49.54% raw accuracy, 2.26 percentage points below the paper, and 66.25% length-normalized accuracy, which does not test the raw claim. Paper coauthor Stella Biderman confirmed that Table 2 is unnormalized and raised a possible transcription error, without establishing one. EleutherAI&#x27;s release blog lists a separate 36.53% for GPT-J; the GPT-J model card lists 66.1% without labeling the metric as raw or normalized in its table. Neither is counted as an independent attempt. One outside run did not recover the published raw number; exact artifact and harness revisions were not verified and the cause of the gap remains open.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/EleutherAI/lm-evaluation-harness/issues/372" rel="noopener">Outside report by VenkatKS: raw 49.54%, length-normalized 66.25%; coauthor clarification in replies</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://blog.eleuther.ai/announcing-20b/" rel="noopener">EleutherAI GPT-NeoX release blog: first-party comparator table lists GPT-J HellaSwag at 36.53%</a></li>
+    <li><a href="https://huggingface.co/EleutherAI/gpt-j-6b" rel="noopener">GPT-J model card: first-party comparator table lists HellaSwag at 66.1%</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Zero-shot HellaSwag, task version 0, unnormalized accuracy only. The same outside run&#x27;s acc_norm number answers a different scoring question.</li>
+    <li><b>Setup:</b> The report identifies the converted Hugging Face GPT-J checkpoint by name but does not pin weights or harness commit. Matching task-version labels alone do not establish identical software revisions.</li>
+    <li><b>Author overlap:</b> No paper-author overlap identified for the outside issue opener. Replies by GPT-NeoX paper coauthors are first-party context, not additional outside evaluations.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0042](https://studio-glhf.github.io/claim-ledger/badges/CL-0042.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html)</code>
+    <p class="meta">Last checked 2026-12-16. Claim Ledger, checked against the primary sources and linked follow-ups.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

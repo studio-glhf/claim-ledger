@@ -5,6 +5,20 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0041",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html",
+   "title": "[partial] ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36",
+   "content_text": "Mercier independently pretrained a roughly 14M-parameter PyTorch reimplementation on OpenWebText for one million steps and fine-tuned it with five seeds per downstream task. Five of its eight printed task scores were within 2 points of the first-party medians. CoLA fell from 56.8 to 53.5 and RTE from 68.5 to 61.5. The unweighted mean recomputed from Mercier's printed scores is 78.79, versus 80.36 from the released reference row. Mercier's table prints 79.2 for that mean; the discrepancy is unresolved, so the comparison uses the visible task rows. Its separate 76.7 GLUE aggregate uses different metrics and a WNLI convention. The rerun preserves much of the profile but differs in tokenizer, preprocessing and some fine-tuning details; it does not test the original paper's matched-compute ELECTRA-versus-BERT claim.",
+   "date_modified": "2026-12-16T00:00:00Z"
+  },
+  {
+   "id": "CL-0042",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html",
+   "title": "[not reproduced] GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B",
+   "content_text": "An outside evaluator ran the Hugging Face release of GPT-J 6B on all examples selected by HellaSwag task version 0 in lm-evaluation-harness, with zero shots and no example limit. The run reports 49.54% raw accuracy, 2.26 percentage points below the paper, and 66.25% length-normalized accuracy, which does not test the raw claim. Paper coauthor Stella Biderman confirmed that Table 2 is unnormalized and raised a possible transcription error, without establishing one. EleutherAI's release blog lists a separate 36.53% for GPT-J; the GPT-J model card lists 66.1% without labeling the metric as raw or normalized in its table. Neither is counted as an independent attempt. One outside run did not recover the published raw number; exact artifact and harness revisions were not verified and the cause of the gap remains open.",
+   "date_modified": "2026-12-16T00:00:00Z"
+  },
+  {
    "id": "CL-0039",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0039.html",
    "title": "[replicated] RoBERTa Large reports 90.2% accuracy on the matched MNLI development split",
