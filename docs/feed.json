@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0043",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html",
+   "title": "[replicated] ALBERT Large v2 reports 94.9% SST-2 development accuracy",
+   "content_text": "The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The repository documents TensorFlow-to-PyTorch checkpoint conversion and includes a Large v2 SST-2 fine-tuning script. The score table does not pin the weight revision or include individual run logs, so the script is evidence of the intended setup, not proof that it generated the printed result exactly as checked in. This is one reported outside result without a seed distribution. It supports the development score at the released-model fine-tuning level; it does not reproduce pretraining or isolate a cause for the v1-to-v2 difference.",
+   "date_modified": "2026-12-17T00:00:00Z"
+  },
+  {
    "id": "CL-0041",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0041.html",
    "title": "[partial] ELECTRA-Small-OWT reports an eight-task GLUE development profile averaging 80.36",

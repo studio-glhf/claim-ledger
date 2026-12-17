@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "claims": [
   {
    "id": "CL-0001",
@@ -1646,6 +1646,49 @@
    },
    "last_checked": "2026-12-16",
    "checked_by": "Claim Ledger, checked against the primary sources and linked follow-ups"
+  },
+  {
+   "id": "CL-0043",
+   "title": "ALBERT Large v2 reports 94.9% SST-2 development accuracy",
+   "claim": "The official ALBERT repository's v2-versus-v1 release table reports 94.9% SST-2 development accuracy for ALBERT Large v2. Its separate Large v1 row says 91.7%. This entry tracks the v2 release score only, not the v1-to-v2 improvement or a GLUE test submission.",
+   "method": "ALBERT Large v2, downstream fine-tuning from the released pretrained model",
+   "benchmark": "GLUE SST-2 development split (accuracy)",
+   "source": {
+    "url": "https://github.com/google-research/albert",
+    "label": "Official ALBERT repository, Version 2 release comparison, ALBERT-large row"
+   },
+   "paper": "https://arxiv.org/pdf/1909.11942",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A checkpoint version is part of a benchmark claim. The original paper and the later release table are distinct references. Use the matched release row before judging an outside fine-tune.",
+   "summary": "The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The repository documents TensorFlow-to-PyTorch checkpoint conversion and includes a Large v2 SST-2 fine-tuning script. The score table does not pin the weight revision or include individual run logs, so the script is evidence of the intended setup, not proof that it generated the printed result exactly as checked in. This is one reported outside result without a seed distribution. It supports the development score at the released-model fine-tuning level; it does not reproduce pretraining or isolate a cause for the v1-to-v2 difference.",
+   "evidence": [
+    {
+     "type": "repo",
+     "url": "https://github.com/lonePatient/albert_pytorch",
+     "label": "Independent PyTorch port, single-model development results: ALBERT Large v2 at 95.07% on SST-2",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "url": "https://raw.githubusercontent.com/lonePatient/albert_pytorch/master/scripts/run_classifier_sst2.sh",
+     "label": "Same port’s SST-2 example selects the Large v2 checkpoint; not a separate run",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "url": "https://arxiv.org/pdf/1909.11942",
+     "label": "Lan et al., ALBERT paper: original method and development-set evaluation context",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "SST-2 single-model development-set accuracy in the port's table, compared with the Large v2 release row. Avoids ambiguity over the port's combined MNLI outputs and excludes other splits and sizes.",
+    "setup": "The port uses the matched Large v2 model designation and documents conversion to PyTorch. Its example uses sequence length 128 and three epochs; exact command and revisions for the printed result are not pinned. No replay of the original pretraining is claimed.",
+    "author_overlap": "No shared authors identified between Lan et al. and the PyTorch port. The release table is first-party, the port and its script are one outside source."
+   },
+   "last_checked": "2026-12-17",
+   "checked_by": "Claim Ledger, checked against the primary release and linked follow-up sources"
   }
  ],
  "collections": {

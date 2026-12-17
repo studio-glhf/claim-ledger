@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-17 (language-model Landmarks, batch 8)
+- CL-0043: ALBERT Large v2 SST-2 development accuracy, replicated at the released-model fine-tuning level (95.07% vs 94.9%); v1 and test-set scores are excluded.
+
 ## 2026-12-16 (language-model Landmarks, batch 7)
 - CL-0041: ELECTRA-Small-OWT on eight GLUE development tasks, partially replicated. Recomputed 78.79 vs 80.36 from the printed task rows; RTE and CoLA account for the largest shortfalls. The follow-up table gives a different average, 79.2.
 - CL-0042: GPT-J 6B zero-shot raw HellaSwag accuracy in the GPT-NeoX paper, not reproduced. The outside run measured 49.54% against the paper's 51.8%; its 66.25% length-normalized result is a different metric.

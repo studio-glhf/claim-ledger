@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0043: ALBERT Large v2 reports 94.9% SST-2 development accuracy | Claim Ledger</title>
+<meta name="description" content="The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0043: ALBERT Large v2 reports 94.9% SST-2 development accuracy">
+<meta property="og:description" content="The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ALBERT Large v2 reports 94.9% SST-2 development accuracy", "description": "The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The repository documents TensorFlow-to-PyTorch checkp", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html", "dateModified": "2026-12-17", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0043</p>
+  <article class="card" id="CL-0043">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0043 &middot; ALBERT Large v2, downstream fine-tuning from the released pretrained model &middot; GLUE SST-2 development split (accuracy)</div>
+    <h1 class="claim-title">ALBERT Large v2 reports 94.9% SST-2 development accuracy</h1>
+    <p class="claim"><b>Claim:</b> The official ALBERT repository&#x27;s v2-versus-v1 release table reports 94.9% SST-2 development accuracy for ALBERT Large v2. Its separate Large v1 row says 91.7%. This entry tracks the v2 release score only, not the v1-to-v2 improvement or a GLUE test submission. <a href="https://github.com/google-research/albert" rel="noopener">(Official ALBERT repository, Version 2 release comparison, ALBERT-large row)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A checkpoint version is part of a benchmark claim. The original paper and the later release table are distinct references. Use the matched release row before judging an outside fine-tune.</p>
+    <p class="claim"><b>What independent attempts found:</b> The independent lonePatient PyTorch port reports 95.07% on SST-2 development for ALBERT Large v2, 0.17 percentage points above the release result. The repository documents TensorFlow-to-PyTorch checkpoint conversion and includes a Large v2 SST-2 fine-tuning script. The score table does not pin the weight revision or include individual run logs, so the script is evidence of the intended setup, not proof that it generated the printed result exactly as checked in. This is one reported outside result without a seed distribution. It supports the development score at the released-model fine-tuning level; it does not reproduce pretraining or isolate a cause for the v1-to-v2 difference.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/lonePatient/albert_pytorch" rel="noopener">Independent PyTorch port, single-model development results: ALBERT Large v2 at 95.07% on SST-2</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://raw.githubusercontent.com/lonePatient/albert_pytorch/master/scripts/run_classifier_sst2.sh" rel="noopener">Same port’s SST-2 example selects the Large v2 checkpoint; not a separate run</a></li>
+    <li><a href="https://arxiv.org/pdf/1909.11942" rel="noopener">Lan et al., ALBERT paper: original method and development-set evaluation context</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> SST-2 single-model development-set accuracy in the port&#x27;s table, compared with the Large v2 release row. Avoids ambiguity over the port&#x27;s combined MNLI outputs and excludes other splits and sizes.</li>
+    <li><b>Setup:</b> The port uses the matched Large v2 model designation and documents conversion to PyTorch. Its example uses sequence length 128 and three epochs; exact command and revisions for the printed result are not pinned. No replay of the original pretraining is claimed.</li>
+    <li><b>Author overlap:</b> No shared authors identified between Lan et al. and the PyTorch port. The release table is first-party, the port and its script are one outside source.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0043](https://studio-glhf.github.io/claim-ledger/badges/CL-0043.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html)</code>
+    <p class="meta">Last checked 2026-12-17. Claim Ledger, checked against the primary release and linked follow-up sources.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
