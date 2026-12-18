@@ -1793,6 +1793,43 @@
    },
    "last_checked": "2026-12-18",
    "checked_by": "Claim Ledger, checked against the primary paper, the authors' released repository and script, and the linked outside run"
+  },
+  {
+   "id": "CL-0046",
+   "title": "Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting",
+   "claim": "Wei et al. (NeurIPS 2022, Table 1 and Table 2) report 56.9% accuracy on GSM8K for PaLM 540B with eight chain-of-thought exemplars, against 17.9% with standard few-shot prompting, a gain of 39.0 points under greedy decoding. The same table lists 58.6% separately for chain of thought plus a post-hoc external calculator, which is a different configuration. Table 2 shows the direction changing with model scale: PaLM 8B moves from 4.9% to 4.1%, 62B from 9.6% to 29.9%, and 540B from 17.9% to 56.9%.",
+   "method": "PaLM 540B, eight chain-of-thought exemplars, greedy decoding, arithmetic word problems",
+   "benchmark": "GSM8K math word problems (accuracy, %)",
+   "source": {
+    "label": "Wei et al., Chain-of-Thought Prompting, Table 1 (arithmetic results) and Table 2 (scale comparison)",
+    "url": "https://arxiv.org/pdf/2201.11903"
+   },
+   "paper": "https://arxiv.org/pdf/2201.11903",
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "Scale decides whether a prompting technique helps at all: the same prompt lowers GSM8K accuracy at 8B and adds 39 points at 540B. A prompting gain belongs to a model, an exemplar set and a decoder together, and the largest model here cannot be rerun outside its owner.",
+   "summary": "No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups rather than a comparable run on the same model, exemplars and decoder. Everything recorded here is the paper's own measurement: 17.9% standard prompting, 56.9% chain of thought, 58.6% with a post-hoc external calculator, greedy decoding, eight exemplars. The paper's Table 2 shows the same prompt helping at some sizes and not at others, with PaLM 8B at 4.9% to 4.1%, 62B at 9.6% to 29.9% and 540B at 17.9% to 56.9%, and its caption calls chain of thought an emergent ability of scale. The paper reports a single exemplar order for PaLM, with five-seed averages only for LaMDA, so the 540B row carries no seed spread of its own.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "arXiv extended version: Table 1 gives PaLM 540B 17.9% standard, 56.9% chain of thought and 58.6% with an external calculator on GSM8K; Table 2 gives the 8B, 62B and 540B pairs",
+     "url": "https://arxiv.org/pdf/2201.11903",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "NeurIPS 2022 camera-ready record for the same paper; its tables did not extract as text, so the numbers cited here come from the arXiv version",
+     "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "GSM8K accuracy, the benchmark and metric Table 1 and Table 2 report for PaLM 540B. The 58.6% cell is chain of thought with a post-hoc external calculator, not the plain chain-of-thought number, and the other four benchmarks in the same table (SVAMP, ASDiv, AQuA, MAWPS) are outside this entry.",
+    "setup": "PaLM 540B with eight chain-of-thought exemplars and greedy decoding, as stated in the abstract, Section 3 and the figure captions. The paper reports a single exemplar order for PaLM, so no seed spread is available for the 540B row. No pretraining or fine-tuning is reproduced here, and the model is not publicly released, so an outside rerun would need a different model and could not test this number directly.",
+    "author_overlap": "No outside attempt was found, so no author-overlap question arises. The two cited versions are the same paper. Follow-ups cited by the paper, such as self-consistency, share authors and are not independent attempts."
+   },
+   "last_checked": "2026-12-18",
+   "checked_by": "Claim Ledger, checked against the primary paper's tables and a search for comparable outside runs"
   }
  ],
  "collections": {

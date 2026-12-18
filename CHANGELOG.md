@@ -1,4 +1,5 @@
-# Changelog
+## 2026-12-18 (language-model Landmarks, batch 11)
+- CL-0046: chain-of-thought prompting with PaLM 540B on GSM8K (17.9% standard, 56.9% chain of thought, 39.0 points), untested. Numbers read from Table 1 and Table 2 of the arXiv extended version; the 58.6% cell is chain of thought plus an external calculator and is kept separate. Table 2 records the scale dependence (8B 4.9 to 4.1, 62B 9.6 to 29.9, 540B 17.9 to 56.9), so the entry describes differing gains across sizes rather than a threshold. No outside run on PaLM 540B exists to compare with.
 
 ## 2026-12-18 (language-model Landmarks, batch 10)
 - CL-0045: XLNet-Large SQuAD 2.0 development (87.9 exact match / 90.6 F1), untested. The authors' own released tpu_squad_large.sh is documented in their README as giving about 88.6 F1 as a median of several runs, roughly 2 points below the table. The one outside rerun found is a fork that freezes layers 1 to 11, replaces the output head and changes precision, batch size and sequence length, so it is recorded as related evidence and counts neither for nor against the reported pair. No comparable outside attempt was found.

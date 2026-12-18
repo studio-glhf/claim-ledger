@@ -19,6 +19,13 @@
    "date_modified": "2026-12-18T00:00:00Z"
   },
   {
+   "id": "CL-0046",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html",
+   "title": "[untested] Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting",
+   "content_text": "No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups rather than a comparable run on the same model, exemplars and decoder. Everything recorded here is the paper's own measurement: 17.9% standard prompting, 56.9% chain of thought, 58.6% with a post-hoc external calculator, greedy decoding, eight exemplars. The paper's Table 2 shows the same prompt helping at some sizes and not at others, with PaLM 8B at 4.9% to 4.1%, 62B at 9.6% to 29.9% and 540B at 17.9% to 56.9%, and its caption calls chain of thought an emergent ability of scale. The paper reports a single exemplar order for PaLM, with five-seed averages only for LaMDA, so the 540B row carries no seed spread of its own.",
+   "date_modified": "2026-12-18T00:00:00Z"
+  },
+  {
    "id": "CL-0043",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html",
    "title": "[replicated] ALBERT Large v2 reports 94.9% SST-2 development accuracy",

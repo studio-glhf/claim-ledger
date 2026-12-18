@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0046: Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting | Claim Ledger</title>
+<meta name="description" content="No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0046: Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting">
+<meta property="og:description" content="No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting", "description": "No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups rather than a comparable run on the same model", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0046</p>
+  <article class="card" id="CL-0046">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0046 &middot; PaLM 540B, eight chain-of-thought exemplars, greedy decoding, arithmetic word problems &middot; GSM8K math word problems (accuracy, %)</div>
+    <h1 class="claim-title">Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting</h1>
+    <p class="claim"><b>Claim:</b> Wei et al. (NeurIPS 2022, Table 1 and Table 2) report 56.9% accuracy on GSM8K for PaLM 540B with eight chain-of-thought exemplars, against 17.9% with standard few-shot prompting, a gain of 39.0 points under greedy decoding. The same table lists 58.6% separately for chain of thought plus a post-hoc external calculator, which is a different configuration. Table 2 shows the direction changing with model scale: PaLM 8B moves from 4.9% to 4.1%, 62B from 9.6% to 29.9%, and 540B from 17.9% to 56.9%. <a href="https://arxiv.org/pdf/2201.11903" rel="noopener">(Wei et al., Chain-of-Thought Prompting, Table 1 (arithmetic results) and Table 2 (scale comparison))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Scale decides whether a prompting technique helps at all: the same prompt lowers GSM8K accuracy at 8B and adds 39 points at 540B. A prompting gain belongs to a model, an exemplar set and a decoder together, and the largest model here cannot be rerun outside its owner.</p>
+    <p class="claim"><b>What independent attempts found:</b> No outside attempt at this configuration was found. PaLM 540B is not publicly available, and the searches run for this entry returned explainer write-ups rather than a comparable run on the same model, exemplars and decoder. Everything recorded here is the paper&#x27;s own measurement: 17.9% standard prompting, 56.9% chain of thought, 58.6% with a post-hoc external calculator, greedy decoding, eight exemplars. The paper&#x27;s Table 2 shows the same prompt helping at some sizes and not at others, with PaLM 8B at 4.9% to 4.1%, 62B at 9.6% to 29.9% and 540B at 17.9% to 56.9%, and its caption calls chain of thought an emergent ability of scale. The paper reports a single exemplar order for PaLM, with five-seed averages only for LaMDA, so the 540B row carries no seed spread of its own.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/pdf/2201.11903" rel="noopener">arXiv extended version: Table 1 gives PaLM 540B 17.9% standard, 56.9% chain of thought and 58.6% with an external calculator on GSM8K; Table 2 gives the 8B, 62B and 540B pairs</a></li>
+    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf" rel="noopener">NeurIPS 2022 camera-ready record for the same paper; its tables did not extract as text, so the numbers cited here come from the arXiv version</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> GSM8K accuracy, the benchmark and metric Table 1 and Table 2 report for PaLM 540B. The 58.6% cell is chain of thought with a post-hoc external calculator, not the plain chain-of-thought number, and the other four benchmarks in the same table (SVAMP, ASDiv, AQuA, MAWPS) are outside this entry.</li>
+    <li><b>Setup:</b> PaLM 540B with eight chain-of-thought exemplars and greedy decoding, as stated in the abstract, Section 3 and the figure captions. The paper reports a single exemplar order for PaLM, so no seed spread is available for the 540B row. No pretraining or fine-tuning is reproduced here, and the model is not publicly released, so an outside rerun would need a different model and could not test this number directly.</li>
+    <li><b>Author overlap:</b> No outside attempt was found, so no author-overlap question arises. The two cited versions are the same paper. Follow-ups cited by the paper, such as self-consistency, share authors and are not independent attempts.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0046](https://studio-glhf.github.io/claim-ledger/badges/CL-0046.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html)</code>
+    <p class="meta">Last checked 2026-12-18. Claim Ledger, checked against the primary paper&#x27;s tables and a search for comparable outside runs.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
