@@ -54,6 +54,7 @@
 - [CL-0042: GPT-NeoX paper reports 51.8% zero-shot HellaSwag accuracy for GPT-J 6B](https://studio-glhf.github.io/claim-ledger/claims/CL-0042.html): Not reproduced
 - [CL-0043: ALBERT Large v2 reports 94.9% SST-2 development accuracy](https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html): Replicated
 - [CL-0044: DeBERTa Large reports 91.1% accuracy on both MNLI development splits](https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html): Replicated
+- [CL-0045: XLNet-Large reports 87.9 exact match and 90.6 F1 on the SQuAD 2.0 development set](https://studio-glhf.github.io/claim-ledger/claims/CL-0045.html): Not reproduced
 
 ## Corrections
 

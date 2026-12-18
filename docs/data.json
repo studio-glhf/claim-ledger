@@ -1744,6 +1744,55 @@
    },
    "last_checked": "2026-12-18",
    "checked_by": "Claim Ledger, checked against the primary paper, the reproduction repository and its linked training log"
+  },
+  {
+   "id": "CL-0045",
+   "title": "XLNet-Large reports 87.9 exact match and 90.6 F1 on the SQuAD 2.0 development set",
+   "claim": "Yang et al. (NeurIPS 2019, Table 3, SQuAD2.0 development set, single model) report 87.9 exact match and 90.6 F1 for XLNet-Large, the 24-layer model fine-tuned on SQuAD 2.0. The same table lists the team's leaderboard test entry at 87.926 exact match and 90.689 F1; this entry tracks the development pair only. The authors' own released script for the same model documents a different expectation, an F1 around 88.6 as the median of their multiple runs.",
+   "method": "XLNet-Large (24 layers), SQuAD 2.0 fine-tuning and development evaluation with answer-threshold search",
+   "benchmark": "SQuAD 2.0 development set (exact match and F1)",
+   "source": {
+    "label": "Yang et al., XLNet, Table 3 (SQuAD, development set results, single model)",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/dc6a7e655d7e5840e66733e9ee67cc69-Paper.pdf"
+   },
+   "paper": "https://proceedings.neurips.cc/paper_files/paper/2019/file/dc6a7e655d7e5840e66733e9ee67cc69-Paper.pdf",
+   "status": "not_reproduced",
+   "collection": "landmark",
+   "landmark_note": "A reported single-model development score and the authors' own released recipe can disagree, and a hardware-constrained outside run is not a test of the paper's configuration. Read the recipe and the run's modifications before treating a shortfall as evidence about the claim.",
+   "summary": "The only outside run found is a hardware-constrained variant: a fork of the authors' repository that freezes layers 1 to 11 of the 24-layer model, replaces the output layers with a deeper head, and trains with fp16 at batch size 4 and sequence length 340 for about 85,000 steps on one 8 GB RTX 2080. It reports 86.23 development F1 and 83.41 exact match, 4.4 F1 below the paper's 90.6, and the authors link it from their own README as an alternative for constrained hardware, quoting 86.24. Because that run freezes the lower layers and changes the head, its gap does not test the paper's configuration and is not evidence that the reported pair is wrong. The closer comparator is first-party: the authors' released tpu_squad_large.sh uses sequence length 512, batch size 48 and 8,000 steps on one TPU v3-8, and their README says it should give about 88.6 F1 as a median of several runs, roughly 2 points below the table's 90.6. No independent run matching the paper's recipe was found in the sources checked, so the development pair is not reproduced outside the team, and the numbers that do exist outside it sit below the reported one under weaker setups. The test-set leaderboard entry and the SQuAD 1.1 columns are outside this entry.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "Outside constrained-hardware run in a fork of the authors' code: 86.23 development F1 and 83.41 exact match after about 85,000 steps, with layers 1 to 11 frozen, a deeper output head, fp16, batch size 4, sequence length 340 and one 8 GB RTX 2080",
+     "url": "https://github.com/renatoviolin/xlnet",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "Authors' repository README: for SQuAD2.0 with scripts/tpu_squad_large.sh the expected F1 is around 88.6, described as the median of their multiple runs, and the same section links the constrained-hardware fork at 86.24 F1",
+     "url": "https://github.com/zihangdai/xlnet",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Authors' released SQuAD2.0 TPU script: sequence length 512, train batch size 48, 8,000 training steps, 1,000 warmup steps",
+     "url": "https://raw.githubusercontent.com/zihangdai/xlnet/master/scripts/tpu_squad_large.sh",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "Yang et al., XLNet paper: Table 3 development and leaderboard rows for SQuAD2.0 and SQuAD1.1",
+     "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/dc6a7e655d7e5840e66733e9ee67cc69-Paper.pdf",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "SQuAD 2.0 development exact match and F1 for XLNet-Large, the pair Table 3 prints in its development-set single-model rows. The table's test-set leaderboard row (87.926/90.689), the SQuAD 1.1 columns and the base model are excluded. The outside run evaluates dev-v2.0 with threshold search, the same style as the authors' run_squad.py.",
+    "setup": "The paper's numbers come from the authors' TPU recipe, and their released tpu_squad_large.sh uses sequence length 512, train batch size 48, 8,000 training steps and 1,000 warmup steps on one TPU v3-8. The outside run instead freezes layers 1 to 11 of 24, replaces the output layers with a 1024-512-256-1 head, uses fp16 at batch size 4 and sequence length 340, and trains about 85,000 steps, roughly three epochs, on one 8 GB RTX 2080. That is not the paper's configuration, so the 4.4 F1 gap cannot be attributed to the claim, and no run matching the paper's recipe was found outside the team. The first-party median of about 88.6 from the same script is the closest comparator to the reported 90.6 and is itself about 2 points lower.",
+    "author_overlap": "The outside run is in a fork of the authors' XLNet repository, and the fork's contributor list still carries zihangdai and kimiyoung from the upstream code; the modifications, the training run and the reported numbers are renatoviolin's. It is outside work on modified author code rather than a clean-room reimplementation, and the authors link it in their README. The README median and the script are first-party, not independent attempts."
+   },
+   "last_checked": "2026-12-18",
+   "checked_by": "Claim Ledger, checked against the primary paper, the authors' released repository and script, and the linked outside run"
   }
  ],
  "collections": {

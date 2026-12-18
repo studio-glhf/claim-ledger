@@ -12,6 +12,13 @@
    "date_modified": "2026-12-18T00:00:00Z"
   },
   {
+   "id": "CL-0045",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0045.html",
+   "title": "[not reproduced] XLNet-Large reports 87.9 exact match and 90.6 F1 on the SQuAD 2.0 development set",
+   "content_text": "The only outside run found is a hardware-constrained variant: a fork of the authors' repository that freezes layers 1 to 11 of the 24-layer model, replaces the output layers with a deeper head, and trains with fp16 at batch size 4 and sequence length 340 for about 85,000 steps on one 8 GB RTX 2080. It reports 86.23 development F1 and 83.41 exact match, 4.4 F1 below the paper's 90.6, and the authors link it from their own README as an alternative for constrained hardware, quoting 86.24. Because that run freezes the lower layers and changes the head, its gap does not test the paper's configuration and is not evidence that the reported pair is wrong. The closer comparator is first-party: the authors' released tpu_squad_large.sh uses sequence length 512, batch size 48 and 8,000 steps on one TPU v3-8, and their README says it should give about 88.6 F1 as a median of several runs, roughly 2 points below the table's 90.6. No independent run matching the paper's recipe was found in the sources checked, so the development pair is not reproduced outside the team, and the numbers that do exist outside it sit below the reported one under weaker setups. The test-set leaderboard entry and the SQuAD 1.1 columns are outside this entry.",
+   "date_modified": "2026-12-18T00:00:00Z"
+  },
+  {
    "id": "CL-0043",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html",
    "title": "[replicated] ALBERT Large v2 reports 94.9% SST-2 development accuracy",
