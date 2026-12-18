@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "claims": [
   {
    "id": "CL-0001",
@@ -1689,6 +1689,61 @@
    },
    "last_checked": "2026-12-17",
    "checked_by": "Claim Ledger, checked against the primary release and linked follow-up sources"
+  },
+  {
+   "id": "CL-0044",
+   "title": "DeBERTa Large reports 91.1% accuracy on both MNLI development splits",
+   "claim": "He et al. (ICLR 2021, Table 1 and Table 2) report 91.1% accuracy on the matched and 91.1% on the mismatched MNLI development split for DeBERTa Large, the 24-layer v1 model pretrained on about 78 GB of text. Table 1 gives the row inside the GLUE development comparison and Table 2 repeats it in the in-domain and out-of-domain table. Both are single-model development results, not a GLUE test submission. The 48-layer 1.5B DeBERTa and the later v2 models are separate claims.",
+   "method": "DeBERTa Large (v1), MNLI fine-tuning from the released pretrained model",
+   "benchmark": "MultiNLI matched and mismatched development splits (accuracy)",
+   "source": {
+    "label": "He et al., DeBERTa, Table 1 (GLUE development) and Table 2 (MNLI in-domain and out-of-domain)",
+    "url": "https://arxiv.org/html/2006.03654"
+   },
+   "paper": "https://arxiv.org/html/2006.03654",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A released-checkpoint fine-tune can show that a reported development score is reachable on the same splits. It does not reproduce the paper's own fine-tuning configuration or say anything about pretraining, and the release card for the same checkpoint prints a slightly different matched number, so the paper row and the release row have to be read apart.",
+   "summary": "An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and fine-tunes it on MNLI. Its results table reports 91.2 matched and 91.1 mismatched against the paper's 91.1/91.1. The linked training log for that run (12,000 steps, seed 42) shows the saved best checkpoint at iteration 9,000 with matched 0.912 and mismatched 0.911, which is where the table's pair comes from; the log excerpt quoted in the README is an earlier save at iteration 2,000 (0.912/0.910), not the final numbers. The fine-tuning recipe is not the paper's: the official mnli.sh for the v1 large model uses 3 epochs at learning rate 1e-5 with sequence length 256 and classifier dropout 0.2, while the log records 2 epochs at 3e-6 with sequence length 128 and dropout 0.1. It is one run without a seed spread, and the target score was stated in the port's README as a reproduction requirement, so it is a target-known attempt. The release card for the same checkpoint prints a separate DeBERTa-Large row at 91.3 matched, 0.2 above the paper, so the port's 91.2 sits between two first-party numbers that do not agree exactly. The result supports both development scores at the released-checkpoint fine-tuning level. It does not reproduce pretraining, the paper's own fine-tuning setup, or the half-data efficiency comparison with RoBERTa.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "Paddle-DeBERTa reproduction: results table gives 91.2 matched / 91.1 mismatched for DeBERTa-large against the paper's 91.1/91.1, with a checkpoint download and a log link",
+     "url": "https://github.com/JONGWE1/Paddle-DeBERTa",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Training log for the same run, not a second attempt: 12,000 steps at batch size 64, config block for learning rate, sequence length, dropout and seed, and the best saved checkpoint at iteration 9,000 (0.912 matched / 0.911 mismatched)",
+     "url": "https://github.com/JONGWE1/Paddle-DeBERTa/blob/main/log/deberta-large.log",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Official MNLI fine-tuning script for the v1 large model: 3 epochs, learning rate 1e-5, sequence length 256, classifier dropout 0.2",
+     "url": "https://github.com/microsoft/DeBERTa/blob/master/experiments/glue/mnli.sh",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Official Hugging Face release card for deberta-large, a first-party reference with a separate DeBERTa-Large row at 91.3/91.1 and v2 rows that are different claims",
+     "url": "https://huggingface.co/microsoft/deberta-large",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "He et al., DeBERTa paper: original method, development-set evaluation and the half-data comparison with RoBERTa",
+     "url": "https://arxiv.org/html/2006.03654",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "Matched and mismatched MNLI development accuracy, the same two numbers and the same splits the paper reports in Table 1 and Table 2. The port loads GLUE dev_matched and dev_mismatched. The v2-XLarge row in the same port table (91.7/91.6) is a different model and is excluded, as is the release card's 91.3/91.1 row for the same checkpoint.",
+    "setup": "The port converts the official Hugging Face deberta-large checkpoint to Paddle and fine-tunes it. The log records 12,000 steps at train batch size 64 over 2 epochs, learning rate 3e-6, warmup 1,000 steps, sequence length 128, classifier dropout 0.1, weight decay 0.01, fp16 and seed 42 on one GPU. The official mnli.sh for the v1 large model instead uses 3 epochs at 1e-5 with sequence length 256 and dropout 0.2, so the fine-tuning recipe differs from the paper's, and no pretraining is replayed. The log also records one mixed-precision loss-scale halving late in training. The checkpoint directory in the log is named deberta-large-mnli, but the first logged steps start from a high loss, which fits a fine-tune from the pretrained model rather than from an MNLI-fine-tuned one; the name is not pinned to a weight revision.",
+    "author_overlap": "The port is a single-contributor repository (JONGWE1) submitted to a Baidu AI Studio paper reproduction exercise; no overlap found with He, Liu, Gao or Chen. The official mnli.sh and the Hugging Face release card are first-party Microsoft references, not independent attempts."
+   },
+   "last_checked": "2026-12-18",
+   "checked_by": "Claim Ledger, checked against the primary paper, the reproduction repository and its linked training log"
   }
  ],
  "collections": {

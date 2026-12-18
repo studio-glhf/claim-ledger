@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-18 (language-model Landmarks, batch 9)
+- CL-0044: DeBERTa Large MNLI development accuracy (91.1 matched / 91.1 mismatched), replicated at the released-checkpoint fine-tuning level. An independent PaddlePaddle port of the official deberta-large checkpoint reports 91.2/91.1, and its linked log shows the best saved checkpoint at iteration 9,000 (0.912/0.911) rather than the 91.2/91.0 excerpt printed in the README. The fine-tuning recipe differs from the official mnli.sh (2 epochs at 3e-6, sequence length 128, dropout 0.1 versus 3 epochs at 1e-5, 256, 0.2), one run, seed 42, target score stated in the port's README. The release card's separate 91.3/91.1 row and the v2-XLarge row are kept out of the comparison.
+
 ## 2026-12-17 (language-model Landmarks, batch 8)
 - CL-0043: ALBERT Large v2 SST-2 development accuracy, replicated at the released-model fine-tuning level (95.07% vs 94.9%); v1 and test-set scores are excluded.
 

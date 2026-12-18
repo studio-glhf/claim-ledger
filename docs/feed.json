@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0044",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html",
+   "title": "[replicated] DeBERTa Large reports 91.1% accuracy on both MNLI development splits",
+   "content_text": "An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and fine-tunes it on MNLI. Its results table reports 91.2 matched and 91.1 mismatched against the paper's 91.1/91.1. The linked training log for that run (12,000 steps, seed 42) shows the saved best checkpoint at iteration 9,000 with matched 0.912 and mismatched 0.911, which is where the table's pair comes from; the log excerpt quoted in the README is an earlier save at iteration 2,000 (0.912/0.910), not the final numbers. The fine-tuning recipe is not the paper's: the official mnli.sh for the v1 large model uses 3 epochs at learning rate 1e-5 with sequence length 256 and classifier dropout 0.2, while the log records 2 epochs at 3e-6 with sequence length 128 and dropout 0.1. It is one run without a seed spread, and the target score was stated in the port's README as a reproduction requirement, so it is a target-known attempt. The release card for the same checkpoint prints a separate DeBERTa-Large row at 91.3 matched, 0.2 above the paper, so the port's 91.2 sits between two first-party numbers that do not agree exactly. The result supports both development scores at the released-checkpoint fine-tuning level. It does not reproduce pretraining, the paper's own fine-tuning setup, or the half-data efficiency comparison with RoBERTa.",
+   "date_modified": "2026-12-18T00:00:00Z"
+  },
+  {
    "id": "CL-0043",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0043.html",
    "title": "[replicated] ALBERT Large v2 reports 94.9% SST-2 development accuracy",

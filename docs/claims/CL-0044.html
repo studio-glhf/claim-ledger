@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0044: DeBERTa Large reports 91.1% accuracy on both MNLI development splits | Claim Ledger</title>
+<meta name="description" content="An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0044: DeBERTa Large reports 91.1% accuracy on both MNLI development splits">
+<meta property="og:description" content="An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DeBERTa Large reports 91.1% accuracy on both MNLI development splits", "description": "An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and fine-tunes it on MNLI. Its results table reports ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0044</p>
+  <article class="card" id="CL-0044">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0044 &middot; DeBERTa Large (v1), MNLI fine-tuning from the released pretrained model &middot; MultiNLI matched and mismatched development splits (accuracy)</div>
+    <h1 class="claim-title">DeBERTa Large reports 91.1% accuracy on both MNLI development splits</h1>
+    <p class="claim"><b>Claim:</b> He et al. (ICLR 2021, Table 1 and Table 2) report 91.1% accuracy on the matched and 91.1% on the mismatched MNLI development split for DeBERTa Large, the 24-layer v1 model pretrained on about 78 GB of text. Table 1 gives the row inside the GLUE development comparison and Table 2 repeats it in the in-domain and out-of-domain table. Both are single-model development results, not a GLUE test submission. The 48-layer 1.5B DeBERTa and the later v2 models are separate claims. <a href="https://arxiv.org/html/2006.03654" rel="noopener">(He et al., DeBERTa, Table 1 (GLUE development) and Table 2 (MNLI in-domain and out-of-domain))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A released-checkpoint fine-tune can show that a reported development score is reachable on the same splits. It does not reproduce the paper&#x27;s own fine-tuning configuration or say anything about pretraining, and the release card for the same checkpoint prints a slightly different matched number, so the paper row and the release row have to be read apart.</p>
+    <p class="claim"><b>What independent attempts found:</b> An independent PaddlePaddle port (JONGWE1, a Baidu AI Studio paper-reproduction entry) converts the official Hugging Face deberta-large checkpoint and fine-tunes it on MNLI. Its results table reports 91.2 matched and 91.1 mismatched against the paper&#x27;s 91.1/91.1. The linked training log for that run (12,000 steps, seed 42) shows the saved best checkpoint at iteration 9,000 with matched 0.912 and mismatched 0.911, which is where the table&#x27;s pair comes from; the log excerpt quoted in the README is an earlier save at iteration 2,000 (0.912/0.910), not the final numbers. The fine-tuning recipe is not the paper&#x27;s: the official mnli.sh for the v1 large model uses 3 epochs at learning rate 1e-5 with sequence length 256 and classifier dropout 0.2, while the log records 2 epochs at 3e-6 with sequence length 128 and dropout 0.1. It is one run without a seed spread, and the target score was stated in the port&#x27;s README as a reproduction requirement, so it is a target-known attempt. The release card for the same checkpoint prints a separate DeBERTa-Large row at 91.3 matched, 0.2 above the paper, so the port&#x27;s 91.2 sits between two first-party numbers that do not agree exactly. The result supports both development scores at the released-checkpoint fine-tuning level. It does not reproduce pretraining, the paper&#x27;s own fine-tuning setup, or the half-data efficiency comparison with RoBERTa.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/JONGWE1/Paddle-DeBERTa" rel="noopener">Paddle-DeBERTa reproduction: results table gives 91.2 matched / 91.1 mismatched for DeBERTa-large against the paper&#x27;s 91.1/91.1, with a checkpoint download and a log link</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/JONGWE1/Paddle-DeBERTa/blob/main/log/deberta-large.log" rel="noopener">Training log for the same run, not a second attempt: 12,000 steps at batch size 64, config block for learning rate, sequence length, dropout and seed, and the best saved checkpoint at iteration 9,000 (0.912 matched / 0.911 mismatched)</a></li>
+    <li><a href="https://github.com/microsoft/DeBERTa/blob/master/experiments/glue/mnli.sh" rel="noopener">Official MNLI fine-tuning script for the v1 large model: 3 epochs, learning rate 1e-5, sequence length 256, classifier dropout 0.2</a></li>
+    <li><a href="https://huggingface.co/microsoft/deberta-large" rel="noopener">Official Hugging Face release card for deberta-large, a first-party reference with a separate DeBERTa-Large row at 91.3/91.1 and v2 rows that are different claims</a></li>
+    <li><a href="https://arxiv.org/html/2006.03654" rel="noopener">He et al., DeBERTa paper: original method, development-set evaluation and the half-data comparison with RoBERTa</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Matched and mismatched MNLI development accuracy, the same two numbers and the same splits the paper reports in Table 1 and Table 2. The port loads GLUE dev_matched and dev_mismatched. The v2-XLarge row in the same port table (91.7/91.6) is a different model and is excluded, as is the release card&#x27;s 91.3/91.1 row for the same checkpoint.</li>
+    <li><b>Setup:</b> The port converts the official Hugging Face deberta-large checkpoint to Paddle and fine-tunes it. The log records 12,000 steps at train batch size 64 over 2 epochs, learning rate 3e-6, warmup 1,000 steps, sequence length 128, classifier dropout 0.1, weight decay 0.01, fp16 and seed 42 on one GPU. The official mnli.sh for the v1 large model instead uses 3 epochs at 1e-5 with sequence length 256 and dropout 0.2, so the fine-tuning recipe differs from the paper&#x27;s, and no pretraining is replayed. The log also records one mixed-precision loss-scale halving late in training. The checkpoint directory in the log is named deberta-large-mnli, but the first logged steps start from a high loss, which fits a fine-tune from the pretrained model rather than from an MNLI-fine-tuned one; the name is not pinned to a weight revision.</li>
+    <li><b>Author overlap:</b> The port is a single-contributor repository (JONGWE1) submitted to a Baidu AI Studio paper reproduction exercise; no overlap found with He, Liu, Gao or Chen. The official mnli.sh and the Hugging Face release card are first-party Microsoft references, not independent attempts.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0044](https://studio-glhf.github.io/claim-ledger/badges/CL-0044.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0044.html)</code>
+    <p class="meta">Last checked 2026-12-18. Claim Ledger, checked against the primary paper, the reproduction repository and its linked training log.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
