@@ -1,3 +1,6 @@
+## 2026-12-19 (language-model Landmarks, batch 2)
+- CL-0048: Megatron-LM 8.3B zero-shot WikiText-103 test perplexity 10.81 against a previous state of the art of 15.79, untested. Table 3 also gives LAMBADA 66.51% against 63.24%. The paper calls the perplexity properly adjusted, and its validation perplexity for the same model is a separate 9.27. The 8.3B weights were never released and the public NVIDIA repository is the training framework, so there is nothing outside the original run to measure it with.
+
 ## 2026-12-19 (language-model Landmarks, batch 1)
 - CL-0047: InstructGPT 1.3B PPO-ptx preferred to 175B GPT-3 on the study's held-out API prompts, untested. Scoped to that comparison: Figure 1 reports every model against a shared 175B SFT baseline rather than a direct 1.3B-versus-175B win rate, and the 85 +/-3% and 71 +/-4% figures are for the 175B InstructGPT. The public release holds the model card, benchmark samples and labeling instructions, not the matched pair or the API evaluation set, and the one outside reproduction repository trains GPT-2 with no result for this comparison. No independent attempt found.
 

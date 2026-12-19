@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0048: Megatron-LM&#x27;s 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity | Claim Ledger</title>
+<meta name="description" content="No outside attempt was found. The weights of the 8.3B GPT-2-style model were not released, and the public NVIDIA repository is the training framework, so...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0048: Megatron-LM&#x27;s 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity">
+<meta property="og:description" content="No outside attempt was found. The weights of the 8.3B GPT-2-style model were not released, and the public NVIDIA repository is the training framework, so...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Megatron-LM's 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity", "description": "No outside attempt was found. The weights of the 8.3B GPT-2-style model were not released, and the public NVIDIA repository is the training framework, so the numbers are the paper's own measurement. T", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0048</p>
+  <article class="card" id="CL-0048">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0048 &middot; Megatron-LM 8.3B GPT-2-style model, zero-shot evaluation &middot; WikiText-103 test-set perplexity (zero-shot)</div>
+    <h1 class="claim-title">Megatron-LM&#x27;s 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity</h1>
+    <p class="claim"><b>Claim:</b> Shoeybi et al. (2019, Table 3) report 10.81 zero-shot perplexity on the WikiText-103 test set for their 8.3B-parameter GPT-2-style model, against a previous state of the art of 15.79, and 66.51% zero-shot accuracy on LAMBADA against 63.24%. The paper describes the 10.81 as a properly adjusted perplexity, and the validation perplexity it reports separately for the same model is 9.27, which is a different quantity. <a href="https://arxiv.org/pdf/1909.08053v4" rel="noopener">(Shoeybi et al., Megatron-LM, Table 3 (zero-shot results) and Section 5.2)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A perplexity number is only comparable together with the tokenizer, detokenization and adjustment that produced it: this one is described as adjusted, and the same model&#x27;s validation perplexity is a different figure. Without released weights there is nothing outside the training run to measure it with.</p>
+    <p class="claim"><b>What independent attempts found:</b> No outside attempt was found. The weights of the 8.3B GPT-2-style model were not released, and the public NVIDIA repository is the training framework, so the numbers are the paper&#x27;s own measurement. The entry records the Table 3 pair, 10.81 test perplexity against a previous state of the art of 15.79, and notes that the paper calls this a properly adjusted perplexity, with Appendix E covering the detokenization procedure, while the same model&#x27;s validation perplexity is 9.27. The LAMBADA cell in the same table is 66.51% against 63.24%. The paper reports one trained model per size, without a seed or run spread for these zero-shot figures, and the 3.9B BERT-style RACE result in the same paper is a separate claim.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/pdf/1909.08053v4" rel="noopener">arXiv v4: Table 3 gives 10.81 WikiText-103 perplexity and 66.51% LAMBADA accuracy for the 8.3B model against 15.79 and 63.24% previous state of the art; Section 5.2 calls the perplexity properly adjusted and reports 9.27 validation perplexity</a></li>
+    <li><a href="https://github.com/NVIDIA/Megatron-LM" rel="noopener">Official NVIDIA repository: the public project is the training framework and its checkpoint tooling, with no released weights for this 8.3B model</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Zero-shot WikiText-103 test-set perplexity for the 8.3B model, the row Table 3 reports. The 9.27 validation perplexity is a different quantity and is named only to keep it apart, the LAMBADA cell is context for the same table, and the BERT-style RACE result in the same paper is outside this entry.</li>
+    <li><b>Setup:</b> GPT-2-style architecture at 8.3B parameters (72 layers, hidden size 3072, 24 attention heads), trained on 512 GPUs with 8-way model parallelism for 300k iterations, then evaluated zero-shot with the detokenization procedure in Appendix E, which is what the properly adjusted label refers to. The weights are not public, so the number cannot be measured outside the original training run.</li>
+    <li><b>Author overlap:</b> No outside attempt identified. The authors are NVIDIA researchers and the public repository is NVIDIA&#x27;s own framework, so both cited sources are first-party. No third-party rerun of this perplexity was found.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0048](https://studio-glhf.github.io/claim-ledger/badges/CL-0048.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html)</code>
+    <p class="meta">Last checked 2026-12-19. Claim Ledger, checked against the primary paper and the official code release.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

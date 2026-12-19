@@ -1879,6 +1879,43 @@
    },
    "last_checked": "2026-12-19",
    "checked_by": "Claim Ledger, checked against the primary paper, the official release and a search for comparable outside runs"
+  },
+  {
+   "id": "CL-0048",
+   "title": "Megatron-LM's 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity",
+   "claim": "Shoeybi et al. (2019, Table 3) report 10.81 zero-shot perplexity on the WikiText-103 test set for their 8.3B-parameter GPT-2-style model, against a previous state of the art of 15.79, and 66.51% zero-shot accuracy on LAMBADA against 63.24%. The paper describes the 10.81 as a properly adjusted perplexity, and the validation perplexity it reports separately for the same model is 9.27, which is a different quantity.",
+   "method": "Megatron-LM 8.3B GPT-2-style model, zero-shot evaluation",
+   "benchmark": "WikiText-103 test-set perplexity (zero-shot)",
+   "source": {
+    "label": "Shoeybi et al., Megatron-LM, Table 3 (zero-shot results) and Section 5.2",
+    "url": "https://arxiv.org/pdf/1909.08053v4"
+   },
+   "paper": "https://arxiv.org/pdf/1909.08053v4",
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "A perplexity number is only comparable together with the tokenizer, detokenization and adjustment that produced it: this one is described as adjusted, and the same model's validation perplexity is a different figure. Without released weights there is nothing outside the training run to measure it with.",
+   "summary": "No outside attempt was found. The weights of the 8.3B GPT-2-style model were not released, and the public NVIDIA repository is the training framework, so the numbers are the paper's own measurement. The entry records the Table 3 pair, 10.81 test perplexity against a previous state of the art of 15.79, and notes that the paper calls this a properly adjusted perplexity, with Appendix E covering the detokenization procedure, while the same model's validation perplexity is 9.27. The LAMBADA cell in the same table is 66.51% against 63.24%. The paper reports one trained model per size, without a seed or run spread for these zero-shot figures, and the 3.9B BERT-style RACE result in the same paper is a separate claim.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "arXiv v4: Table 3 gives 10.81 WikiText-103 perplexity and 66.51% LAMBADA accuracy for the 8.3B model against 15.79 and 63.24% previous state of the art; Section 5.2 calls the perplexity properly adjusted and reports 9.27 validation perplexity",
+     "url": "https://arxiv.org/pdf/1909.08053v4",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Official NVIDIA repository: the public project is the training framework and its checkpoint tooling, with no released weights for this 8.3B model",
+     "url": "https://github.com/NVIDIA/Megatron-LM",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "Zero-shot WikiText-103 test-set perplexity for the 8.3B model, the row Table 3 reports. The 9.27 validation perplexity is a different quantity and is named only to keep it apart, the LAMBADA cell is context for the same table, and the BERT-style RACE result in the same paper is outside this entry.",
+    "setup": "GPT-2-style architecture at 8.3B parameters (72 layers, hidden size 3072, 24 attention heads), trained on 512 GPUs with 8-way model parallelism for 300k iterations, then evaluated zero-shot with the detokenization procedure in Appendix E, which is what the properly adjusted label refers to. The weights are not public, so the number cannot be measured outside the original training run.",
+    "author_overlap": "No outside attempt identified. The authors are NVIDIA researchers and the public repository is NVIDIA's own framework, so both cited sources are first-party. No third-party rerun of this perplexity was found."
+   },
+   "last_checked": "2026-12-19",
+   "checked_by": "Claim Ledger, checked against the primary paper and the official code release"
   }
  ],
  "collections": {

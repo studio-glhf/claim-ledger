@@ -57,6 +57,7 @@
 - [CL-0045: XLNet-Large reports 87.9 exact match and 90.6 F1 on the SQuAD 2.0 development set](https://studio-glhf.github.io/claim-ledger/claims/CL-0045.html): Untested
 - [CL-0046: Chain-of-thought prompting lifts PaLM 540B to 56.9% on GSM8K from 17.9% with standard prompting](https://studio-glhf.github.io/claim-ledger/claims/CL-0046.html): Untested
 - [CL-0047: InstructGPT's 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study's API prompts](https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html): Untested
+- [CL-0048: Megatron-LM's 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity](https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html): Untested
 
 ## Corrections
 
