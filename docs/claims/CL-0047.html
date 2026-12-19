@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0047: InstructGPT&#x27;s 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study&#x27;s API prompts | Claim Ledger</title>
+<meta name="description" content="No independent attempt at this comparison was found. The result is the study&#x27;s own measurement: labelers compared outputs on a held-out test set of...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0047: InstructGPT&#x27;s 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study&#x27;s API prompts">
+<meta property="og:description" content="No independent attempt at this comparison was found. The result is the study&#x27;s own measurement: labelers compared outputs on a held-out test set of...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "InstructGPT's 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study's API prompts", "description": "No independent attempt at this comparison was found. The result is the study's own measurement: labelers compared outputs on a held-out test set of prompts from API customers who were not in the train", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0047</p>
+  <article class="card" id="CL-0047">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0047 &middot; 1.3B PPO-ptx InstructGPT, human preference evaluation with a 175B SFT model as the common baseline &middot; Human preference on held-out OpenAI API prompts (win rate against a 175B SFT baseline)</div>
+    <h1 class="claim-title">InstructGPT&#x27;s 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study&#x27;s API prompts</h1>
+    <p class="claim"><b>Claim:</b> Ouyang et al. (NeurIPS 2022) report that outputs from their 1.3B PPO-ptx InstructGPT model were preferred by their labelers to outputs from 175B GPT-3, despite roughly 100x fewer parameters, on a test set of prompts from held-out API customers. Figure 1 reports every model&#x27;s preference rate against a common 175B SFT reference rather than a direct 1.3B-versus-175B win rate, and the paper&#x27;s 85 +/-3% and 71 +/-4% prose figures are for the 175B InstructGPT, not for the 1.3B model. <a href="https://arxiv.org/html/2203.02155" rel="noopener">(Ouyang et al., InstructGPT, Figure 1 and Section 3 (human preference evaluation))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A preference claim is a statement about a prompt distribution, a labeler pool and a comparison design. Here the headline comparison is read through a shared 175B SFT reference rather than a direct pairwise vote, and the prompts come from the model owner&#x27;s own API, so nothing outside that setting can check the number.</p>
+    <p class="claim"><b>What independent attempts found:</b> No independent attempt at this comparison was found. The result is the study&#x27;s own measurement: labelers compared outputs on a held-out test set of prompts from API customers who were not in the training data, with each model&#x27;s win rate computed against a 175B SFT baseline in Figure 1, and the abstract, the introduction and the Figure 1 caption all state that the 1.3B PPO-ptx outputs are preferred to the 175B GPT-3. The paper notes that its training prompts are designed for InstructGPT models and are likely to disadvantage the GPT-3 baselines, which is why it adds a second evaluation on prompts submitted to GPT-3 models. Its held-out labeler check, at 72.6 +/-1.5% agreement among training labelers and 77.3 +/-1.3% among held-out labelers, is first-party. The public release holds the model card, benchmark samples and labeling instructions, not the matched model pair or the API evaluation set, and the one outside reproduction repository found trains on GPT-2 and reports no result for this comparison. The reported figures are labeler preference rates with 95% confidence intervals, not averages over model seeds.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2203.02155" rel="noopener">arXiv HTML version: Figure 1 plots preference against the 175B SFT reference and states the 1.3B PPO-ptx result; Section 3 describes the held-out prompt set and the baseline choice; Section 3 also gives the 85 +/-3% and 71 +/-4% figures for the 175B model</a></li>
+    <li><a href="https://github.com/openai/following-instructions-human-feedback" rel="noopener">Official public release: model card, benchmark samples and labeling instructions only, no matched model pair and no API evaluation set; repository archived</a></li>
+    <li><a href="https://github.com/NJUxlj/InstructGPT-reproduce" rel="noopener">Outside reproduction repository that trains on GPT-2 as its base model, with an empty Results section and no result for the 1.3B-versus-175B comparison</a></li>
+    <li><a href="https://proceedings.neurips.cc/paper_files/paper/2022/file/b1efde53be364a73914f58805a001731-Paper-Conference.pdf" rel="noopener">NeurIPS 2022 camera-ready record for the same paper</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The 1.3B PPO-ptx versus 175B GPT-3 preference comparison on the study&#x27;s API prompt distribution. Figure 1&#x27;s plotted rates are win rates against the shared 175B SFT baseline, so the entry does not read them as a direct head-to-head number. The 85 +/-3% and 71 +/-4% figures belong to the 175B InstructGPT and are excluded, as are the public-NLP benchmark results and the TruthfulQA comparison.</li>
+    <li><b>Setup:</b> Human preference evaluation by the study&#x27;s contractor labelers on a held-out test set of prompts from API customers not represented in training, with a 175B SFT model as the common baseline, plus a second evaluation on prompts submitted to GPT-3 models. The models are GPT-3 architectures at 1.3B, 6B and 175B fine-tuned with supervised demonstrations and then PPO with a pretraining mix (PPO-ptx). Neither the weights nor the evaluation prompt set are public, so the comparison cannot be rerun outside OpenAI; what is public is the model card, benchmark samples and labeling instructions.</li>
+    <li><b>Author overlap:</b> No independent attempt identified. The paper and the public release are first-party. The outside reproduction repository uses GPT-2 and reports nothing for this comparison, so it is related evidence rather than an attempt.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0047](https://studio-glhf.github.io/claim-ledger/badges/CL-0047.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html)</code>
+    <p class="meta">Last checked 2026-12-19. Claim Ledger, checked against the primary paper, the official release and a search for comparable outside runs.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
