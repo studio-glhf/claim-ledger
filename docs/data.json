@@ -1930,8 +1930,8 @@
    "paper": "https://arxiv.org/pdf/2304.01373",
    "status": "untested",
    "collection": "landmark",
-   "landmark_note": "A checkpoint number is only comparable through the artifact and harness that produced it: the same step scored 0.328 through the released Hugging Face model and 0.121 through a converted checkpoint in an outside run, and the repository's own logs came from an unpinned harness commit. Version and conversion path are part of the claim.",
-   "summary": "No comparable outside LAMBADA rerun on the released artifact was found. The paper's 0.328 +/- 0.007 matches the repository's archived log for step143000, which records 0.3284 accuracy (stderr 0.0065) and 38.06 perplexity from an hf-causal evaluation of the Hugging Face checkpoint. An outside user in issue #118 evaluated the same step through lit-gpt with a Neox-converted checkpoint and got 0.121 accuracy and 106.66 perplexity, then confirmed that the Hugging Face model's results matched the repository's while the converted path fell behind; the maintainer closed the issue pointing to reconversion. Because that run used a different artifact path, its number is related evidence rather than a test of this claim. The repository also warns that its evaluations were run with an unpinned harness commit and may not be reproducible by the current version, so harness drift is a live risk for any rerun.",
+   "landmark_note": "A checkpoint number is only comparable through the artifact and harness that produced it: the same step scored 0.328 through the released Hugging Face model in the authors' harness, 0.121 through a converted checkpoint in an outside run, and 0.093 through hf-auto on the same Hugging Face revision with perplexity coming back NaN. Version and conversion path are part of the claim.",
+   "summary": "No comparable outside LAMBADA measurement of the released artifact was found. The paper's 0.328 +/- 0.007 matches the repository's archived log for step143000, which records 0.3284 accuracy (stderr 0.0065) and 38.06 perplexity from an hf-causal evaluation of the Hugging Face checkpoint. Two outside runs in issue #118 do not reproduce it, and neither measures the artifact cleanly. The first used lit-gpt on a Neox-converted checkpoint and got 0.121 accuracy and 106.66 perplexity; the reporter then confirmed that the Hugging Face model's results matched the repository's while the converted path fell behind, and the maintainer closed the issue pointing to reconversion. The second, in comment 1899443551, ran hf-auto directly on the Hugging Face revision and posted screenshots: 0.3384 accuracy at step100000 and 0.0928 at step143000, with perplexity reported as NaN in both, on a harness generation that labels the task version Yaml where the repository log records 0. The 0.3284 and 0.0928 figures describe the same revision, and NaN perplexity in both screenshots points at the evaluation path rather than at the model, so these numbers are recorded as related evidence rather than as a comparable measurement. The repository also warns that its own evaluations were run with an unpinned harness commit and may not be reproducible by the current version, so harness drift is a live risk for any rerun.",
    "evidence": [
     {
      "type": "paper",
@@ -1952,6 +1952,12 @@
      "role": "adjacent"
     },
     {
+     "type": "issue",
+     "label": "Comment 1899443551 in the same issue: hf-auto on the Hugging Face revision with lm-evaluation-harness, screenshots showing 0.3384 LAMBADA accuracy at step100000 and 0.0928 at step143000, perplexity NaN in both, task version labelled Yaml",
+     "url": "https://github.com/EleutherAI/pythia/issues/118#issuecomment-1899443551",
+     "role": "adjacent"
+    },
+    {
      "type": "other",
      "label": "Model card: branch step143000 corresponds exactly to the checkpoint on main, and evaluation results are published under results/json in the repository",
      "url": "https://huggingface.co/EleutherAI/pythia-160m",
@@ -1960,8 +1966,8 @@
    ],
    "checks": {
     "task_match": "Zero-shot LAMBADA (OpenAI) accuracy for Pythia-160M at the final checkpoint, the row Appendix G.1 reports and the same task and step in the archived log. Other tasks in the same table and the other model sizes are excluded.",
-    "setup": "The paper's number and the archived log agree at step143000, which the model card says is identical to the main branch. The archived log was produced with hf-causal on the Hugging Face checkpoint, with the task version field recorded as 0; the repository warns that the harness commit was a placeholder and that current versions may not reproduce the numbers. The outside run in issue #118 used lit-gpt with a Neox-converted checkpoint, a different artifact path, so its 0.121 does not measure the released model.",
-    "author_overlap": "No independent attempt on the released artifact identified. The paper and the archived log are EleutherAI's own. The reporter in issue #118 is outside the author team, but their run used a converted checkpoint, and a LAMBADA number from the Hugging Face path was never reported in the thread."
+    "setup": "The paper's number and the archived log agree at step143000, which the model card says is identical to the main branch. The archived log was produced with hf-causal on the Hugging Face checkpoint, with the task version field recorded as 0; the repository warns that the harness commit was a placeholder and that current versions may not reproduce the numbers. The first outside run in issue #118 used lit-gpt with a Neox-converted checkpoint, a different artifact path. The second used hf-auto on the Hugging Face revision but on a later harness generation that labels the task version Yaml, and returned NaN perplexity at both step100000 and step143000, so its accuracy figures cannot be read as measurements of the model.",
+    "author_overlap": "No independent attempt on the released artifact identified. The paper and the archived log are EleutherAI's own. The two outside runs in issue #118 are from reporters outside the author team: one used a converted checkpoint, the other a later harness generation whose perplexity came back NaN, so neither yields a usable independent number."
    },
    "last_checked": "2026-12-20",
    "checked_by": "Claim Ledger, checked against the primary paper, the repository's archived log and the linked outside evaluation thread"
