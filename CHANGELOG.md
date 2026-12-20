@@ -1,3 +1,6 @@
+## 2026-12-20 (language-model Landmarks, batch 1)
+- CL-0049: Pythia-160M zero-shot LAMBADA (OpenAI) 0.328 +/- 0.007 at step143000, untested. The paper's number matches the repository's archived log for the same step (0.3284 accuracy, 38.06 perplexity, hf-causal on the Hugging Face checkpoint). The outside run in issue #118 scored 0.121 through lit-gpt on a Neox-converted checkpoint; the reporter confirmed the Hugging Face model matched and the converted path fell behind, so that number is related evidence only. The repository warns its logs came from an unpinned harness commit.
+
 ## 2026-12-19 (language-model Landmarks, batch 2)
 - CL-0048: Megatron-LM 8.3B zero-shot WikiText-103 test perplexity 10.81 against a previous state of the art of 15.79, untested. Table 3 also gives LAMBADA 66.51% against 63.24%. The paper calls the perplexity properly adjusted, and its validation perplexity for the same model is a separate 9.27. The 8.3B weights were never released and the public NVIDIA repository is the training framework, so there is nothing outside the original run to measure it with.
 

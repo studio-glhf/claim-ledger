@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0049",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html",
+   "title": "[untested] Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint",
+   "content_text": "No comparable outside LAMBADA rerun on the released artifact was found. The paper's 0.328 +/- 0.007 matches the repository's archived log for step143000, which records 0.3284 accuracy (stderr 0.0065) and 38.06 perplexity from an hf-causal evaluation of the Hugging Face checkpoint. An outside user in issue #118 evaluated the same step through lit-gpt with a Neox-converted checkpoint and got 0.121 accuracy and 106.66 perplexity, then confirmed that the Hugging Face model's results matched the repository's while the converted path fell behind; the maintainer closed the issue pointing to reconversion. Because that run used a different artifact path, its number is related evidence rather than a test of this claim. The repository also warns that its evaluations were run with an unpinned harness commit and may not be reproducible by the current version, so harness drift is a live risk for any rerun.",
+   "date_modified": "2026-12-20T00:00:00Z"
+  },
+  {
    "id": "CL-0047",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0047.html",
    "title": "[untested] InstructGPT's 1.3B PPO-ptx model is preferred to 175B GPT-3 on the study's API prompts",

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0049: Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint | Claim Ledger</title>
+<meta name="description" content="No comparable outside LAMBADA rerun on the released artifact was found. The paper&#x27;s 0.328 +/- 0.007 matches the repository&#x27;s archived log for step143000,...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0049: Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint">
+<meta property="og:description" content="No comparable outside LAMBADA rerun on the released artifact was found. The paper&#x27;s 0.328 +/- 0.007 matches the repository&#x27;s archived log for step143000,...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint", "description": "No comparable outside LAMBADA rerun on the released artifact was found. The paper's 0.328 +/- 0.007 matches the repository's archived log for step143000, which records 0.3284 accuracy (stderr 0.0065) ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html", "dateModified": "2026-12-20", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0049</p>
+  <article class="card" id="CL-0049">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0049 &middot; Pythia-160M (v1), zero-shot LAMBADA (OpenAI), final checkpoint step143000 &middot; LAMBADA (OpenAI) zero-shot accuracy</div>
+    <h1 class="claim-title">Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint</h1>
+    <p class="claim"><b>Claim:</b> Biderman et al. (2023, Appendix G.1) report 0.328 +/- 0.007 zero-shot accuracy on LAMBADA (OpenAI) for Pythia-160M at the final checkpoint, step143000. The repository&#x27;s archived evaluation log for the same step records 0.3284 accuracy (stderr 0.0065) and 38.06 perplexity for an hf-causal evaluation of the Hugging Face checkpoint, and the model card states that branch step143000 is the same checkpoint as main. <a href="https://arxiv.org/pdf/2304.01373" rel="noopener">(Biderman et al., Pythia, Appendix G.1 (raw zero-shot benchmark scores))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A checkpoint number is only comparable through the artifact and harness that produced it: the same step scored 0.328 through the released Hugging Face model and 0.121 through a converted checkpoint in an outside run, and the repository&#x27;s own logs came from an unpinned harness commit. Version and conversion path are part of the claim.</p>
+    <p class="claim"><b>What independent attempts found:</b> No comparable outside LAMBADA rerun on the released artifact was found. The paper&#x27;s 0.328 +/- 0.007 matches the repository&#x27;s archived log for step143000, which records 0.3284 accuracy (stderr 0.0065) and 38.06 perplexity from an hf-causal evaluation of the Hugging Face checkpoint. An outside user in issue #118 evaluated the same step through lit-gpt with a Neox-converted checkpoint and got 0.121 accuracy and 106.66 perplexity, then confirmed that the Hugging Face model&#x27;s results matched the repository&#x27;s while the converted path fell behind; the maintainer closed the issue pointing to reconversion. Because that run used a different artifact path, its number is related evidence rather than a test of this claim. The repository also warns that its evaluations were run with an unpinned harness commit and may not be reproducible by the current version, so harness drift is a live risk for any rerun.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/pdf/2304.01373" rel="noopener">arXiv version, Appendix G.1: Pythia-160M Lambada (OpenAI) 0.328 +/- 0.007</a></li>
+    <li><a href="https://github.com/EleutherAI/pythia/blob/main/evals/pythia-v1/pythia-160m/zero-shot/160m_step143000.json" rel="noopener">Archived evaluation log for step143000: lambada_openai accuracy 0.3284 (stderr 0.0065), perplexity 38.06, hf-causal, task version recorded as 0</a></li>
+    <li><a href="https://github.com/EleutherAI/pythia/issues/118" rel="noopener">Issue #118: outside run through lit-gpt on a Neox-converted checkpoint, 0.121 LAMBADA accuracy and 106.66 perplexity at the same step; the reporter later confirmed the Hugging Face model matched and the converted path fell behind, and the maintainer closed on reconversion advice</a></li>
+    <li><a href="https://huggingface.co/EleutherAI/pythia-160m" rel="noopener">Model card: branch step143000 corresponds exactly to the checkpoint on main, and evaluation results are published under results/json in the repository</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> Zero-shot LAMBADA (OpenAI) accuracy for Pythia-160M at the final checkpoint, the row Appendix G.1 reports and the same task and step in the archived log. Other tasks in the same table and the other model sizes are excluded.</li>
+    <li><b>Setup:</b> The paper&#x27;s number and the archived log agree at step143000, which the model card says is identical to the main branch. The archived log was produced with hf-causal on the Hugging Face checkpoint, with the task version field recorded as 0; the repository warns that the harness commit was a placeholder and that current versions may not reproduce the numbers. The outside run in issue #118 used lit-gpt with a Neox-converted checkpoint, a different artifact path, so its 0.121 does not measure the released model.</li>
+    <li><b>Author overlap:</b> No independent attempt on the released artifact identified. The paper and the archived log are EleutherAI&#x27;s own. The reporter in issue #118 is outside the author team, but their run used a converted checkpoint, and a LAMBADA number from the Hugging Face path was never reported in the thread.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0049](https://studio-glhf.github.io/claim-ledger/badges/CL-0049.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html)</code>
+    <p class="meta">Last checked 2026-12-20. Claim Ledger, checked against the primary paper, the repository&#x27;s archived log and the linked outside evaluation thread.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
