@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "claims": [
   {
    "id": "CL-0001",
@@ -1971,6 +1971,55 @@
    },
    "last_checked": "2026-12-20",
    "checked_by": "Claim Ledger, checked against the primary paper, the repository's archived log and the linked outside evaluation thread"
+  },
+  {
+   "id": "CL-0050",
+   "title": "RoboFlamingo reaches 2.48 average chain length on CALVIN ABC to D with language-annotated training",
+   "claim": "Li et al. (2023, Table 1) report 0.824, 0.619, 0.466, 0.331 and 0.235 success rates for one to five consecutive instructions on CALVIN ABC to D, an average successful sequence length of 2.48, for RoboFlamingo trained on language-annotated ABC data. The paper's other rows, ABCD to D at 4.09 and the D (Enriched) rows, are separate settings and are not part of this entry.",
+   "method": "RoboFlamingo (MPT-Dolly 3B), CALVIN ABC to D, language-annotated training, released checkpoint",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)",
+   "source": {
+    "label": "Li et al., RoboFlamingo, Table 1 (CALVIN ABC to D, language-annotated training)",
+    "url": "https://arxiv.org/html/2311.01378"
+   },
+   "paper": "https://arxiv.org/html/2311.01378",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A chain-length average hides the per-step rates, and a released checkpoint can be re-evaluated without retraining. Check which split the checkpoint belongs to first: this repository also publishes an ABCD to D model whose paper score is 4.09.",
+   "summary": "An outside reporter re-evaluated the published ABC_D MPT-Dolly 3B checkpoint on CALVIN ABC to D and posted the evaluation log: average successful sequence length 2.538 with rates of 83.4%, 64.2%, 48.9%, 34.1% and 23.2% for one to five instructions, against the paper's 2.48 and 82.4%, 61.9%, 46.6%, 33.1% and 23.5%. Four of the five rates are higher by 1.0 to 2.3 points, the fifth is 0.3 lower, and the average is 0.06 higher. The issue asks whether the gap is normal and receives one reply, from a repository collaborator, that evaluation results can differ between devices because of randomness; that is an explanation offered in conversation rather than a measured cause. The issue pins neither the evaluator revision, the command, the seeds nor the hardware, and reports a single run. This supports the reported ABC to D profile at the released-checkpoint evaluation level; it does not reproduce training, and the ABCD to D model in the same release, whose paper score is 4.09, is a different split.",
+   "evidence": [
+    {
+     "type": "issue",
+     "label": "Issue #42 by an outside reporter: re-evaluation of the published ABC_D MPT-Dolly 3B checkpoint gives 2.538 average successful sequence length and 83.4/64.2/48.9/34.1/23.2 per-instruction rates",
+     "url": "https://github.com/RoboFlamingo/RoboFlamingo/issues/42",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "issue",
+     "label": "Evaluation-log screenshot in the same issue: average successful sequence length 2.538 and the five per-instruction rates, with the per-task success rates below",
+     "url": "https://github.com/RoboFlamingo/RoboFlamingo/assets/58834906/61c1f3ce-09e4-468e-b927-30cf6c1c193a",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Released checkpoints under ABC_D, including the mpt_dolly_3b_4 file the issue evaluated, confirming the artifact is the ABC to D model rather than the ABCD to D default",
+     "url": "https://huggingface.co/robovlms/RoboFlamingo/tree/main/ABC_D",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "RoboFlamingo paper, Table 1: ABC (Lang) to D row and the ABCD and enriched-D rows it is kept apart from",
+     "url": "https://arxiv.org/html/2311.01378",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D, success rate per consecutive-instruction count and the average successful sequence length, the same row the paper prints in Table 1. The ABCD to D row at 4.09 and the D (Enriched) rows are excluded, and the repository's default model-card checkpoint is an ABCD to D model rather than the artifact evaluated here.",
+    "setup": "Evaluation of the published ABC_D MPT-Dolly 3B checkpoint (checkpoint_gripper_post_hist_1_aug_10_4_traj_cons_ws_12_mpt_dolly_3b_4.pth) with the repository's CALVIN evaluator. The issue posts the log for epoch 0 and does not pin the evaluator revision, the command, the seeds or the hardware. No retraining is claimed.",
+    "author_overlap": "The reporter is outside the project: the issue is filed from an account with no collaborator association. The only reply comes from a repository collaborator, who offers device randomness as an explanation without measuring it, so it is context rather than evidence for the claim. No overlap found between the reporter and the paper's authors."
+   },
+   "last_checked": "2026-12-21",
+   "checked_by": "Claim Ledger, checked against the primary paper, the linked issue and its log screenshot, and the released checkpoint inventory"
   }
  ],
  "collections": {

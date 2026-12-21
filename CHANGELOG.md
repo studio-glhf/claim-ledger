@@ -1,3 +1,6 @@
+## 2026-12-21 (robot-learning Landmarks, batch 1)
+- CL-0050: RoboFlamingo on CALVIN ABC to D (language-annotated), 2.48 average chain length and 82.4/61.9/46.6/33.1/23.5 per-instruction rates, replicated at the released-checkpoint evaluation level. An outside reporter re-ran the published ABC_D MPT-Dolly 3B checkpoint and logged 2.538 average chain and 83.4/64.2/48.9/34.1/23.2, one run with no pinned evaluator revision; the collaborator reply about device randomness is context, not a measured cause. The ABCD to D model (paper score 4.09) is a different split and is kept out.
+
 ## 2026-12-20 (language-model Landmarks, batch 1)
 - CL-0049: Pythia-160M zero-shot LAMBADA (OpenAI) 0.328 +/- 0.007 at step143000, untested. The paper's number matches the repository's archived log for the same step (0.3284 accuracy, 38.06 perplexity, hf-causal on the Hugging Face checkpoint). Two outside runs in issue #118 fail to measure the artifact cleanly: lit-gpt on a Neox-converted checkpoint gives 0.121, and a later hf-auto run on the Hugging Face revision gives 0.0928 at step143000 with perplexity NaN (screenshot, comment 1899443551, task version Yaml against the log's 0). Both are recorded as related evidence. The repository warns its logs came from an unpinned harness commit. Entry updated the same day to add the second outside run.
 
