@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "claims": [
   {
    "id": "CL-0001",
@@ -2075,6 +2075,49 @@
    },
    "last_checked": "2026-12-22",
    "checked_by": "Claim Ledger, checked against the primary paper, the reproduction thread and a separate released-checkpoint benchmark"
+  },
+  {
+   "id": "CL-0052",
+   "title": "3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard",
+   "claim": "The CALVIN leaderboard lists 3D Diffuser Actor at 92.2%, 78.7%, 63.9%, 51.2% and 41.2% success for one to five instructions on ABC to D, an average of 3.27 over the leaderboard's 1,000 chains. The published figure carries a 1,200-step budget per instruction, as the annotation in CALVIN-MAX's Table S6 records it.",
+   "method": "3D Diffuser Actor (RGB-D plus gripper input), CALVIN ABC to D, leaderboard evaluation",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count over 1,000 chains)",
+   "source": {
+    "label": "CALVIN benchmark leaderboard, ABC to D, 1,000 chains",
+    "url": "https://calvin.cs.uni-freiburg.de/"
+   },
+   "paper": null,
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "A chain-length average is a function of the step budget and the chain subset as much as of the policy. Two outside numbers for this model differ because they change the cap and the number of chains at the same time, and neither is a like-for-like check of the leaderboard figure.",
+   "summary": "No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928 average over the 1,000 clean chains under CALVIN's 360-step limit, and 3.62 on only the first 100 chains at the policy's native 1,200 steps, with a standard error around 0.15 and the paper stating that this check covers 100 chains. Neither is a 1,000-chain run at 1,200 steps, so 1.928 is not a failure to reproduce and 3.62 is not a reproduction, and because the paper reports no 100-chain result at 360 steps the step-budget effect cannot be separated from the chain-subset effect here. The adapter CALVIN-MAX used targets the older history-based diffuser_actor_calvin.pth with three history observations and per-query seeding that it documents as a deliberate difference from the reference. The leaderboard submission itself does not state which checkpoint file it used, so the artifact behind 3.27 is not pinned.",
+   "evidence": [
+    {
+     "type": "other",
+     "label": "CALVIN leaderboard, ABC to D over 1,000 chains: 92.2/78.7/63.9/51.2/41.2 and average 3.27 for 3D Diffuser Actor",
+     "url": "https://calvin.cs.uni-freiburg.de/",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "CALVIN-MAX Table S6 annotates the published 3.27 as a 1,200-step result and measures 1.928 at CALVIN's 360-step limit; Appendix D.2 reports 3.62 on the first 100 chains at 1,200 steps with a standard error around 0.15 and says that check covers 100 chains",
+     "url": "https://arxiv.org/html/2611.31868",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "CALVIN-MAX adapter for 3D Diffuser Actor: runs the older history-based diffuser_actor_calvin.pth with three history observations, and seeds torch from the query noise key, documented as a deliberate difference from the reference implementation",
+     "url": "https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/dda_server.py",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D average chain length, the leaderboard's 1,000-chain measure. Both outside numbers are on the same split but under different step budgets and chain counts, so neither is treated as the same measurement, and the 3.62 subset result is not subtracted from the 1.928 full-chain result.",
+    "setup": "Leaderboard entry at a 1,200-step budget per instruction, per CALVIN-MAX's Table S6 annotation. CALVIN-MAX runs every policy at CALVIN's 360-step limit for its 1,000-chain comparison, and separately at 1,200 steps on the first 100 chains. Its adapter uses the history-based checkpoint with three history observations and query-level seeding; the leaderboard does not state which checkpoint file its submission used.",
+    "author_overlap": "The leaderboard entry is the model authors' own submission, so it is not independent evidence about the claim. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji with no overlap against the 3D Diffuser Actor authors, but its two numbers are not comparable measurements of this claim."
+   },
+   "last_checked": "2026-12-23",
+   "checked_by": "Claim Ledger, checked against the leaderboard, the CALVIN-MAX appendix tables and its adapter script"
   }
  ],
  "collections": {

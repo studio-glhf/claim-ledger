@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0052: 3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard | Claim Ledger</title>
+<meta name="description" content="No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0052: 3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard">
+<meta property="og:description" content="No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard", "description": "No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928 average over the 1,000 clean chains under CALVIN", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0052</p>
+  <article class="card" id="CL-0052">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0052 &middot; 3D Diffuser Actor (RGB-D plus gripper input), CALVIN ABC to D, leaderboard evaluation &middot; CALVIN ABC to D (success rate by consecutive-instruction count over 1,000 chains)</div>
+    <h1 class="claim-title">3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard</h1>
+    <p class="claim"><b>Claim:</b> The CALVIN leaderboard lists 3D Diffuser Actor at 92.2%, 78.7%, 63.9%, 51.2% and 41.2% success for one to five instructions on ABC to D, an average of 3.27 over the leaderboard&#x27;s 1,000 chains. The published figure carries a 1,200-step budget per instruction, as the annotation in CALVIN-MAX&#x27;s Table S6 records it. <a href="https://calvin.cs.uni-freiburg.de/" rel="noopener">(CALVIN benchmark leaderboard, ABC to D, 1,000 chains)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A chain-length average is a function of the step budget and the chain subset as much as of the policy. Two outside numbers for this model differ because they change the cap and the number of chains at the same time, and neither is a like-for-like check of the leaderboard figure.</p>
+    <p class="claim"><b>What independent attempts found:</b> No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928 average over the 1,000 clean chains under CALVIN&#x27;s 360-step limit, and 3.62 on only the first 100 chains at the policy&#x27;s native 1,200 steps, with a standard error around 0.15 and the paper stating that this check covers 100 chains. Neither is a 1,000-chain run at 1,200 steps, so 1.928 is not a failure to reproduce and 3.62 is not a reproduction, and because the paper reports no 100-chain result at 360 steps the step-budget effect cannot be separated from the chain-subset effect here. The adapter CALVIN-MAX used targets the older history-based diffuser_actor_calvin.pth with three history observations and per-query seeding that it documents as a deliberate difference from the reference. The leaderboard submission itself does not state which checkpoint file it used, so the artifact behind 3.27 is not pinned.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://calvin.cs.uni-freiburg.de/" rel="noopener">CALVIN leaderboard, ABC to D over 1,000 chains: 92.2/78.7/63.9/51.2/41.2 and average 3.27 for 3D Diffuser Actor</a></li>
+    <li><a href="https://arxiv.org/html/2611.31868" rel="noopener">CALVIN-MAX Table S6 annotates the published 3.27 as a 1,200-step result and measures 1.928 at CALVIN&#x27;s 360-step limit; Appendix D.2 reports 3.62 on the first 100 chains at 1,200 steps with a standard error around 0.15 and says that check covers 100 chains</a></li>
+    <li><a href="https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/dda_server.py" rel="noopener">CALVIN-MAX adapter for 3D Diffuser Actor: runs the older history-based diffuser_actor_calvin.pth with three history observations, and seeds torch from the query noise key, documented as a deliberate difference from the reference implementation</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> CALVIN ABC to D average chain length, the leaderboard&#x27;s 1,000-chain measure. Both outside numbers are on the same split but under different step budgets and chain counts, so neither is treated as the same measurement, and the 3.62 subset result is not subtracted from the 1.928 full-chain result.</li>
+    <li><b>Setup:</b> Leaderboard entry at a 1,200-step budget per instruction, per CALVIN-MAX&#x27;s Table S6 annotation. CALVIN-MAX runs every policy at CALVIN&#x27;s 360-step limit for its 1,000-chain comparison, and separately at 1,200 steps on the first 100 chains. Its adapter uses the history-based checkpoint with three history observations and query-level seeding; the leaderboard does not state which checkpoint file its submission used.</li>
+    <li><b>Author overlap:</b> The leaderboard entry is the model authors&#x27; own submission, so it is not independent evidence about the claim. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji with no overlap against the 3D Diffuser Actor authors, but its two numbers are not comparable measurements of this claim.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0052](https://studio-glhf.github.io/claim-ledger/badges/CL-0052.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html)</code>
+    <p class="meta">Last checked 2026-12-23. Claim Ledger, checked against the leaderboard, the CALVIN-MAX appendix tables and its adapter script.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
