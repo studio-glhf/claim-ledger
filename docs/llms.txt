@@ -60,6 +60,7 @@
 - [CL-0048: Megatron-LM's 8.3B model reports 10.81 zero-shot WikiText-103 test perplexity](https://studio-glhf.github.io/claim-ledger/claims/CL-0048.html): Untested
 - [CL-0049: Pythia-160M reports 0.328 zero-shot LAMBADA (OpenAI) accuracy at its final checkpoint](https://studio-glhf.github.io/claim-ledger/claims/CL-0049.html): Untested
 - [CL-0050: RoboFlamingo reaches 2.48 average chain length on CALVIN ABC to D with language-annotated training](https://studio-glhf.github.io/claim-ledger/claims/CL-0050.html): Replicated
+- [CL-0051: GR-1 reaches 3.06 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0051.html): Replicated
 
 ## Corrections
 

@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0051",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0051.html",
+   "title": "[replicated] GR-1 reaches 3.06 average chain length on CALVIN ABC to D",
+   "content_text": "Two outside evaluations of the released GR-1 ABC to D checkpoint land close to the reported 3.06 average chain. A reproduction thread on the repository posts 3.256 average with rates of 88.0%, 75.2%, 63.9%, 54.5% and 44.0%, and the same thread reports switching to a calvin_env revision that fixes the turn_off_led bug; the reporter asks whether that fix explains the higher numbers, but no paired run with and without the fix is posted, so the link is a guess rather than a measured cause. A separate benchmark paper evaluating ten released CALVIN checkpoints with their reference inference code and CALVIN's 360-step limit reports 3.20 for GR-1 in its unchanged setting. Both outside numbers sit 0.14 to 0.20 above the paper, within a step or so of the reported profile, and the per-instruction rates in the issue are higher by 0.6 to 4.3 points. Single runs, no seed spread, and no retraining is claimed. The ABCD to D split, where the paper reports 4.21 and the issue reports 4.302, is a different claim and is excluded.",
+   "date_modified": "2026-12-22T00:00:00Z"
+  },
+  {
    "id": "CL-0050",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0050.html",
    "title": "[replicated] RoboFlamingo reaches 2.48 average chain length on CALVIN ABC to D with language-annotated training",
