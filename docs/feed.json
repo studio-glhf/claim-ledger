@@ -12,6 +12,13 @@
    "date_modified": "2026-12-23T00:00:00Z"
   },
   {
+   "id": "CL-0053",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html",
+   "title": "[untested] Seer-Large reports 4.30 average chain length on CALVIN ABC to D",
+   "content_text": "The official side is grounded: the repository states 4.30 for Seer-Large on CALVIN ABC-D, and the evaluation log it links reports 4.299 with rates of 95.9%, 91.3%, 86.4%, 80.8% and 75.5% after loading the fine-tuned policy file 12.pth, with the ViT backbone loaded separately from mae_pretrain_vit_base.pth. The outside side is not: the CALVIN-MAX benchmark measures 4.274 for Seer-Large over 1,000 chains at 360 steps, seed 0, H=Q=1, with rates of 96.1%, 91.7%, 86.4%, 79.9% and 73.3%, but its run summary carries no checkpoint field, its adapter takes the checkpoint path as a caller argument, and its per-chain records are marked cached, which records how the summary was read rather than how the outcomes were first generated. So the outside number agrees closely with the official one without establishing that it came from the same file, and the entry stays untested. The paper's 4.28 is an average over the top three checkpoints and is kept out of the comparison.",
+   "date_modified": "2026-12-23T00:00:00Z"
+  },
+  {
    "id": "CL-0051",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0051.html",
    "title": "[replicated] GR-1 reaches 3.06 average chain length on CALVIN ABC to D",

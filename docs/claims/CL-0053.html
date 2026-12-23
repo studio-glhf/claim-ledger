@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0053: Seer-Large reports 4.30 average chain length on CALVIN ABC to D | Claim Ledger</title>
+<meta name="description" content="The official side is grounded: the repository states 4.30 for Seer-Large on CALVIN ABC-D, and the evaluation log it links reports 4.299 with rates of...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0053: Seer-Large reports 4.30 average chain length on CALVIN ABC to D">
+<meta property="og:description" content="The official side is grounded: the repository states 4.30 for Seer-Large on CALVIN ABC-D, and the evaluation log it links reports 4.299 with rates of...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Seer-Large reports 4.30 average chain length on CALVIN ABC to D", "description": "The official side is grounded: the repository states 4.30 for Seer-Large on CALVIN ABC-D, and the evaluation log it links reports 4.299 with rates of 95.9%, 91.3%, 86.4%, 80.8% and 75.5% after loading", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0053</p>
+  <article class="card" id="CL-0053">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0053 &middot; Seer-Large, CALVIN ABC to D, released fine-tuned checkpoint evaluation &middot; CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)</div>
+    <h1 class="claim-title">Seer-Large reports 4.30 average chain length on CALVIN ABC to D</h1>
+    <p class="claim"><b>Claim:</b> The Seer repository lists Seer-Large at 4.30 average length on CALVIN ABC-D beside its released checkpoint, and the official evaluation log linked from that release loads the fine-tuned policy file 12.pth and reports 4.299 with per-instruction success rates of 95.9%, 91.3%, 86.4%, 80.8% and 75.5%. The paper&#x27;s Table 2 figure of 4.28 is an average over the top three checkpoints and is a separate claim, as is the 3.98 for the smaller Seer model. <a href="https://github.com/OpenRobotLab/Seer" rel="noopener">(OpenRobotLab/Seer repository, CALVIN ABC-D checkpoint table (Seer-Large 4.30))</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> An official log can ground a repository&#x27;s headline number down to the file it loaded, while an outside benchmark that matches it can still leave the artifact unpinned. A score without a checkpoint identifier is not yet a reproduction of a specific released model.</p>
+    <p class="claim"><b>What independent attempts found:</b> The official side is grounded: the repository states 4.30 for Seer-Large on CALVIN ABC-D, and the evaluation log it links reports 4.299 with rates of 95.9%, 91.3%, 86.4%, 80.8% and 75.5% after loading the fine-tuned policy file 12.pth, with the ViT backbone loaded separately from mae_pretrain_vit_base.pth. The outside side is not: the CALVIN-MAX benchmark measures 4.274 for Seer-Large over 1,000 chains at 360 steps, seed 0, H=Q=1, with rates of 96.1%, 91.7%, 86.4%, 79.9% and 73.3%, but its run summary carries no checkpoint field, its adapter takes the checkpoint path as a caller argument, and its per-chain records are marked cached, which records how the summary was read rather than how the outcomes were first generated. So the outside number agrees closely with the official one without establishing that it came from the same file, and the entry stays untested. The paper&#x27;s 4.28 is an average over the top three checkpoints and is kept out of the comparison.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/OpenRobotLab/Seer" rel="noopener">Seer repository: CALVIN ABC-D checkpoint table lists Seer-Large at 4.30 beside the released checkpoint download</a></li>
+    <li><a href="https://drive.google.com/uc?export=download&amp;id=1hs-NsQkyRyFlJrU49AKrjluszs9plJLH" rel="noopener">Official evaluation log from the release: loads ABC_D/...-NEW-FT-ep4-lr1e-3/12.pth and reports 4.299 with 95.9/91.3/86.4/80.8/75.5</a></li>
+    <li><a href="https://arxiv.org/html/2611.31868" rel="noopener">CALVIN-MAX Table S6: Seer-Large published 4.30, measured 4.274 over 1,000 chains at 360 steps; the run summary gives seed 0, H=Q=1 and rates 96.1/91.7/86.4/79.9/73.3 with no checkpoint field</a></li>
+    <li><a href="https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/seer_abc/summary.json" rel="noopener">Raw run summary for the outside evaluation: args chains eval_1000.json, n 1000, adapter history, H 1, Q 1, seed 0, avg_len 4.274, errors 0, per-chain records marked cached</a></li>
+    <li><a href="https://arxiv.org/html/2412.15109" rel="noopener">Seer paper, Table 2: Seer-Large 4.28 as an average over the top three checkpoints, a separate claim from the released-checkpoint figure</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> CALVIN ABC to D average chain length and the five per-instruction rates, at the released-checkpoint level. The paper&#x27;s 4.28 top-three-checkpoint average and the 3.98 smaller Seer result are different claims and are excluded.</li>
+    <li><b>Setup:</b> The official log loads the fine-tuned policy file 12.pth from the ABC_D fine-tune directory and the ViT backbone mae_pretrain_vit_base.pth separately, and reports 4.299 on CALVIN&#x27;s chains. The outside benchmark runs 1,000 chains at 360 steps with seed 0, H=Q=1 and its history adapter, and its summary does not name the checkpoint it served, so the file behind 4.274 is unverified even though the number is close.</li>
+    <li><b>Author overlap:</b> The repository figure and the evaluation log are the Seer authors&#x27; own, so neither is independent. CALVIN-MAX is the single-author paper by Sajjad Pakdamansavoji, with no overlap against the OpenRobotLab authors, but its artifact is unpinned, which is why the entry is untested rather than replicated.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0053](https://studio-glhf.github.io/claim-ledger/badges/CL-0053.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html)</code>
+    <p class="meta">Last checked 2026-12-23. Claim Ledger, checked against the repository, the official evaluation log, the CALVIN-MAX table and the raw outside run summary.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
