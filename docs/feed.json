@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0054",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0054.html",
+   "title": "[replicated] FLOWER with pretraining reports 4.53 average chain length on CALVIN ABC to D",
+   "content_text": "An outside benchmark re-evaluated the released checkpoint and lands on the same number. CALVIN-MAX reports 4.531 over 1,000 clean chains at 360 steps, seed 0 and H=Q=10, with per-instruction rates of 99.5%, 96.7%, 92.3%, 85.7% and 78.9%, against the project page's 4.53 +/- 0.04 and 99.4%, 95.8%, 90.7%, 84.9% and 77.8%. The mean is 0.001 higher outside and the rates run 0.1 to 1.6 points higher. The artifact is pinned: the outside setup downloads mbreuss/flower_calvin_abc and its adapter loads that model.safetensors, and the model's metadata records mbreuss/flower_vla_pret as its fine-tuning base, which matches the pretrained variant the 4.53 row describes. One deliberate protocol difference is recorded: the adapter draws noise from a generator seeded by the query key instead of the reference's global RNG. What this does not check is the authors' +/- 0.04 spread across runs, pretraining, or the fine-tuning recipe; it is a single outside evaluation of one released artifact.",
+   "date_modified": "2026-12-24T00:00:00Z"
+  },
+  {
    "id": "CL-0052",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html",
    "title": "[untested] 3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard",

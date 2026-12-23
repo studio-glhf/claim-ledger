@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "claims": [
   {
    "id": "CL-0001",
@@ -2185,6 +2185,61 @@
    },
    "last_checked": "2026-12-23",
    "checked_by": "Claim Ledger, checked against the repository, the official evaluation log, the CALVIN-MAX table and the raw outside run summary"
+  },
+  {
+   "id": "CL-0054",
+   "title": "FLOWER with pretraining reports 4.53 average chain length on CALVIN ABC to D",
+   "claim": "The FLOWER project page reports 99.4%, 95.8%, 90.7%, 84.9% and 77.8% success for one to five instructions on CALVIN ABC and an average chain length of 4.53 +/- 0.04 for FLOWER with pretraining. Its separate row without pretraining, 4.54 +/- 0.02, and its ABCD to D results are different claims and are not part of this entry.",
+   "method": "FLOWER (950M) with pretraining, CALVIN ABC to D, released checkpoint evaluation",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)",
+   "source": {
+    "label": "FLOWER project page, CALVIN table, FLOWER w/ PrT row",
+    "url": "https://intuitive-robots.github.io/flower_vla/"
+   },
+   "paper": null,
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A released checkpoint can be re-evaluated outside its own project on the same chains and a matched protocol: here the outside mean lands 0.001 above the authors' 4.53. What such a check does not reproduce is the reported run-to-run spread or the training behind it.",
+   "summary": "An outside benchmark re-evaluated the released checkpoint and lands on the same number. CALVIN-MAX reports 4.531 over 1,000 clean chains at 360 steps, seed 0 and H=Q=10, with per-instruction rates of 99.5%, 96.7%, 92.3%, 85.7% and 78.9%, against the project page's 4.53 +/- 0.04 and 99.4%, 95.8%, 90.7%, 84.9% and 77.8%. The mean is 0.001 higher outside and the rates run 0.1 to 1.6 points higher. The artifact is pinned: the outside setup downloads mbreuss/flower_calvin_abc and its adapter loads that model.safetensors, and the model's metadata records mbreuss/flower_vla_pret as its fine-tuning base, which matches the pretrained variant the 4.53 row describes. One deliberate protocol difference is recorded: the adapter draws noise from a generator seeded by the query key instead of the reference's global RNG. What this does not check is the authors' +/- 0.04 spread across runs, pretraining, or the fine-tuning recipe; it is a single outside evaluation of one released artifact.",
+   "evidence": [
+    {
+     "type": "other",
+     "label": "FLOWER project page, CALVIN ABC row with pretraining: 99.4/95.8/90.7/84.9/77.8 and 4.53 +/- 0.04",
+     "url": "https://intuitive-robots.github.io/flower_vla/",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "CALVIN-MAX Table S6 and its run summary: 4.531 over 1,000 clean chains at 360 steps, seed 0, H=Q=10, rates 99.5/96.7/92.3/85.7/78.9",
+     "url": "https://arxiv.org/html/2611.31868",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "Outside setup script downloads mbreuss/flower_calvin_abc into the evaluation workspace",
+     "url": "https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/colab/setup_flower.sh",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Outside adapter loads that model.safetensors on port 6100 and records one deliberate difference, noise seeded by the query key rather than the reference's global RNG",
+     "url": "https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/flower_server.py",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Released model metadata for mbreuss/flower_calvin_abc: base model mbreuss/flower_vla_pret as a fine-tune, matching the pretrained variant the 4.53 row describes",
+     "url": "https://huggingface.co/api/models/mbreuss/flower_calvin_abc",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D average chain length and the five per-instruction rates for FLOWER with pretraining, the row the project page prints. The page's non-pretraining row at 4.54 +/- 0.02 and its ABCD to D rows are different claims and are excluded.",
+    "setup": "The outside run evaluates the released mbreuss/flower_calvin_abc weights over 1,000 chains at 360 steps with seed 0 and H=Q=10, and its adapter documents one deliberate difference from the reference, noise drawn from a query-keyed generator instead of the global RNG. The authors' +/- 0.04 spread is not reproduced by a single outside run, and no training is replayed.",
+    "author_overlap": "The released checkpoint and project page are from the FLOWER authors (mbreuss, the intuitive-robots group), so the 4.53 figure is their own. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, with no name overlap against the FLOWER authors, and its run is the only independent attempt here."
+   },
+   "last_checked": "2026-12-24",
+   "checked_by": "Claim Ledger, checked against the project page, the CALVIN-MAX table and run summary, its setup and adapter scripts, and the released model metadata"
   }
  ],
  "collections": {

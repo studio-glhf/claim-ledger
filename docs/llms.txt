@@ -63,6 +63,7 @@
 - [CL-0051: GR-1 reaches 3.06 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0051.html): Replicated
 - [CL-0052: 3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard](https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html): Untested
 - [CL-0053: Seer-Large reports 4.30 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0053.html): Untested
+- [CL-0054: FLOWER with pretraining reports 4.53 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0054.html): Replicated
 
 ## Corrections
 
