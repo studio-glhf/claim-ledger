@@ -2089,8 +2089,8 @@
    "paper": null,
    "status": "untested",
    "collection": "landmark",
-   "landmark_note": "Two outside runs for this model use different step limits and chain sets, so the two figures cannot isolate the effect of either, and neither is a like-for-like check of the leaderboard number. A chain-length average has to be read together with the cap and the chain set that produced it.",
-   "summary": "No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928 average over the 1,000 clean chains under CALVIN's 360-step limit, and 3.62 on only the first 100 chains at the policy's native 1,200 steps, with a standard error around 0.15 and the paper stating that this check covers 100 chains. Neither is a 1,000-chain run at 1,200 steps, so 1.928 is not a failure to reproduce and 3.62 is not a reproduction, and the paper reports no 100-chain result at 360 steps, so neither figure isolates the effect of the cap or of the chain set. The adapter CALVIN-MAX used targets the older history-based diffuser_actor_calvin.pth with three history observations and per-query seeding that it documents as a deliberate difference from the reference. The leaderboard submission itself does not state which checkpoint file it used, so the artifact behind 3.27 is not pinned.",
+   "landmark_note": "A chain-length average has to be read with the step budget and the chain set that produced it. Here the public archive allows a limited same-chain comparison across step caps, and even that comparison is limited by missing chains and by an artifact the leaderboard does not pin.",
+   "summary": "No outside measurement comparable to the leaderboard figure was found. The two outside numbers come from CALVIN-MAX and measure different things: 1.928 average over the 1,000 clean chains under CALVIN's 360-step limit, and 3.62 on only the first 100 chains at the policy's native 1,200 steps, with a standard error around 0.15 and the paper stating that this check covers 100 chains. Neither is a 1,000-chain run at 1,200 steps, so 1.928 is not a failure to reproduce and 3.62 is not a reproduction. The paper does not present the matched 360-step subset, but the public per-chain archive allows a limited comparison: on the 88 chain IDs that appear in both files, under the same seed 0 and H=Q=19, the mean chain length is 1.3636 at 360 steps and 3.4318 at 1,200 steps, with 59 chains improving, 29 tying and none worsening. Two cautions apply. The 1,200-step run requested 100 chains but its file holds 88 outcomes, so the paper's 3.62 over 100 planned chains and the archive's 3.4318 over 88 are stated separately and are not the same set. And why 12 are absent, and whether the archive is a snapshot of a different run, are unresolved, so the comparison is limited rather than a controlled causal estimate. The adapter CALVIN-MAX used targets the older history-based diffuser_actor_calvin.pth with three history observations and per-query seeding that it documents as a deliberate difference from the reference. The leaderboard submission itself does not state which checkpoint file it used, so the artifact behind 3.27 is not pinned.",
    "evidence": [
     {
      "type": "other",
@@ -2105,6 +2105,18 @@
      "role": "adjacent"
     },
     {
+     "type": "other",
+     "label": "Public per-chain archive, 360-step run: 1,000 chains, avg_len 1.928, rates 75.9/50.2/33.1/21.2/12.4, first 100 chains averaging 1.80",
+     "url": "https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/dda_abc/summary.json",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Public per-chain archive, 1,200-step run: requested 100 chains, 88 outcomes present, avg_len 3.4318, rates 94.3/86.4/67.0/54.5/40.9; joined on the 88 shared chain IDs the 360-step mean is 1.3636 with 59 improve, 29 tie, 0 worsen",
+     "url": "https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/dda_ep1200/summary.json",
+     "role": "adjacent"
+    },
+    {
      "type": "repo",
      "label": "CALVIN-MAX adapter for 3D Diffuser Actor: runs the older history-based diffuser_actor_calvin.pth with three history observations, and seeds torch from the query noise key, documented as a deliberate difference from the reference implementation",
      "url": "https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/dda_server.py",
@@ -2112,8 +2124,8 @@
     }
    ],
    "checks": {
-    "task_match": "CALVIN ABC to D average chain length, the leaderboard's 1,000-chain measure. Both outside numbers are on the same split but under different step budgets and chain counts, so neither is treated as the same measurement, and the 3.62 subset result is not subtracted from the 1.928 full-chain result.",
-    "setup": "Leaderboard entry at a 1,200-step budget per instruction, per CALVIN-MAX's Table S6 annotation. CALVIN-MAX runs every policy at CALVIN's 360-step limit for its 1,000-chain comparison, and separately at 1,200 steps on the first 100 chains. Its adapter uses the history-based checkpoint with three history observations and query-level seeding; the leaderboard does not state which checkpoint file its submission used.",
+    "task_match": "CALVIN ABC to D average chain length, the leaderboard's 1,000-chain measure. Both outside numbers are on the same split but under different step budgets and chain counts, so neither is treated as the same measurement. The 88-chain joined comparison is a limited same-chain check across caps, not a like-for-like 1,000-chain result, and the paper's 100-chain 3.62 is kept separate from the archive's 88-chain 3.4318.",
+    "setup": "Leaderboard entry at a 1,200-step budget per instruction, per CALVIN-MAX's Table S6 annotation. CALVIN-MAX runs every policy at CALVIN's 360-step limit for its 1,000-chain comparison, and separately at 1,200 steps on the first 100 chains. Its adapter uses the history-based checkpoint with three history observations and query-level seeding. The 360-step file covers 1,000 chains at seed 0 and H=Q=19 and the 1,200-step file requested 100 chains with the same seed and H=Q=19 but holds 88 outcomes; the leaderboard does not state which checkpoint file its submission used.",
     "author_overlap": "The leaderboard entry is the model authors' own submission, so it is not independent evidence about the claim. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji with no overlap against the 3D Diffuser Actor authors, but its two numbers are not comparable measurements of this claim."
    },
    "last_checked": "2026-12-23",
