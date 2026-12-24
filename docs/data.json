@@ -2240,6 +2240,49 @@
    },
    "last_checked": "2026-12-24",
    "checked_by": "Claim Ledger, checked against the project page, the CALVIN-MAX table and run summary, its setup and adapter scripts, and the released model metadata"
+  },
+  {
+   "id": "CL-0055",
+   "title": "MoDE's released CALVIN ABC checkpoint reports 4.054 average chain length",
+   "claim": "The calvin_eval.log published beside the MoDE_CALVIN_ABC_1 weights reports an average successful sequence length of 4.054 with per-instruction rates of 96.6%, 90.3%, 82.8%, 72.2% and 63.5%. The project's 4.01 +/- 0.04 aggregate and the separate Lite checkpoints are different claims and are not part of this entry.",
+   "method": "MoDE, CALVIN ABC to D, released ABC_1 checkpoint evaluation",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)",
+   "source": {
+    "label": "calvin_eval.log in the MoDE_CALVIN_ABC_1 model repository, beside the weights",
+    "url": "https://huggingface.co/mbreuss/MoDE_CALVIN_ABC_1/resolve/main/calvin_eval.log"
+   },
+   "paper": null,
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A log shipped beside the weights pins the artifact a number belongs to. An outside run on the same 1,000 chains with a closely matched protocol then lands within 0.006 of that number, which is what a released-checkpoint check can establish.",
+   "summary": "An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps with seed 0 and H=Q=10 on port 6101, with rates of 96.7%, 89.8%, 81.7%, 72.5% and 64.1%, against the published log's 4.054 and 96.6%, 90.3%, 82.8%, 72.2% and 63.5%. The mean is 0.006 lower outside and the per-instruction rates fall within 1.1 points either way. The artifact is pinned on both sides: the published log sits beside the MoDE_CALVIN_ABC_1 weights in the same repository, and the outside adapter loads that directory on port 6101. The protocol is closely matched rather than identical, because the adapter seeds the sampler's noise from the query key instead of the reference's global RNG. What this does not check is the project's 4.01 +/- 0.04 aggregate, the Lite runs, or any training; it is a single outside evaluation of one released artifact.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "Published evaluation log in the MoDE_CALVIN_ABC_1 model repository: average successful sequence length 4.054 with 96.6/90.3/82.8/72.2/63.5",
+     "url": "https://huggingface.co/mbreuss/MoDE_CALVIN_ABC_1/resolve/main/calvin_eval.log",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "CALVIN-MAX Table S6 and run summary for mode1_abc: 4.048 over 1,000 clean chains at 360 steps, seed 0, H=Q=10, rates 96.7/89.8/81.7/72.5/64.1",
+     "url": "https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/mode1_abc/summary.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "Outside adapter loads /content/ckpt/MoDE_CALVIN_ABC_1 on port 6101 and documents query-keyed noise seeding as its one deliberate difference",
+     "url": "https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/mode_server.py",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D average chain length and the five per-instruction rates for the released MoDE_CALVIN_ABC_1 checkpoint. The project's 4.01 +/- 0.04 aggregate and the separate Lite checkpoint directories are excluded.",
+    "setup": "Both sides evaluate the released ABC_1 checkpoint over 1,000 chains at 360 steps with seed 0 and H=Q=10, and the outside adapter names the same repository directory. The protocol is closely matched rather than identical: the adapter seeds sampler noise from the query key instead of the reference's global RNG. One outside run, no spread, and no training replayed.",
+    "author_overlap": "The published log and weights are the MoDE authors' own (mbreuss, the intuitive-robots group), so the 4.054 is first-party. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, independent of that group, and its run is the only outside attempt."
+   },
+   "last_checked": "2026-12-24",
+   "checked_by": "Claim Ledger, checked against the published evaluation log, the outside run summary and its adapter"
   }
  ],
  "collections": {

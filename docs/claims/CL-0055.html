@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0055: MoDE&#x27;s released CALVIN ABC checkpoint reports 4.054 average chain length | Claim Ledger</title>
+<meta name="description" content="An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0055: MoDE&#x27;s released CALVIN ABC checkpoint reports 4.054 average chain length">
+<meta property="og:description" content="An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MoDE's released CALVIN ABC checkpoint reports 4.054 average chain length", "description": "An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps with seed 0 and H=Q=10 on port 6101, with rat", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0055</p>
+  <article class="card" id="CL-0055">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0055 &middot; MoDE, CALVIN ABC to D, released ABC_1 checkpoint evaluation &middot; CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)</div>
+    <h1 class="claim-title">MoDE&#x27;s released CALVIN ABC checkpoint reports 4.054 average chain length</h1>
+    <p class="claim"><b>Claim:</b> The calvin_eval.log published beside the MoDE_CALVIN_ABC_1 weights reports an average successful sequence length of 4.054 with per-instruction rates of 96.6%, 90.3%, 82.8%, 72.2% and 63.5%. The project&#x27;s 4.01 +/- 0.04 aggregate and the separate Lite checkpoints are different claims and are not part of this entry. <a href="https://huggingface.co/mbreuss/MoDE_CALVIN_ABC_1/resolve/main/calvin_eval.log" rel="noopener">(calvin_eval.log in the MoDE_CALVIN_ABC_1 model repository, beside the weights)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A log shipped beside the weights pins the artifact a number belongs to. An outside run on the same 1,000 chains with a closely matched protocol then lands within 0.006 of that number, which is what a released-checkpoint check can establish.</p>
+    <p class="claim"><b>What independent attempts found:</b> An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps with seed 0 and H=Q=10 on port 6101, with rates of 96.7%, 89.8%, 81.7%, 72.5% and 64.1%, against the published log&#x27;s 4.054 and 96.6%, 90.3%, 82.8%, 72.2% and 63.5%. The mean is 0.006 lower outside and the per-instruction rates fall within 1.1 points either way. The artifact is pinned on both sides: the published log sits beside the MoDE_CALVIN_ABC_1 weights in the same repository, and the outside adapter loads that directory on port 6101. The protocol is closely matched rather than identical, because the adapter seeds the sampler&#x27;s noise from the query key instead of the reference&#x27;s global RNG. What this does not check is the project&#x27;s 4.01 +/- 0.04 aggregate, the Lite runs, or any training; it is a single outside evaluation of one released artifact.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/mode1_abc/summary.json" rel="noopener">CALVIN-MAX Table S6 and run summary for mode1_abc: 4.048 over 1,000 clean chains at 360 steps, seed 0, H=Q=10, rates 96.7/89.8/81.7/72.5/64.1</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://huggingface.co/mbreuss/MoDE_CALVIN_ABC_1/resolve/main/calvin_eval.log" rel="noopener">Published evaluation log in the MoDE_CALVIN_ABC_1 model repository: average successful sequence length 4.054 with 96.6/90.3/82.8/72.2/63.5</a></li>
+    <li><a href="https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/mode_server.py" rel="noopener">Outside adapter loads /content/ckpt/MoDE_CALVIN_ABC_1 on port 6101 and documents query-keyed noise seeding as its one deliberate difference</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> CALVIN ABC to D average chain length and the five per-instruction rates for the released MoDE_CALVIN_ABC_1 checkpoint. The project&#x27;s 4.01 +/- 0.04 aggregate and the separate Lite checkpoint directories are excluded.</li>
+    <li><b>Setup:</b> Both sides evaluate the released ABC_1 checkpoint over 1,000 chains at 360 steps with seed 0 and H=Q=10, and the outside adapter names the same repository directory. The protocol is closely matched rather than identical: the adapter seeds sampler noise from the query key instead of the reference&#x27;s global RNG. One outside run, no spread, and no training replayed.</li>
+    <li><b>Author overlap:</b> The published log and weights are the MoDE authors&#x27; own (mbreuss, the intuitive-robots group), so the 4.054 is first-party. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, independent of that group, and its run is the only outside attempt.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0055](https://studio-glhf.github.io/claim-ledger/badges/CL-0055.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html)</code>
+    <p class="meta">Last checked 2026-12-24. Claim Ledger, checked against the published evaluation log, the outside run summary and its adapter.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

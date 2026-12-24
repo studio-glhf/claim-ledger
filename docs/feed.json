@@ -12,6 +12,13 @@
    "date_modified": "2026-12-24T00:00:00Z"
   },
   {
+   "id": "CL-0055",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html",
+   "title": "[replicated] MoDE's released CALVIN ABC checkpoint reports 4.054 average chain length",
+   "content_text": "An outside benchmark re-evaluated the same released checkpoint and lands on the same number. CALVIN-MAX reports 4.048 over 1,000 clean chains at 360 steps with seed 0 and H=Q=10 on port 6101, with rates of 96.7%, 89.8%, 81.7%, 72.5% and 64.1%, against the published log's 4.054 and 96.6%, 90.3%, 82.8%, 72.2% and 63.5%. The mean is 0.006 lower outside and the per-instruction rates fall within 1.1 points either way. The artifact is pinned on both sides: the published log sits beside the MoDE_CALVIN_ABC_1 weights in the same repository, and the outside adapter loads that directory on port 6101. The protocol is closely matched rather than identical, because the adapter seeds the sampler's noise from the query key instead of the reference's global RNG. What this does not check is the project's 4.01 +/- 0.04 aggregate, the Lite runs, or any training; it is a single outside evaluation of one released artifact.",
+   "date_modified": "2026-12-24T00:00:00Z"
+  },
+  {
    "id": "CL-0052",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0052.html",
    "title": "[untested] 3D Diffuser Actor reports 3.27 average chain length on the CALVIN ABC to D leaderboard",
