@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0057",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html",
+   "title": "[untested] RLinf's pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D",
+   "content_text": "No full native-cap evaluation of this checkpoint exists in the outside run. CALVIN-MAX evaluates the released RLinf-Pi05-CALVIN-ABC-D-SFT checkpoint over 1,000 chains at 360 steps with seed 0 and H=Q=5 and reports 3.734, against the documentation's 3.838 at its own settings. A second file runs the same checkpoint at 480 steps but requested 300 chains and contains 131 outcomes, which are exactly the first-300 chains that were not already 5/5 at 360 steps. On those 131 matched chains the mean goes from 1.9847 at 360 steps to 2.2672 at 480, with 12 improving, 119 tying and none worsening; carrying forward the 169 already-perfect chains reconstructs 3.8067 at 480 steps against 3.6833 at 360 on the first 300. That reconstruction is arithmetic on the archive, not 300 chains rerun at the native cap, and it does not reach the documented 3.838. The adapter's documented command names the official RLinf-Pi05-CALVIN-ABC-D-SFT directory on port 6301, while the run summaries record no checkpoint field, so the artifact rests on that command. Single runs, no spread, no training replayed.",
+   "date_modified": "2026-12-25T00:00:00Z"
+  },
+  {
    "id": "CL-0054",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0054.html",
    "title": "[replicated] FLOWER with pretraining reports 4.53 average chain length on CALVIN ABC to D",

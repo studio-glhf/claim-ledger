@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0057: RLinf&#x27;s pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D | Claim Ledger</title>
+<meta name="description" content="No full native-cap evaluation of this checkpoint exists in the outside run. CALVIN-MAX evaluates the released RLinf-Pi05-CALVIN-ABC-D-SFT checkpoint over...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0057: RLinf&#x27;s pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D">
+<meta property="og:description" content="No full native-cap evaluation of this checkpoint exists in the outside run. CALVIN-MAX evaluates the released RLinf-Pi05-CALVIN-ABC-D-SFT checkpoint over...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "RLinf's pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D", "description": "No full native-cap evaluation of this checkpoint exists in the outside run. CALVIN-MAX evaluates the released RLinf-Pi05-CALVIN-ABC-D-SFT checkpoint over 1,000 chains at 360 steps with seed 0 and H=Q=", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0057</p>
+  <article class="card" id="CL-0057">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0057 &middot; pi0.5 fine-tuned by RLinf (SFT configuration), CALVIN ABC to D, released checkpoint evaluation &middot; CALVIN ABC to D (average successful sequence length)</div>
+    <h1 class="claim-title">RLinf&#x27;s pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D</h1>
+    <p class="claim"><b>Claim:</b> RLinf&#x27;s CALVIN documentation reports 3.838 average chain length for its pi0.5 SFT configuration on CALVIN ABC to D. The documentation&#x27;s Flow SDE and Noise variants are different configurations and are not part of this entry, and this claim is separate from the pi0.5 LIBERO results already tracked. <a href="https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/calvin.html" rel="noopener">(RLinf documentation, CALVIN example, pi0.5 SFT results)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A step-capped comparison on a chain subset is not the same measurement as the full benchmark, and reconstructing a native-cap score from perfect baseline chains is arithmetic, not a rerun. Keep the two apart before calling anything reproduced.</p>
+    <p class="claim"><b>What independent attempts found:</b> No full native-cap evaluation of this checkpoint exists in the outside run. CALVIN-MAX evaluates the released RLinf-Pi05-CALVIN-ABC-D-SFT checkpoint over 1,000 chains at 360 steps with seed 0 and H=Q=5 and reports 3.734, against the documentation&#x27;s 3.838 at its own settings. A second file runs the same checkpoint at 480 steps but requested 300 chains and contains 131 outcomes, which are exactly the first-300 chains that were not already 5/5 at 360 steps. On those 131 matched chains the mean goes from 1.9847 at 360 steps to 2.2672 at 480, with 12 improving, 119 tying and none worsening; carrying forward the 169 already-perfect chains reconstructs 3.8067 at 480 steps against 3.6833 at 360 on the first 300. That reconstruction is arithmetic on the archive, not 300 chains rerun at the native cap, and it does not reach the documented 3.838. The adapter&#x27;s documented command names the official RLinf-Pi05-CALVIN-ABC-D-SFT directory on port 6301, while the run summaries record no checkpoint field, so the artifact rests on that command. Single runs, no spread, no training replayed.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://rlinf.readthedocs.io/en/latest/rst_source/examples/embodied/calvin.html" rel="noopener">RLinf CALVIN documentation: 3.838 average for the pi0.5 SFT configuration</a></li>
+    <li><a href="https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/pi05_abc/summary.json" rel="noopener">Outside 360-step run summary pi05_abc: 1,000 chains, avg_len 3.734, rates 92.5/82.5/73.9/65.8/58.7, seed 0, H=Q=5</a></li>
+    <li><a href="https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/pi05_ep480/summary.json" rel="noopener">Outside 480-step run summary pi05_ep480: 300 chains requested, 131 outcomes present, all chains not already 5/5 at 360; matched mean 1.9847 to 2.2672 with 12 improve, 119 tie, 0 worsen; reconstruction gives 3.8067 on the first 300</a></li>
+    <li><a href="https://github.com/forall-labs/CALVIN-MAX/blob/main/scripts/adapters/pi05_server.py" rel="noopener">Outside adapter: --ckpt /content/ckpt/RLinf-Pi05-CALVIN-ABC-D-SFT on port 6301, chunk of 5 relative actions with H=Q=5</a></li>
+    <li><a href="https://huggingface.co/RLinf/RLinf-Pi05-CALVIN-ABC-D-SFT" rel="noopener">Official SFT checkpoint release RLinf-Pi05-CALVIN-ABC-D-SFT, the directory the adapter names</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> CALVIN ABC to D average chain length for the pi0.5 SFT configuration. The documentation&#x27;s Flow SDE and Noise variants and the existing pi0.5 LIBERO entries are different claims and are excluded. The 480-step archive covers only 131 of the 300 requested chains, so it is not treated as a full 300-chain or 1,000-chain measurement.</li>
+    <li><b>Setup:</b> The outside runs use 1,000 chains at 360 steps and a 300-chain request at 480 steps, both with seed 0 and H=Q=5, on port 6301 with the chunked adapter. No run matches the documentation&#x27;s own step cap on the full chain set, and no training is replayed.</li>
+    <li><b>Author overlap:</b> The documentation and the RLinf checkpoint are the RLinf authors&#x27; own, so 3.838 is first-party. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, independent of the RLinf authors, but its runs are step-capped or subsetted, which is why the entry is untested rather than replicated.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0057](https://studio-glhf.github.io/claim-ledger/badges/CL-0057.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html)</code>
+    <p class="meta">Last checked 2026-12-25. Claim Ledger, checked against the RLinf documentation, both outside run summaries and the adapter.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

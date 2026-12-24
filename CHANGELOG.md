@@ -1,3 +1,6 @@
+## 2026-12-25 (robot-learning Landmarks, batch 1)
+- CL-0057: RLinf pi0.5 SFT on CALVIN ABC to D, untested. Documentation reports 3.838 for the SFT configuration; the outside 360-step run gives 3.734 over 1,000 chains (seed 0, H=Q=5), and a 480-step file requested 300 chains but holds 131 outcomes, exactly the first-300 chains not already 5/5 at 360. Matched 131 go from 1.9847 to 2.2672 (12 improve, 119 tie, 0 worsen), and carrying forward the 169 perfect chains reconstructs 3.8067 at 480 vs 3.6833 at 360 on the first 300. Reconstruction, not a rerun, and short of 3.838; Flow SDE and Noise variants excluded.
+
 ## 2026-12-24 (robot-learning Landmarks, batch 3)
 - CL-0056: UniVLA on CALVIN ABC to D, separate from its LIBERO entry, replicated at the released-checkpoint level. Paper v3 Table A-II gives 3.80 with 95.5/85.8/75.4/66.9/56.5; the outside run measures 3.729 with 95.2/84.3/74.6/64.2/54.6 over 1,000 chains, seed 0, H=Q=12. Artifact pinned: the adapter's command names /content/ckpt/univla-7b-224-sft-calvin, the single official release, which holds one model (four shards plus index) and its action_decoder.pt. Query-keyed RNG and SDPA instead of FlashAttention 2 are recorded as protocol differences, and the model card's seed-7 example is not treated as the paper's seed.
 
