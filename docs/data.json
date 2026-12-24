@@ -2295,10 +2295,10 @@
     "url": "https://arxiv.org/pdf/2505.06111v3.pdf"
    },
    "paper": "https://arxiv.org/pdf/2505.06111v3.pdf",
-   "status": "untested",
+   "status": "replicated",
    "collection": "landmark",
-   "landmark_note": "A closely matching outside number is not yet a reproduction of a named file. Here the official CALVIN release is a single repository, but the outside adapter takes the checkpoint directory as an argument and the run summary records no checkpoint, so the artifact behind the number stays unverified.",
-   "summary": "An outside benchmark re-evaluated a UniVLA CALVIN checkpoint and lands close to the paper: 3.729 over 1,000 clean chains with seed 0 and H=Q=12 on port 6601, with rates of 95.2%, 84.3%, 74.6%, 64.2% and 54.6%, against the paper's 3.80 and 95.5%, 85.8%, 75.4%, 66.9% and 56.5%. The mean is 0.071 lower and the per-instruction deficits run 0.3 to 2.7 points. The outside adapter documents two protocol differences, noise seeded from the query key instead of a global RNG and SDPA attention instead of FlashAttention 2, and the released model card's example uses seed 7 where the outside run used seed 0; the example does not establish the paper's seed. None of those differences is offered here as the cause of the small deficit. The artifact is the open question: the official CALVIN release is a single Hugging Face repository, but the adapter receives the checkpoint directory as an argument and the run summary records no checkpoint field, so which file was evaluated is not established, and the entry stays untested.",
+   "landmark_note": "A named release directory holding one model is enough to pin an artifact: the outside run points at the single official CALVIN release, which contains one set of weights plus its action decoder. The outside mean then lands 0.071 below the paper's, a comparison at the released-checkpoint level rather than a recreation of training.",
+   "summary": "An outside benchmark re-evaluated a UniVLA CALVIN checkpoint and lands close to the paper: 3.729 over 1,000 clean chains with seed 0 and H=Q=12 on port 6601, with rates of 95.2%, 84.3%, 74.6%, 64.2% and 54.6%, against the paper's 3.80 and 95.5%, 85.8%, 75.4%, 66.9% and 56.5%. The mean is 0.071 lower and the per-instruction deficits run 0.3 to 2.7 points. The outside adapter documents two protocol differences, noise seeded from the query key instead of a global RNG and SDPA attention instead of FlashAttention 2, and the released model card's example uses seed 7 where the outside run used seed 0; the example does not establish the paper's seed. None of those differences is offered here as the cause of the small deficit. The artifact is pinned: the adapter's documented run points at /content/ckpt/univla-7b-224-sft-calvin, the single official CALVIN release, which holds one model (four safetensors shards with an index) and its action_decoder.pt and no second checkpoint, so the named directory identifies one released artifact. The run summary still records no checkpoint field of its own, which is why the pinning rests on the adapter's documented command and the repository's contents rather than on the run record.",
    "evidence": [
     {
      "type": "paper",
@@ -2310,7 +2310,7 @@
      "type": "other",
      "label": "Outside run summary univla_abc: 1,000 chains, avg_len 3.729, rates 95.2/84.3/74.6/64.2/54.6, seed 0, H=Q=12, port 6601, adapter chunked, no checkpoint field",
      "url": "https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/univla_abc/summary.json",
-     "role": "adjacent"
+     "role": "independent_attempt"
     },
     {
      "type": "repo",
@@ -2327,8 +2327,8 @@
    ],
    "checks": {
     "task_match": "CALVIN ABC to D average chain length and the five per-instruction rates. The LIBERO result tracked for UniVLA elsewhere in the ledger is a different benchmark and is not part of this entry.",
-    "setup": "The outside run evaluates over 1,000 chains at 360 steps with seed 0 and H=Q=12 on port 6601, using query-keyed noise seeding and SDPA attention where the reference uses a global RNG and FlashAttention 2. The adapter takes the checkpoint directory as an argument and the summary records no checkpoint, so the evaluated file is unverified; the released model card's seed-7 example does not establish the paper's seed.",
-    "author_overlap": "The paper is the UniVLA authors' own, so its 3.80 is first-party. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, independent of the UniVLA authors, but its run's artifact is unpinned, which is why the entry is untested rather than replicated."
+    "setup": "The outside run evaluates over 1,000 chains at 360 steps with seed 0 and H=Q=12 on port 6601, using query-keyed noise seeding and SDPA attention where the reference uses a global RNG and FlashAttention 2. The adapter's documented command names /content/ckpt/univla-7b-224-sft-calvin, and that repository holds a single model plus its action decoder, so the artifact is pinned by the command and the repository contents even though the run summary has no checkpoint field. The released model card's seed-7 example does not establish the paper's seed.",
+    "author_overlap": "The paper is the UniVLA authors' own, so its 3.80 is first-party. CALVIN-MAX is a single-author paper by Sajjad Pakdamansavoji, independent of the UniVLA authors, and its documented run names the single official release directory, which holds one model, so the entry is replicated at the released-checkpoint level."
    },
    "last_checked": "2026-12-24",
    "checked_by": "Claim Ledger, checked against the paper, the outside run summary, its adapter and the released checkpoint repository"
