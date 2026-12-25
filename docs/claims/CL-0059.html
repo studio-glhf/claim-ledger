@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0059: VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D | Claim Ledger</title>
+<meta name="description" content="An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%,...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0059: VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D">
+<meta property="og:description" content="An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%,...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D", "description": "An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%, 82.5% and 76.4%, against the paper's 4.42 and 99.1", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0059</p>
+  <article class="card" id="CL-0059">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0059 &middot; VLA-Adapter, CALVIN ABC to D, released weights &middot; CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)</div>
+    <h1 class="claim-title">VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D</h1>
+    <p class="claim"><b>Claim:</b> The VLA-Adapter paper reports 4.42 average chain length on CALVIN ABC to D with per-step rates of 99.1%, 94.6%, 88.8%, 82.8% and 76.5%. Its separate Pro variant row reports 4.50 and is a different configuration, not part of this entry. <a href="https://arxiv.org/html/2509.09372" rel="noopener">(VLA-Adapter paper, CALVIN ABC to D results)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A near match only counts once the variant is pinned. Here an outside run lands 0.03 from the paper&#x27;s number, but the checkpoint it used is not named and the official release publishes a Pro variant whose own README says it follows the paper&#x27;s pipeline, so base and Pro cannot be told apart from the evidence.</p>
+    <p class="claim"><b>What independent attempts found:</b> An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%, 82.5% and 76.4%, against the paper&#x27;s 4.42 and 99.1%, 94.6%, 88.8%, 82.8% and 76.5%. The mean is 0.03 lower and the per-step deficits are 2.0, 0.8, 0.0, 0.3 and 0.1 points, which looks like a reproduction. It cannot be called one yet: the outside paper labels the model VLA-Adapter without a checkpoint path, the official Hugging Face collection publishes a CALVIN-ABC-Pro checkpoint, and the repository describes Pro as an enhanced version that conforms to the paper&#x27;s pipeline while its current CALVIN launch example uses Pro. So whether the 4.39 came from the base configuration behind 4.42 or from the Pro configuration behind 4.50 is unresolved, and the near match cannot be assigned to either row. The outside paper&#x27;s modified +IDR row at 4.43 is a changed policy and is not replication evidence. Single outside run, no seed spread, no training replayed.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2509.09372" rel="noopener">VLA-Adapter paper: 4.42 with 99.1/94.6/88.8/82.8/76.5, and a separate Pro row at 4.50</a></li>
+    <li><a href="https://arxiv.org/html/2607.25516" rel="noopener">IDR paper, Table IV: VLA-Adapter baseline 97.1/93.8/88.8/82.5/76.4, average 4.39, with the paper stating it tests publicly available weights under the same official evaluation protocols; the +IDR 4.43 row is a modified policy</a></li>
+    <li><a href="https://huggingface.co/VLA-Adapter/CALVIN-ABC-Pro" rel="noopener">Official CALVIN-ABC-Pro checkpoint in the VLA-Adapter Hugging Face collection</a></li>
+    <li><a href="https://github.com/OpenHelix-Team/VLA-Adapter" rel="noopener">VLA-Adapter repository: describes Pro as an enhanced version that conforms to the paper&#x27;s pipeline and points its CALVIN instructions at Pro</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> CALVIN ABC to D average chain length and the five per-step rates. The paper&#x27;s Pro row at 4.50 and the outside +IDR row at 4.43 are different configurations and are excluded.</li>
+    <li><b>Setup:</b> The outside comparison states it used public weights under the official protocols, but it does not name the checkpoint, and the official release offers a Pro checkpoint whose README says it follows the paper&#x27;s pipeline. One run, no seed spread, no training replayed. Until the variant is pinned, neither the base 4.42 nor the Pro 4.50 can be matched to the 4.39.</li>
+    <li><b>Author overlap:</b> The VLA-Adapter paper and checkpoints are the authors&#x27; own, so 4.42 is first-party. IDR is the separate Beijing Institute of Technology and AInnovation team already used for the X-VLA entry; no overlap with the VLA-Adapter authors was identified, but its run does not pin the variant, which is why the entry is untested rather than replicated.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0059](https://studio-glhf.github.io/claim-ledger/badges/CL-0059.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html)</code>
+    <p class="meta">Last checked 2026-12-26. Claim Ledger, checked against the paper, the outside paper&#x27;s table, the official checkpoint repository and the project README.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0059",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html",
+   "title": "[untested] VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D",
+   "content_text": "An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%, 82.5% and 76.4%, against the paper's 4.42 and 99.1%, 94.6%, 88.8%, 82.8% and 76.5%. The mean is 0.03 lower and the per-step deficits are 2.0, 0.8, 0.0, 0.3 and 0.1 points, which looks like a reproduction. It cannot be called one yet: the outside paper labels the model VLA-Adapter without a checkpoint path, the official Hugging Face collection publishes a CALVIN-ABC-Pro checkpoint, and the repository describes Pro as an enhanced version that conforms to the paper's pipeline while its current CALVIN launch example uses Pro. So whether the 4.39 came from the base configuration behind 4.42 or from the Pro configuration behind 4.50 is unresolved, and the near match cannot be assigned to either row. The outside paper's modified +IDR row at 4.43 is a changed policy and is not replication evidence. Single outside run, no seed spread, no training replayed.",
+   "date_modified": "2026-12-26T00:00:00Z"
+  },
+  {
    "id": "CL-0057",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html",
    "title": "[untested] RLinf's pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D",

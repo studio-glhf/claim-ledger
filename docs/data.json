@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "claims": [
   {
    "id": "CL-0001",
@@ -2436,6 +2436,55 @@
    },
    "last_checked": "2026-12-25",
    "checked_by": "Claim Ledger, checked against both papers and the CALVIN-MAX raw summary"
+  },
+  {
+   "id": "CL-0059",
+   "title": "VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D",
+   "claim": "The VLA-Adapter paper reports 4.42 average chain length on CALVIN ABC to D with per-step rates of 99.1%, 94.6%, 88.8%, 82.8% and 76.5%. Its separate Pro variant row reports 4.50 and is a different configuration, not part of this entry.",
+   "method": "VLA-Adapter, CALVIN ABC to D, released weights",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)",
+   "source": {
+    "label": "VLA-Adapter paper, CALVIN ABC to D results",
+    "url": "https://arxiv.org/html/2509.09372"
+   },
+   "paper": "https://arxiv.org/html/2509.09372",
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "A near match only counts once the variant is pinned. Here an outside run lands 0.03 from the paper's number, but the checkpoint it used is not named and the official release publishes a Pro variant whose own README says it follows the paper's pipeline, so base and Pro cannot be told apart from the evidence.",
+   "summary": "An outside team tested public VLA-Adapter weights under what it states are the official protocols and reports 4.39 with rates of 97.1%, 93.8%, 88.8%, 82.5% and 76.4%, against the paper's 4.42 and 99.1%, 94.6%, 88.8%, 82.8% and 76.5%. The mean is 0.03 lower and the per-step deficits are 2.0, 0.8, 0.0, 0.3 and 0.1 points, which looks like a reproduction. It cannot be called one yet: the outside paper labels the model VLA-Adapter without a checkpoint path, the official Hugging Face collection publishes a CALVIN-ABC-Pro checkpoint, and the repository describes Pro as an enhanced version that conforms to the paper's pipeline while its current CALVIN launch example uses Pro. So whether the 4.39 came from the base configuration behind 4.42 or from the Pro configuration behind 4.50 is unresolved, and the near match cannot be assigned to either row. The outside paper's modified +IDR row at 4.43 is a changed policy and is not replication evidence. Single outside run, no seed spread, no training replayed.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "VLA-Adapter paper: 4.42 with 99.1/94.6/88.8/82.8/76.5, and a separate Pro row at 4.50",
+     "url": "https://arxiv.org/html/2509.09372",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "IDR paper, Table IV: VLA-Adapter baseline 97.1/93.8/88.8/82.5/76.4, average 4.39, with the paper stating it tests publicly available weights under the same official evaluation protocols; the +IDR 4.43 row is a modified policy",
+     "url": "https://arxiv.org/html/2607.25516",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Official CALVIN-ABC-Pro checkpoint in the VLA-Adapter Hugging Face collection",
+     "url": "https://huggingface.co/VLA-Adapter/CALVIN-ABC-Pro",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "VLA-Adapter repository: describes Pro as an enhanced version that conforms to the paper's pipeline and points its CALVIN instructions at Pro",
+     "url": "https://github.com/OpenHelix-Team/VLA-Adapter",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D average chain length and the five per-step rates. The paper's Pro row at 4.50 and the outside +IDR row at 4.43 are different configurations and are excluded.",
+    "setup": "The outside comparison states it used public weights under the official protocols, but it does not name the checkpoint, and the official release offers a Pro checkpoint whose README says it follows the paper's pipeline. One run, no seed spread, no training replayed. Until the variant is pinned, neither the base 4.42 nor the Pro 4.50 can be matched to the 4.39.",
+    "author_overlap": "The VLA-Adapter paper and checkpoints are the authors' own, so 4.42 is first-party. IDR is the separate Beijing Institute of Technology and AInnovation team already used for the X-VLA entry; no overlap with the VLA-Adapter authors was identified, but its run does not pin the variant, which is why the entry is untested rather than replicated."
+   },
+   "last_checked": "2026-12-26",
+   "checked_by": "Claim Ledger, checked against the paper, the outside paper's table, the official checkpoint repository and the project README"
   }
  ],
  "collections": {
