@@ -67,6 +67,7 @@
 - [CL-0055: MoDE's released CALVIN ABC checkpoint reports 4.054 average chain length](https://studio-glhf.github.io/claim-ledger/claims/CL-0055.html): Replicated
 - [CL-0056: UniVLA reports 3.80 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0056.html): Replicated
 - [CL-0057: RLinf's pi0.5 SFT configuration reports 3.838 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0057.html): Untested
+- [CL-0058: X-VLA reports 4.43 average chain length on CALVIN ABC to D](https://studio-glhf.github.io/claim-ledger/claims/CL-0058.html): Partially replicated
 
 ## Corrections
 

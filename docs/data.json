@@ -2387,6 +2387,49 @@
    },
    "last_checked": "2026-12-25",
    "checked_by": "Claim Ledger, checked against the RLinf documentation, both outside run summaries and the adapter"
+  },
+  {
+   "id": "CL-0058",
+   "title": "X-VLA reports 4.43 average chain length on CALVIN ABC to D",
+   "claim": "The X-VLA paper reports 4.43 average chain length on CALVIN ABC to D with per-step rates of 97.1%, 92.6%, 88.5%, 84.4% and 78.8% over 1,000 chains at the protocol fixed by its published client. The X-VLA LIBERO result tracked elsewhere in the ledger is a different claim.",
+   "method": "X-VLA, CALVIN ABC to D, released weights under the official protocol",
+   "benchmark": "CALVIN ABC to D (success rate by consecutive-instruction count, average successful sequence length)",
+   "source": {
+    "label": "X-VLA paper, CALVIN ABC to D results",
+    "url": "https://arxiv.org/html/2510.10274"
+   },
+   "paper": "https://arxiv.org/html/2510.10274",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "Artifact-matched and protocol-matched are different tests. Here an outside team ran the public weights under the official protocol and landed 0.21 below the reported mean, short mostly at the longest horizon, while a different-cap run is not a comparator for the same number.",
+   "summary": "An outside team tested the public weights under what it states are the same official evaluation protocols and reports 4.22 on CALVIN ABC to D with rates of 95.7%, 90.9%, 86.0%, 78.8% and 70.5%, against the authors' 4.43 and 97.1%, 92.6%, 88.5%, 84.4% and 78.8%. The mean is 0.21 lower, the one-to-four-step rates are 1.4 to 2.5 points lower, and the five-step rate is 8.3 points lower. That same paper's modified variant reaches 4.44, which cannot verify the original. A second outside source runs a different cap: CALVIN-MAX lists 4.22 as its 720-step comparator and reports 4.099 at 360 steps in its appendix table, with the raw archive showing 4.1032 across 998 completed chains and two errors, so those numbers are not measurements of the authors' 4.43. One protocol-matched outside run, no seed spread, and no training replayed; the shortfall is largest at the longest horizon and the entry does not attribute it to any cause.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "X-VLA paper: 4.43 with 97.1/92.6/88.5/84.4/78.8 on CALVIN ABC to D",
+     "url": "https://arxiv.org/html/2510.10274",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "IDR paper, Table IV: X-VLA baseline 95.7/90.9/86.0/78.8/70.5, average 4.22, with the paper stating it tests publicly available weights under the same official evaluation protocols; its +IDR row 4.44 is a modified model",
+     "url": "https://arxiv.org/html/2607.25516",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "CALVIN-MAX raw run summary xvla_abc: 998 completed chains, avg_len 4.1032, two errors, rates 96.1/89.6/82.6/75.5/66.6, a 360-step run rather than the authors' protocol",
+     "url": "https://huggingface.co/datasets/savoji/CALVIN-MAX/resolve/main/results/base/xvla_abc/summary.json",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "CALVIN ABC to D average chain length and the five per-step rates for the original X-VLA weights. The modified +IDR row and the X-VLA LIBERO entry are different claims and are excluded, and the 360-step run is a different cap so it is not compared to the 4.43.",
+    "setup": "The outside comparison states that it tests publicly available weights under the same official evaluation protocols, so it is treated as protocol-matched, though the exact checkpoint revision is not pinned in the material checked. One run, no seed spread, no training replayed. CALVIN-MAX's 720-step comparator and its 360-step archive are recorded as context only.",
+    "author_overlap": "IDR is by authors at Beijing Institute of Technology, AInnovation and the Beijing Innovation Center of Humanoid Robotics, with no name overlap found against the X-VLA team in the material checked. The X-VLA paper is first-party for the 4.43 and is not independent evidence."
+   },
+   "last_checked": "2026-12-25",
+   "checked_by": "Claim Ledger, checked against both papers and the CALVIN-MAX raw summary"
   }
  ],
  "collections": {

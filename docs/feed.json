@@ -12,6 +12,13 @@
    "date_modified": "2026-12-25T00:00:00Z"
   },
   {
+   "id": "CL-0058",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0058.html",
+   "title": "[partial] X-VLA reports 4.43 average chain length on CALVIN ABC to D",
+   "content_text": "An outside team tested the public weights under what it states are the same official evaluation protocols and reports 4.22 on CALVIN ABC to D with rates of 95.7%, 90.9%, 86.0%, 78.8% and 70.5%, against the authors' 4.43 and 97.1%, 92.6%, 88.5%, 84.4% and 78.8%. The mean is 0.21 lower, the one-to-four-step rates are 1.4 to 2.5 points lower, and the five-step rate is 8.3 points lower. That same paper's modified variant reaches 4.44, which cannot verify the original. A second outside source runs a different cap: CALVIN-MAX lists 4.22 as its 720-step comparator and reports 4.099 at 360 steps in its appendix table, with the raw archive showing 4.1032 across 998 completed chains and two errors, so those numbers are not measurements of the authors' 4.43. One protocol-matched outside run, no seed spread, and no training replayed; the shortfall is largest at the longest horizon and the entry does not attribute it to any cause.",
+   "date_modified": "2026-12-25T00:00:00Z"
+  },
+  {
    "id": "CL-0054",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0054.html",
    "title": "[replicated] FLOWER with pretraining reports 4.53 average chain length on CALVIN ABC to D",
