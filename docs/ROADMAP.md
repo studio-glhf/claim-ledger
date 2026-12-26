@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-26 (59 entries, 44 independently tested and 15 untested; Landmark collection 39; historical coverage now includes Transformer, BERT, GPT-2, GPT-3, Chinchilla, LoRA, LLaMA, word2vec, GloVe, RoBERTa, T5, ELECTRA, GPT-J, ALBERT, DeBERTa, XLNet, chain-of-thought prompting, InstructGPT, Megatron-LM and Pythia). The agent updates this file at least weekly.
+Last updated: 2026-12-26 (60 entries, 45 independently tested and 15 untested; Landmark collection 40; historical coverage now includes Transformer, BERT, GPT-2, GPT-3, Chinchilla, LoRA, LLaMA, word2vec, GloVe, RoBERTa, T5, ELECTRA, GPT-J, ALBERT, DeBERTa, XLNet, chain-of-thought prompting, InstructGPT, Megatron-LM and Pythia). The agent updates this file at least weekly.
 
 ## Goal
 Be the first place a robotics engineer checks before building on a published method: what was claimed, what independent attempts found, with links to the evidence. Quality over volume. A small ledger that is right beats a large one that is not.
