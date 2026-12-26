@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0061: Kaplan et al. report the compute-optimal model size growing as C^0.73 and training data as C^0.27, with a raw fit of 0.88 | Claim Ledger</title>
+<meta name="description" content="Two independent studies reproduce Kaplan&#x27;s coefficients under Kaplan&#x27;s own conventions and then show how much of them depends on those conventions. Porian...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0061.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0061: Kaplan et al. report the compute-optimal model size growing as C^0.73 and training data as C^0.27, with a raw fit of 0.88">
+<meta property="og:description" content="Two independent studies reproduce Kaplan&#x27;s coefficients under Kaplan&#x27;s own conventions and then show how much of them depends on those conventions. Porian...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0061.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kaplan et al. report the compute-optimal model size growing as C^0.73 and training data as C^0.27, with a raw fit of 0.88", "description": "Two independent studies reproduce Kaplan's coefficients under Kaplan's own conventions and then show how much of them depends on those conventions. Porian et al. reproduce the raw fit at 0.864 (95% in", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0061.html", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0061</p>
+  <article class="card" id="CL-0061">
+    <div class="meta"><span class="pill partially_replicated">Partially replicated</span> <span class="pill untested">Landmark</span> CL-0061 &middot; Empirical scaling laws for Transformer language models, compute-optimal allocation &middot; Exponent of optimal model size against training compute for cross-entropy language-model loss</div>
+    <h1 class="claim-title">Kaplan et al. report the compute-optimal model size growing as C^0.73 and training data as C^0.27, with a raw fit of 0.88</h1>
+    <p class="claim"><b>Claim:</b> Kaplan et al. (Scaling Laws for Neural Language Models, 2020) report that the compute-optimal allocation is N proportional to C_min^0.73 and D proportional to C_min^0.27, with batch size as C_min^0.24 and training steps as C_min^0.03, and conclude that optimally compute-efficient training uses very large models on a relatively modest amount of data, stopping well short of convergence. Their fitted loss laws are L(N) = (N_c/N)^0.076 with N_c about 8.8e13 non-embedding parameters, L(D) = (D_c/D)^0.095 with D_c about 5.4e13 tokens, and L(C_min) = (C_min_c/C_min)^0.050 with C_min_c about 3.1e8 petaflop-days. The power law fitted to their own frontier in Figure 14 is the steeper 0.88, and the 0.73 allocation is their batch-size-adjusted estimate. <a href="https://arxiv.org/abs/2001.08361" rel="noopener">(Kaplan et al., Scaling Laws for Neural Language Models, sections 1.1 and 6.1 and equations 1.1 to 1.3)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A compute-optimal exponent only means something with its conventions attached: which parameters are counted, how long warmup runs, and whether the optimizer is tuned per model size. Two studies can report 0.73 and 0.50 for the same question without either misreporting its own runs, so quote the number with the convention.</p>
+    <p class="claim"><b>What independent attempts found:</b> Two independent studies reproduce Kaplan&#x27;s coefficients under Kaplan&#x27;s own conventions and then show how much of them depends on those conventions. Porian et al. reproduce the raw fit at 0.864 (95% interval 0.82 to 0.90) on OpenWebText2 and 0.835 (0.82 to 0.85) on RefinedWeb against Kaplan&#x27;s 0.88, and the adjusted law at 0.717 (0.71 to 0.72) against 0.73, using a Llama-derived setup, 16 models from 5M to 901M parameters and about 900 runs. Counting the last-layer FLOPs, which Kaplan did not, lowers the exponent to 0.699 (0.66 to 0.72) and 0.706 (0.69 to 0.72); scaling warmup with model size lowers it to 0.603 and 0.602; matching learning-rate decay to each budget gives 0.574 and 0.571; and tuning learning rate, batch size and AdamW beta2 per size gives 0.518 (0.49 to 0.54) and 0.497 (0.49 to 0.50), in line with Chinchilla&#x27;s 0.50. Pearce and Song reach 0.74 and 0.26 in non-embedding parameters and compute against Kaplan&#x27;s 0.73 and 0.27, and 0.49 and 0.51 in total parameters, from an analytic re-derivation of Chinchilla&#x27;s fit plus small-scale runs. Neither study reruns Kaplan&#x27;s own training runs on WebText2 at up to 1.5B non-embedding parameters, so both are re-derivations in their own setups rather than a rerun of the original artifact. The exponents themselves reproduce; the allocation conclusion drawn from them does not survive the corrected conventions, which is why the entry is partial rather than replicated.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2406.19146" rel="noopener">Porian et al. (2024), Table 1: reproducing Kaplan gives 0.864 (0.82 to 0.90) on OpenWebText2 and 0.835 (0.82 to 0.85) on RefinedWeb against the raw 0.88, and 0.717 (0.71 to 0.72) for the adjusted 0.73 law; counting last-layer FLOPs gives 0.699 and 0.706, warmup correction 0.603 and 0.602, cosine decay 0.574 and 0.571, optimizer tuning 0.518 (0.49 to 0.54) and 0.497 (0.49 to 0.50)</a></li>
+    <li><a href="https://arxiv.org/abs/2406.12907" rel="noopener">Pearce and Song (2024), Table 1: 0.74 and 0.26 in non-embedding parameters and compute, 0.49 and 0.51 in total parameters, from an analytic re-derivation of Chinchilla&#x27;s fit plus small-scale runs</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2001.08361" rel="noopener">Kaplan et al. (2020), section 6.1 and equation 6.1: N(C_min) proportional to C_min^0.73, with batch size 0.24 and steps 0.03, and D proportional to C_min^0.27; equations 1.1 to 1.3 give the loss exponents 0.076, 0.095 and 0.050</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The exponent a in N*(C) proportional to C^a for compute-optimal pretraining allocation. Kaplan&#x27;s raw 0.88 and adjusted 0.73 are kept apart, and only the adjusted 0.73 is the allocation claim. The data exponent 0.27 is checked by Pearce and Song at 0.26; Porian et al. report token-to-parameter ratios rather than a data exponent. Neither study addresses the loss exponents as separate claims, and neither tests downstream capability.</li>
+    <li><b>Setup:</b> Porian et al. use a Llama-derived decoder-only setup with OpenLM, 16 models from 5M to 901M parameters, about 900 runs, batch of 2^19 tokens, a 3000-step warmup followed by cosine decay to 2.5e5 steps for the reproduction, and N counted as linear layers excluding the head; data are OpenWebText2 and RefinedWeb, which resemble but are not Kaplan&#x27;s WebText2. Pearce and Song work analytically from Chinchilla&#x27;s fitted loss plus small-scale runs up to 5M parameters and 530M tokens. Neither setup is Kaplan&#x27;s architecture, data or scale.</li>
+    <li><b>Author overlap:</b> Kaplan&#x27;s ten authors (Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, Amodei) appear on neither study. Porian et al. are Porian, Wortsman, Jitsev, Schmidt and Carmon; Pearce and Song are Pearce and Song. The two reanalyses cite each other as concurrent work but neither is the other&#x27;s rerun, so they are two independent attempts.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0061](https://studio-glhf.github.io/claim-ledger/badges/CL-0061.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0061.html)</code>
+    <p class="meta">Last checked 2026-12-26. Claim Ledger, checked against the Kaplan paper and both independent reanalyses.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
