@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "claims": [
   {
    "id": "CL-0001",
@@ -2577,6 +2577,55 @@
    },
    "last_checked": "2026-12-26",
    "checked_by": "Claim Ledger, checked against the Kaplan paper and both independent reanalyses"
+  },
+  {
+   "id": "CL-0062",
+   "title": "QLoRA's Guanaco-65B reaches 99.3% of ChatGPT's GPT-4-scored result on the 80 Vicuna prompts",
+   "claim": "QLoRA Table 6 reports Guanaco-65B at 96.7% of ChatGPT's score when ChatGPT's answer comes first, 101.9% when the model's answer comes first, and a mean of 99.3% with a 95% confidence interval of 4.4%, on the zero-shot Vicuna benchmark scored by GPT-4. The benchmark is the 80 Vicuna prompts used without modification, and each figure is the model's total GPT-4 score divided by ChatGPT's total. The same table gives Guanaco-33B 97.8% and Guanaco-7B 87.0%.",
+   "method": "Guanaco-65B (LLaMA 65B with a 4-bit QLoRA adapter fine-tuned on OASST1), zero-shot Vicuna benchmark, GPT-4 scoring",
+   "benchmark": "Vicuna benchmark, 80 prompts, score as a percentage of ChatGPT's GPT-4 rating",
+   "source": {
+    "label": "QLoRA paper, Table 6 and section 5.1 evaluation protocol",
+    "url": "https://arxiv.org/html/2305.14314"
+   },
+   "paper": "https://arxiv.org/abs/2305.14314",
+   "status": "untested",
+   "collection": "landmark",
+   "landmark_note": "A judge-normalized score is a ratio against one reference system on one prompt set, not a measure of parity. 99.3% means GPT-4 gave this model's answers 99.3% of the points it gave ChatGPT's on those 80 prompts, with a 4.4-point interval. A different prompt set, turn structure or reference system measures something else and cannot confirm or refute the ratio.",
+   "summary": "The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model's answer and ChatGPT's answer out of ten for each of the 80 Vicuna prompts, then divides the model's total by ChatGPT's; the paper reports an ordering effect and recommends the mean of both answer orders, which is the 99.3% column. The released artifact is an adapter: timdettmers/guanaco-65b holds adapter weights that need the LLaMA base model, and its card says the commercial baselines are the March 2023 versions. The paper's human evaluation on the same prompts is first-party and not a separate check. Outside the paper the same adapter has been scored on other judged benchmarks, and those measure different things: LMSYS's leaderboard puts Guanaco-65B at 6.41 on MT-Bench against 7.94 for GPT-3.5-turbo, a multi-turn question set with GPT-4 grading, and AlpacaEval records a 71.8% win rate for guanaco-65b against text-davinci-003 over 805 AlpacaFarm instructions, 54.7% with length control. Neither reuses the Vicuna prompts or ChatGPT as the reference. A search of the paper's citing literature and the QLoRA repository's issues found no rerun of the same 80-prompt, GPT-4-scored protocol against the released adapter. Single first-party evaluation, no seed spread, and the interval is wide: the paper itself notes that many models overlap within it.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "QLoRA Table 6, zero-shot Vicuna benchmark as a percentage of ChatGPT's GPT-4 score: Guanaco 65B at 96.7% ChatGPT-first, 101.9% model-first, mean 99.3%, 95% CI 4.4%, 4-bit, 41 GB",
+     "url": "https://arxiv.org/html/2305.14314",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Released artifact timdettmers/guanaco-65b: adapter weights only, requiring the LLaMA base model; the card notes the commercial baselines are the March 2023 versions",
+     "url": "https://huggingface.co/timdettmers/guanaco-65b",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "LMSYS leaderboard, June 2023: Guanaco-65B at 6.41 MT-Bench against 7.94 for GPT-3.5-turbo and 8.99 for GPT-4, on a multi-turn question set with GPT-4 grading and no Arena Elo listed for Guanaco-65B",
+     "url": "https://lmsys.org/blog/2023-06-22-leaderboard/",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "AlpacaEval GPT-4 leaderboard: guanaco-65b wins 578 of 805 AlpacaFarm instructions against text-davinci-003, a 71.80% win rate and 54.69% length-controlled, 0 draws",
+     "url": "https://github.com/tatsu-lab/alpaca_eval/blob/main/src/alpaca_eval/leaderboards/data_AlpacaEval/alpaca_eval_gpt4_leaderboard.csv",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "The 99.3% ratio on the 80 zero-shot Vicuna prompts with GPT-4 scoring against ChatGPT. MT-Bench (multi-turn questions, GPT-4 grading) and AlpacaEval (805 AlpacaFarm instructions, GPT-4 pairwise against text-davinci-003) use different prompt sets, turn structures and reference systems, so they are recorded as context and not as tests of this claim. The paper's Elo table and human evaluation reuse the same prompts but are first-party.",
+    "setup": "Guanaco-65B is a 4-bit QLoRA adapter on LLaMA 65B fine-tuned on a variant of OASST1, evaluated at 41 GB. The released artifact is adapter-only and needs the LLaMA weights; the model card states the commercial baselines are the March 2023 versions, which matters because ChatGPT is a moving target. Scoring is GPT-4 out of ten per answer, normalized to ChatGPT's total, with the mean over both answer orders reported.",
+    "author_overlap": "The 99.3% figure and its protocol are the QLoRA authors' own (Dettmers, Pagnoni, Holtzman, Zettlemoyer), so no independent attempt on this claim was found. The MT-Bench leaderboard is LMSYS and AlpacaEval is tatsu-lab; neither shares authors with the QLoRA paper and neither reruns its protocol."
+   },
+   "last_checked": "2026-12-27",
+   "checked_by": "Claim Ledger, checked against the QLoRA paper's Table 6 and protocol, the released adapter card, and the MT-Bench and AlpacaEval leaderboards"
   }
  ],
  "collections": {

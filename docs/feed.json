@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0062",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html",
+   "title": "[untested] QLoRA's Guanaco-65B reaches 99.3% of ChatGPT's GPT-4-scored result on the 80 Vicuna prompts",
+   "content_text": "The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model's answer and ChatGPT's answer out of ten for each of the 80 Vicuna prompts, then divides the model's total by ChatGPT's; the paper reports an ordering effect and recommends the mean of both answer orders, which is the 99.3% column. The released artifact is an adapter: timdettmers/guanaco-65b holds adapter weights that need the LLaMA base model, and its card says the commercial baselines are the March 2023 versions. The paper's human evaluation on the same prompts is first-party and not a separate check. Outside the paper the same adapter has been scored on other judged benchmarks, and those measure different things: LMSYS's leaderboard puts Guanaco-65B at 6.41 on MT-Bench against 7.94 for GPT-3.5-turbo, a multi-turn question set with GPT-4 grading, and AlpacaEval records a 71.8% win rate for guanaco-65b against text-davinci-003 over 805 AlpacaFarm instructions, 54.7% with length control. Neither reuses the Vicuna prompts or ChatGPT as the reference. A search of the paper's citing literature and the QLoRA repository's issues found no rerun of the same 80-prompt, GPT-4-scored protocol against the released adapter. Single first-party evaluation, no seed spread, and the interval is wide: the paper itself notes that many models overlap within it.",
+   "date_modified": "2026-12-27T00:00:00Z"
+  },
+  {
    "id": "CL-0059",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0059.html",
    "title": "[untested] VLA-Adapter reports 4.42 average chain length on CALVIN ABC to D",

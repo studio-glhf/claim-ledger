@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0062: QLoRA&#x27;s Guanaco-65B reaches 99.3% of ChatGPT&#x27;s GPT-4-scored result on the 80 Vicuna prompts | Claim Ledger</title>
+<meta name="description" content="The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model&#x27;s answer and ChatGPT&#x27;s answer out of ten for each of the 80...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0062: QLoRA&#x27;s Guanaco-65B reaches 99.3% of ChatGPT&#x27;s GPT-4-scored result on the 80 Vicuna prompts">
+<meta property="og:description" content="The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model&#x27;s answer and ChatGPT&#x27;s answer out of ten for each of the 80...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "QLoRA's Guanaco-65B reaches 99.3% of ChatGPT's GPT-4-scored result on the 80 Vicuna prompts", "description": "The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model's answer and ChatGPT's answer out of ten for each of the 80 Vicuna prompts, then divides the model's total ", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0062</p>
+  <article class="card" id="CL-0062">
+    <div class="meta"><span class="pill untested">Untested</span> <span class="pill untested">Landmark</span> CL-0062 &middot; Guanaco-65B (LLaMA 65B with a 4-bit QLoRA adapter fine-tuned on OASST1), zero-shot Vicuna benchmark, GPT-4 scoring &middot; Vicuna benchmark, 80 prompts, score as a percentage of ChatGPT&#x27;s GPT-4 rating</div>
+    <h1 class="claim-title">QLoRA&#x27;s Guanaco-65B reaches 99.3% of ChatGPT&#x27;s GPT-4-scored result on the 80 Vicuna prompts</h1>
+    <p class="claim"><b>Claim:</b> QLoRA Table 6 reports Guanaco-65B at 96.7% of ChatGPT&#x27;s score when ChatGPT&#x27;s answer comes first, 101.9% when the model&#x27;s answer comes first, and a mean of 99.3% with a 95% confidence interval of 4.4%, on the zero-shot Vicuna benchmark scored by GPT-4. The benchmark is the 80 Vicuna prompts used without modification, and each figure is the model&#x27;s total GPT-4 score divided by ChatGPT&#x27;s total. The same table gives Guanaco-33B 97.8% and Guanaco-7B 87.0%. <a href="https://arxiv.org/html/2305.14314" rel="noopener">(QLoRA paper, Table 6 and section 5.1 evaluation protocol)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A judge-normalized score is a ratio against one reference system on one prompt set, not a measure of parity. 99.3% means GPT-4 gave this model&#x27;s answers 99.3% of the points it gave ChatGPT&#x27;s on those 80 prompts, with a 4.4-point interval. A different prompt set, turn structure or reference system measures something else and cannot confirm or refute the ratio.</p>
+    <p class="claim"><b>What independent attempts found:</b> The claim is a ratio from a single first-party evaluation. QLoRA has GPT-4 rate both a model&#x27;s answer and ChatGPT&#x27;s answer out of ten for each of the 80 Vicuna prompts, then divides the model&#x27;s total by ChatGPT&#x27;s; the paper reports an ordering effect and recommends the mean of both answer orders, which is the 99.3% column. The released artifact is an adapter: timdettmers/guanaco-65b holds adapter weights that need the LLaMA base model, and its card says the commercial baselines are the March 2023 versions. The paper&#x27;s human evaluation on the same prompts is first-party and not a separate check. Outside the paper the same adapter has been scored on other judged benchmarks, and those measure different things: LMSYS&#x27;s leaderboard puts Guanaco-65B at 6.41 on MT-Bench against 7.94 for GPT-3.5-turbo, a multi-turn question set with GPT-4 grading, and AlpacaEval records a 71.8% win rate for guanaco-65b against text-davinci-003 over 805 AlpacaFarm instructions, 54.7% with length control. Neither reuses the Vicuna prompts or ChatGPT as the reference. A search of the paper&#x27;s citing literature and the QLoRA repository&#x27;s issues found no rerun of the same 80-prompt, GPT-4-scored protocol against the released adapter. Single first-party evaluation, no seed spread, and the interval is wide: the paper itself notes that many models overlap within it.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <p class="none">No independent attempt found.</p>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2305.14314" rel="noopener">QLoRA Table 6, zero-shot Vicuna benchmark as a percentage of ChatGPT&#x27;s GPT-4 score: Guanaco 65B at 96.7% ChatGPT-first, 101.9% model-first, mean 99.3%, 95% CI 4.4%, 4-bit, 41 GB</a></li>
+    <li><a href="https://huggingface.co/timdettmers/guanaco-65b" rel="noopener">Released artifact timdettmers/guanaco-65b: adapter weights only, requiring the LLaMA base model; the card notes the commercial baselines are the March 2023 versions</a></li>
+    <li><a href="https://lmsys.org/blog/2023-06-22-leaderboard/" rel="noopener">LMSYS leaderboard, June 2023: Guanaco-65B at 6.41 MT-Bench against 7.94 for GPT-3.5-turbo and 8.99 for GPT-4, on a multi-turn question set with GPT-4 grading and no Arena Elo listed for Guanaco-65B</a></li>
+    <li><a href="https://github.com/tatsu-lab/alpaca_eval/blob/main/src/alpaca_eval/leaderboards/data_AlpacaEval/alpaca_eval_gpt4_leaderboard.csv" rel="noopener">AlpacaEval GPT-4 leaderboard: guanaco-65b wins 578 of 805 AlpacaFarm instructions against text-davinci-003, a 71.80% win rate and 54.69% length-controlled, 0 draws</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> The 99.3% ratio on the 80 zero-shot Vicuna prompts with GPT-4 scoring against ChatGPT. MT-Bench (multi-turn questions, GPT-4 grading) and AlpacaEval (805 AlpacaFarm instructions, GPT-4 pairwise against text-davinci-003) use different prompt sets, turn structures and reference systems, so they are recorded as context and not as tests of this claim. The paper&#x27;s Elo table and human evaluation reuse the same prompts but are first-party.</li>
+    <li><b>Setup:</b> Guanaco-65B is a 4-bit QLoRA adapter on LLaMA 65B fine-tuned on a variant of OASST1, evaluated at 41 GB. The released artifact is adapter-only and needs the LLaMA weights; the model card states the commercial baselines are the March 2023 versions, which matters because ChatGPT is a moving target. Scoring is GPT-4 out of ten per answer, normalized to ChatGPT&#x27;s total, with the mean over both answer orders reported.</li>
+    <li><b>Author overlap:</b> The 99.3% figure and its protocol are the QLoRA authors&#x27; own (Dettmers, Pagnoni, Holtzman, Zettlemoyer), so no independent attempt on this claim was found. The MT-Bench leaderboard is LMSYS and AlpacaEval is tatsu-lab; neither shares authors with the QLoRA paper and neither reruns its protocol.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0062](https://studio-glhf.github.io/claim-ledger/badges/CL-0062.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html)</code>
+    <p class="meta">Last checked 2026-12-27. Claim Ledger, checked against the QLoRA paper&#x27;s Table 6 and protocol, the released adapter card, and the MT-Bench and AlpacaEval leaderboards.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
