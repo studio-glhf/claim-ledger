@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "claims": [
   {
    "id": "CL-0001",
@@ -2681,6 +2681,61 @@
    },
    "last_checked": "2026-12-27",
    "checked_by": "Claim Ledger, checked against the ALiBi paper's Tables 11 and 12, the official repository's checkpoint list, and the BTLM and position-interpolation papers"
+  },
+  {
+   "id": "CL-0064",
+   "title": "DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs",
+   "claim": "Carion et al. (End-to-End Object Detection with Transformers, Table 1) report DETR with a ResNet-50 backbone at 42.0 box AP on the COCO validation set, with AP50 62.4, AP75 44.2, AP_S 20.5, AP_M 45.8 and AP_L 61.1, at 86 GFLOPs, 28 FPS and 41M parameters. The paper's implementation section states that the schedule used to compare with Faster R-CNN trains for 500 epochs with the learning rate dropped after 400, while the ablation schedule is 300 epochs; section 4 says the ResNet-50 model reaches 40.6 and 42.0 AP on the short and long schedules.",
+   "method": "DETR, ResNet-50 backbone, COCO 2017, 500-epoch schedule",
+   "benchmark": "COCO val2017 box AP",
+   "source": {
+    "label": "Carion et al., End-to-End Object Detection with Transformers, Table 1, section 4 and the implementation details",
+    "url": "https://arxiv.org/abs/2005.12872"
+   },
+   "paper": "https://arxiv.org/abs/2005.12872",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A released-checkpoint portability check is not a retrain: it shows the published weights still score 42.0 through another codebase, not that the 500-epoch recipe reproduces from scratch. Keep the 300-epoch ablation at 40.6 and the 150-epoch model apart from the 42.0 claim, and read any portability result as evidence about the weights and the evaluator, not about the training recipe.",
+   "summary": "The claim is the paper's own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning rate dropped after 400, against 300 epochs for the ablations. A DETR author confirms the split in the repository's issue #61, where he says the ablations were run for 300 epochs, the main table for 500, and that the 300-epoch performance is 40.6 from the paper's second table. The released-checkpoint check comes from detrex, an IDEA-Research detection toolbox that is not the authors' code: its project README gives the conversion command with the official URL dl.fbaipublicfiles.com/detr/detr-r50-e632da11.pth as the source model, then evaluates the converted model with --eval-only, and its table lists 42.0 box AP at 500 epochs for the converted DETR-R50 weights. Its model zoo says COCO models are evaluated on coco_2017_val. The same table lists the DC5 variant at 43.4 where the paper reports 43.3, which is consistent with detrex reporting its own evaluation rather than copying the paper's column, but no evaluation log is published, so the 42.0 is recorded as detrex's reported number for the converted checkpoint. This is a portability result: the weights are the authors' own, evaluated through a different codebase, and nothing is retrained. MMDetection's DETR entry is 39.9 at a 150-epoch schedule from its own training, so it is a different measurement rather than a shortfall on this claim; the repository's own 150-epoch release was trained at a smaller batch size according to the maintainer in the same issue thread.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "Table 1, DETR row: 86 GFLOPs, 28 FPS, 41M parameters, 42.0 AP, 62.4 AP50, 44.2 AP75, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L on the COCO validation set; implementation details state 500 epochs for the main comparison and 300 for ablations",
+     "url": "https://arxiv.org/abs/2005.12872",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "Repository issue #61: a DETR author says the ablations were 300 epochs and the main-table models 500, and that 300-epoch performance is 40.6 from the paper's second table; a maintainer adds that the released 150-epoch model used a smaller batch to fit 16GB cards",
+     "url": "https://github.com/facebookresearch/detr/issues/61",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "detrex DETR project README: converter.py run with --source_model https://dl.fbaipublicfiles.com/detr/detr-r50-e632da11.pth, then --eval-only on the converted model; table lists DETR-R50 at 500 epochs with 42.0 box AP, and the DC5 variant at 43.4",
+     "url": "https://github.com/IDEA-Research/detrex/blob/main/projects/detr/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "detrex model zoo: DETR-R50 (converted), R-50, IN1k, 500 epochs, 42.0 box AP, with the note that COCO models are evaluated on coco_2017_val",
+     "url": "https://detrex.readthedocs.io/en/latest/tutorials/Model_Zoo.html",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection DETR config and results: R-50, 150e schedule, 39.9 box AP from its own training",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/detr/README.md",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO val2017 box AP for the ResNet-50 DETR at the 500-epoch schedule. The 300-epoch ablation at 40.6 and MMDetection's 150-epoch 39.9 are different schedules and are kept out of the verdict; the DC5 and ResNet-101 rows are different models.",
+    "setup": "The artifact is the official 500-epoch ResNet-50 release detr-r50-e632da11.pth, named by URL in detrex's conversion command, converted with detrex's converter and evaluated with --eval-only on coco_2017_val. Nothing is retrained, and the model is not the repository's 150-epoch release, which the maintainer says was trained at a smaller batch size. No evaluation log is published with the converted weights.",
+    "author_overlap": "detrex is an IDEA-Research toolbox whose citation file credits 'detrex Contributors'; none of the DETR authors (Carion, Massa, Synnaeve, Usunier, Kirillov, Zagoruyko) appears on the project, and MMDetection is OpenMMLab. The evaluated weights are the DETR authors' own checkpoint, so this is an outside evaluation of a first-party artifact, which tests portability and not the training recipe."
+   },
+   "last_checked": "2026-12-28",
+   "checked_by": "Claim Ledger, checked against the DETR paper and issue #61, the detrex project README, converter and model zoo, and the MMDetection config page"
   }
  ],
  "collections": {

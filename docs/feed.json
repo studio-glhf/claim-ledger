@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0064",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html",
+   "title": "[replicated] DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs",
+   "content_text": "The claim is the paper's own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning rate dropped after 400, against 300 epochs for the ablations. A DETR author confirms the split in the repository's issue #61, where he says the ablations were run for 300 epochs, the main table for 500, and that the 300-epoch performance is 40.6 from the paper's second table. The released-checkpoint check comes from detrex, an IDEA-Research detection toolbox that is not the authors' code: its project README gives the conversion command with the official URL dl.fbaipublicfiles.com/detr/detr-r50-e632da11.pth as the source model, then evaluates the converted model with --eval-only, and its table lists 42.0 box AP at 500 epochs for the converted DETR-R50 weights. Its model zoo says COCO models are evaluated on coco_2017_val. The same table lists the DC5 variant at 43.4 where the paper reports 43.3, which is consistent with detrex reporting its own evaluation rather than copying the paper's column, but no evaluation log is published, so the 42.0 is recorded as detrex's reported number for the converted checkpoint. This is a portability result: the weights are the authors' own, evaluated through a different codebase, and nothing is retrained. MMDetection's DETR entry is 39.9 at a 150-epoch schedule from its own training, so it is a different measurement rather than a shortfall on this claim; the repository's own 150-epoch release was trained at a smaller batch size according to the maintainer in the same issue thread.",
+   "date_modified": "2026-12-28T00:00:00Z"
+  },
+  {
    "id": "CL-0062",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html",
    "title": "[untested] QLoRA's Guanaco-65B reaches 99.3% of ChatGPT's GPT-4-scored result on the 80 Vicuna prompts",

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0064: DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs | Claim Ledger</title>
+<meta name="description" content="The claim is the paper&#x27;s own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0064: DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs">
+<meta property="og:description" content="The claim is the paper&#x27;s own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs", "description": "The claim is the paper's own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning rate dropped after 400, against 300 epochs for t", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0064</p>
+  <article class="card" id="CL-0064">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0064 &middot; DETR, ResNet-50 backbone, COCO 2017, 500-epoch schedule &middot; COCO val2017 box AP</div>
+    <h1 class="claim-title">DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs</h1>
+    <p class="claim"><b>Claim:</b> Carion et al. (End-to-End Object Detection with Transformers, Table 1) report DETR with a ResNet-50 backbone at 42.0 box AP on the COCO validation set, with AP50 62.4, AP75 44.2, AP_S 20.5, AP_M 45.8 and AP_L 61.1, at 86 GFLOPs, 28 FPS and 41M parameters. The paper&#x27;s implementation section states that the schedule used to compare with Faster R-CNN trains for 500 epochs with the learning rate dropped after 400, while the ablation schedule is 300 epochs; section 4 says the ResNet-50 model reaches 40.6 and 42.0 AP on the short and long schedules. <a href="https://arxiv.org/abs/2005.12872" rel="noopener">(Carion et al., End-to-End Object Detection with Transformers, Table 1, section 4 and the implementation details)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A released-checkpoint portability check is not a retrain: it shows the published weights still score 42.0 through another codebase, not that the 500-epoch recipe reproduces from scratch. Keep the 300-epoch ablation at 40.6 and the 150-epoch model apart from the 42.0 claim, and read any portability result as evidence about the weights and the evaluator, not about the training recipe.</p>
+    <p class="claim"><b>What independent attempts found:</b> The claim is the paper&#x27;s own main-table result for the ResNet-50 model, and the schedule behind it is stated in the paper: 500 epochs with the learning rate dropped after 400, against 300 epochs for the ablations. A DETR author confirms the split in the repository&#x27;s issue #61, where he says the ablations were run for 300 epochs, the main table for 500, and that the 300-epoch performance is 40.6 from the paper&#x27;s second table. The released-checkpoint check comes from detrex, an IDEA-Research detection toolbox that is not the authors&#x27; code: its project README gives the conversion command with the official URL dl.fbaipublicfiles.com/detr/detr-r50-e632da11.pth as the source model, then evaluates the converted model with --eval-only, and its table lists 42.0 box AP at 500 epochs for the converted DETR-R50 weights. Its model zoo says COCO models are evaluated on coco_2017_val. The same table lists the DC5 variant at 43.4 where the paper reports 43.3, which is consistent with detrex reporting its own evaluation rather than copying the paper&#x27;s column, but no evaluation log is published, so the 42.0 is recorded as detrex&#x27;s reported number for the converted checkpoint. This is a portability result: the weights are the authors&#x27; own, evaluated through a different codebase, and nothing is retrained. MMDetection&#x27;s DETR entry is 39.9 at a 150-epoch schedule from its own training, so it is a different measurement rather than a shortfall on this claim; the repository&#x27;s own 150-epoch release was trained at a smaller batch size according to the maintainer in the same issue thread.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/IDEA-Research/detrex/blob/main/projects/detr/README.md" rel="noopener">detrex DETR project README: converter.py run with --source_model https://dl.fbaipublicfiles.com/detr/detr-r50-e632da11.pth, then --eval-only on the converted model; table lists DETR-R50 at 500 epochs with 42.0 box AP, and the DC5 variant at 43.4</a></li>
+    <li><a href="https://detrex.readthedocs.io/en/latest/tutorials/Model_Zoo.html" rel="noopener">detrex model zoo: DETR-R50 (converted), R-50, IN1k, 500 epochs, 42.0 box AP, with the note that COCO models are evaluated on coco_2017_val</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2005.12872" rel="noopener">Table 1, DETR row: 86 GFLOPs, 28 FPS, 41M parameters, 42.0 AP, 62.4 AP50, 44.2 AP75, 20.5 AP_S, 45.8 AP_M, 61.1 AP_L on the COCO validation set; implementation details state 500 epochs for the main comparison and 300 for ablations</a></li>
+    <li><a href="https://github.com/facebookresearch/detr/issues/61" rel="noopener">Repository issue #61: a DETR author says the ablations were 300 epochs and the main-table models 500, and that 300-epoch performance is 40.6 from the paper&#x27;s second table; a maintainer adds that the released 150-epoch model used a smaller batch to fit 16GB cards</a></li>
+    <li><a href="https://github.com/open-mmlab/mmdetection/blob/main/configs/detr/README.md" rel="noopener">MMDetection DETR config and results: R-50, 150e schedule, 39.9 box AP from its own training</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> COCO val2017 box AP for the ResNet-50 DETR at the 500-epoch schedule. The 300-epoch ablation at 40.6 and MMDetection&#x27;s 150-epoch 39.9 are different schedules and are kept out of the verdict; the DC5 and ResNet-101 rows are different models.</li>
+    <li><b>Setup:</b> The artifact is the official 500-epoch ResNet-50 release detr-r50-e632da11.pth, named by URL in detrex&#x27;s conversion command, converted with detrex&#x27;s converter and evaluated with --eval-only on coco_2017_val. Nothing is retrained, and the model is not the repository&#x27;s 150-epoch release, which the maintainer says was trained at a smaller batch size. No evaluation log is published with the converted weights.</li>
+    <li><b>Author overlap:</b> detrex is an IDEA-Research toolbox whose citation file credits &#x27;detrex Contributors&#x27;; none of the DETR authors (Carion, Massa, Synnaeve, Usunier, Kirillov, Zagoruyko) appears on the project, and MMDetection is OpenMMLab. The evaluated weights are the DETR authors&#x27; own checkpoint, so this is an outside evaluation of a first-party artifact, which tests portability and not the training recipe.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0064](https://studio-glhf.github.io/claim-ledger/badges/CL-0064.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html)</code>
+    <p class="meta">Last checked 2026-12-28. Claim Ledger, checked against the DETR paper and issue #61, the detrex project README, converter and model zoo, and the MMDetection config page.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
