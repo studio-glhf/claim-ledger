@@ -75,6 +75,7 @@
 - [CL-0063: ALiBi trained on 1,024 tokens reaches 8.92 validation perplexity at 2,048 on CC100+RoBERTa against 9.01 for a sinusoidal model trained at 2,048, at equal training time](https://studio-glhf.github.io/claim-ledger/claims/CL-0063.html): Untested
 - [CL-0064: DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs](https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html): Replicated
 - [CL-0065: Deformable DETR's base ResNet-50 configuration reaches 43.8 box AP on COCO val2017 in 50 epochs, 44.5 in the authors' README](https://studio-glhf.github.io/claim-ledger/claims/CL-0065.html): Replicated
+- [CL-0066: DINO's 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs](https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html): Replicated
 
 ## Corrections
 

@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0066",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html",
+   "title": "[replicated] DINO's 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs",
+   "content_text": "One outside reimplementation retrains this configuration and reports the same aggregate. MMDetection's DINO-4scale ResNet-50 config was added by an outside student contributor rather than the DINO authors, and its published training log carries 12 per-epoch validation rows starting from a first-epoch loss, ending at epoch 12 with 0.490 box AP, 0.664 AP50, 0.533 AP75, 0.314 AP_S, 0.522 AP_M and 0.640 AP_L. That matches the paper's 49.0 and is within 0.2 points on AP50 and AP75, 66.4 against 66.6 and 53.3 against 53.5, while the size buckets differ by up to a point: AP_S 31.4 against 32.0, AP_M 52.2 against 52.3, AP_L 64.0 against 63.0. The config uses 900 object queries, four feature levels, 12 epochs with the learning rate dropped at 11, batch of 16 across 8 GPUs, and a torchvision ImageNet-pretrained ResNet-50 rather than random initialization, so this is a retrain from a pretrained backbone and not a from-scratch training. The MMDetection page warns that this model may fluctuate about 0.4 mAP. Two neighbours are kept out: the 5-scale row at 49.4, which is the abstract's number and a different model, and the 'better hyper' 4-scale variant at 50.1. Nothing here confirms 49.4, and there is one logged run, not several independent teams.",
+   "date_modified": "2026-12-29T00:00:00Z"
+  },
+  {
    "id": "CL-0064",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0064.html",
    "title": "[replicated] DETR with a ResNet-50 backbone reaches 42.0 box AP on COCO val2017 after 500 epochs",

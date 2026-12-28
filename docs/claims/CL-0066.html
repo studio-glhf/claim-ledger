@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0066: DINO&#x27;s 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs | Claim Ledger</title>
+<meta name="description" content="One outside reimplementation retrains this configuration and reports the same aggregate. MMDetection&#x27;s DINO-4scale ResNet-50 config was added by an...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0066: DINO&#x27;s 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs">
+<meta property="og:description" content="One outside reimplementation retrains this configuration and reports the same aggregate. MMDetection&#x27;s DINO-4scale ResNet-50 config was added by an...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "DINO's 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs", "description": "One outside reimplementation retrains this configuration and reports the same aggregate. MMDetection's DINO-4scale ResNet-50 config was added by an outside student contributor rather than the DINO aut", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0066</p>
+  <article class="card" id="CL-0066">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0066 &middot; DINO, ResNet-50 backbone, 4-scale features, 900 object queries, 12-epoch schedule, COCO 2017 &middot; COCO val2017 box AP</div>
+    <h1 class="claim-title">DINO&#x27;s 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs</h1>
+    <p class="claim"><b>Claim:</b> Zhang et al. (DINO, Table 1) report the 4-scale ResNet-50 model at 49.0 box AP after 12 epochs on the COCO 2017 validation set, with AP50 66.6, AP75 53.5, AP_S 32.0, AP_M 52.3 and AP_L 63.0, at 47M parameters. The 49.4 in the abstract is the 5-scale row at the same 12-epoch schedule, which reports AP50 66.9, AP75 53.8, AP_S 32.3 and AP_M 52.5, and is a different configuration. <a href="https://arxiv.org/html/2203.03605v4" rel="noopener">(Zhang et al., DINO: DETR with Improved DeNoising Anchor Boxes, Table 1)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Scope the claim to the row it comes from: the headline 49.4 belongs to the 5-scale model and the 4-scale row is 49.0, so a reproduction that lands on 49.0 confirms the row and says nothing about the abstract&#x27;s number. A retrain that starts from an ImageNet-pretrained backbone is one logged run, not several teams.</p>
+    <p class="claim"><b>What independent attempts found:</b> One outside reimplementation retrains this configuration and reports the same aggregate. MMDetection&#x27;s DINO-4scale ResNet-50 config was added by an outside student contributor rather than the DINO authors, and its published training log carries 12 per-epoch validation rows starting from a first-epoch loss, ending at epoch 12 with 0.490 box AP, 0.664 AP50, 0.533 AP75, 0.314 AP_S, 0.522 AP_M and 0.640 AP_L. That matches the paper&#x27;s 49.0 and is within 0.2 points on AP50 and AP75, 66.4 against 66.6 and 53.3 against 53.5, while the size buckets differ by up to a point: AP_S 31.4 against 32.0, AP_M 52.2 against 52.3, AP_L 64.0 against 63.0. The config uses 900 object queries, four feature levels, 12 epochs with the learning rate dropped at 11, batch of 16 across 8 GPUs, and a torchvision ImageNet-pretrained ResNet-50 rather than random initialization, so this is a retrain from a pretrained backbone and not a from-scratch training. The MMDetection page warns that this model may fluctuate about 0.4 mAP. Two neighbours are kept out: the 5-scale row at 49.4, which is the abstract&#x27;s number and a different model, and the &#x27;better hyper&#x27; 4-scale variant at 50.1. Nothing here confirms 49.4, and there is one logged run, not several independent teams.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/open-mmlab/mmdetection/blob/main/configs/dino/README.md" rel="noopener">MMDetection DINO config and results page: DINO-4scale R-50 at 12e, 49.0 box AP, with a note that it may fluctuate about 0.4 mAP and a 50.1 row for the better-hyper variant</a></li>
+    <li><a href="https://github.com/open-mmlab/mmdetection/pull/9149" rel="noopener">Pull request 9149 by an outside contributor adding DINO to MMDetection 3.x, stating that the training mAP of DINO_4scale_12e at 49.0 was aligned with the paper, and distinguishing that checkpoint from weights converted from the official repository</a></li>
+    <li><a href="https://download.openmmlab.com/mmdetection/v3.0/dino/dino-4scale_r50_8xb2-12e_coco/dino-4scale_r50_8xb2-12e_coco_20221202_182705.log.json" rel="noopener">MMDetection training log: 12 per-epoch validation rows with first-epoch losses, final epoch 12 at coco/bbox_mAP 0.490, AP50 0.664, AP75 0.533, AP_S 0.314, AP_M 0.522, AP_L 0.640</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2203.03605v4" rel="noopener">Table 1: DINO-4scale at 12 epochs, 49.0 AP with 66.6 AP50, 53.5 AP75, 32.0 AP_S, 52.3 AP_M, 63.0 AP_L and 47M parameters; the adjacent 5-scale row is 49.4 with 66.9/53.8/32.3/52.5</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> COCO val2017 box AP for the 4-scale ResNet-50 configuration at 12 epochs. The 5-scale row at 49.4, the better-hyper 4-scale variant at 50.1 and the Swin-L rows are different models and are excluded. No claim about training cost is included.</li>
+    <li><b>Setup:</b> Paper: 4-scale features, 12 epochs on COCO, ResNet-50 backbone. MMDetection: 900 object queries, four feature levels, 12 epochs with the learning-rate milestone at 11, batch 16 as 8 GPUs by 2 images, initialized from the torchvision ResNet-50 ImageNet checkpoint. The log carries training losses from the first epoch through 12 validation rows, so it is the contributor&#x27;s own training run; the pull request separately mentions converted official weights, which are not the source of the 49.0.</li>
+    <li><b>Author overlap:</b> The paper&#x27;s authors are Zhang, Li, Liu, Zhang, Su, Zhu, Ni and Shum. The MMDetection implementation was added by Li-Qingyun, an outside student contributor, so the retrain is independent of the DINO authors. It is one team&#x27;s single logged run, not several.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0066](https://studio-glhf.github.io/claim-ledger/badges/CL-0066.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html)</code>
+    <p class="meta">Last checked 2026-12-29. Claim Ledger, checked against the DINO paper&#x27;s Table 1, the MMDetection config and results page, pull request 9149 and the training log.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
