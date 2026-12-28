@@ -12,6 +12,13 @@
    "date_modified": "2026-12-28T00:00:00Z"
   },
   {
+   "id": "CL-0065",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0065.html",
+   "title": "[replicated] Deformable DETR's base ResNet-50 configuration reaches 43.8 box AP on COCO val2017 in 50 epochs, 44.5 in the authors' README",
+   "content_text": "Two OpenMMLab runs retrain this configuration from scratch and land at 44.5 and 44.3, so the configuration reproduces, with the caveat that the two first-party numbers it is being compared against disagree. The paper's Table 1 gives 43.8 for the base multi-scale ResNet-50 model at 50 epochs, and the authors' repository README gives 44.5 with slightly different size buckets, 27.1/47.6/59.6 against the paper's 26.4/47.1/58.0. The MMDetection 2021 run, whose log carries 50 per-epoch validation rows, ends at epoch 50 with 0.445 AP, 0.632 AP50, 0.489 AP75, 0.280 AP_S, 0.478 AP_M and 0.588 AP_L; the 2022 rerun ends at step 50 with 0.443, 0.632, 0.486, 0.268, 0.477 and 0.588, and the config page reports 44.3 with a note that this model may fluctuate about 0.3 mAP. The configuration matches the paper's base row: 300 object queries, four feature levels, no box refinement and no two-stage module, 50 epochs with the learning rate dropped at 40, batch of 32 across 16 GPUs. Differences are recorded rather than smoothed: MMDetection uses AdamW with gradient clipping at 0.1 where the paper specifies Adam, and its size buckets move by about a point in both directions, with AP_S at 28.0 and 26.8 against the paper's 26.4 and AP_L at 58.8 against 58.0. The 10x fewer epochs comparison with DETR is a separate claim about training cost and is not part of this entry.",
+   "date_modified": "2026-12-28T00:00:00Z"
+  },
+  {
    "id": "CL-0062",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0062.html",
    "title": "[untested] QLoRA's Guanaco-65B reaches 99.3% of ChatGPT's GPT-4-scored result on the 80 Vicuna prompts",

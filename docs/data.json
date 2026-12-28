@@ -2754,6 +2754,61 @@
    },
    "last_checked": "2026-12-28",
    "checked_by": "Claim Ledger, checked against the DETR paper and issue #61, the detrex project README, converter and model zoo, the University of Patras paper and notebook, the MMDetection config page and the Hugging Face discussion"
+  },
+  {
+   "id": "CL-0065",
+   "title": "Deformable DETR's base ResNet-50 configuration reaches 43.8 box AP on COCO val2017 in 50 epochs, 44.5 in the authors' README",
+   "claim": "Zhu et al. (Deformable DETR, Table 1) report the base multi-scale ResNet-50 model at 43.8 box AP after 50 epochs on the COCO 2017 validation set, with AP50 62.6, AP75 47.7, AP_S 26.4, AP_M 47.1 and AP_L 58.0, at 40M parameters, 173G FLOPs and 325 GPU hours. The authors' repository README reports 44.5 with AP_S 27.1, AP_M 47.6 and AP_L 59.6 for the same 50-epoch configuration. The iterative box refinement row (45.4 in the paper, 46.2 in the README) and the two-stage row (46.2 and 46.9) are different models and are outside this claim.",
+   "method": "Deformable DETR, ResNet-50 backbone, multi-scale, 300 object queries, 50-epoch schedule, COCO 2017",
+   "benchmark": "COCO val2017 box AP",
+   "source": {
+    "label": "Zhu et al., Deformable DETR: Deformable Transformers for End-to-End Object Detection, Table 1",
+    "url": "https://arxiv.org/abs/2010.04159"
+   },
+   "paper": "https://arxiv.org/abs/2010.04159",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A training reproduction is the strongest evidence the ledger can carry, and it still needs its protocol beside it: same schedule, same query count, same feature levels, no refinement or two-stage additions. Here the first-party numbers differ by 0.7 between the paper's table and the authors' README, so a reproduction landing at 44.3 to 44.5 says the configuration trains to that range, not that either figure is exact.",
+   "summary": "Two OpenMMLab runs retrain this configuration from scratch and land at 44.5 and 44.3, so the configuration reproduces, with the caveat that the two first-party numbers it is being compared against disagree. The paper's Table 1 gives 43.8 for the base multi-scale ResNet-50 model at 50 epochs, and the authors' repository README gives 44.5 with slightly different size buckets, 27.1/47.6/59.6 against the paper's 26.4/47.1/58.0. The MMDetection 2021 run, whose log carries 50 per-epoch validation rows, ends at epoch 50 with 0.445 AP, 0.632 AP50, 0.489 AP75, 0.280 AP_S, 0.478 AP_M and 0.588 AP_L; the 2022 rerun ends at step 50 with 0.443, 0.632, 0.486, 0.268, 0.477 and 0.588, and the config page reports 44.3 with a note that this model may fluctuate about 0.3 mAP. The configuration matches the paper's base row: 300 object queries, four feature levels, no box refinement and no two-stage module, 50 epochs with the learning rate dropped at 40, batch of 32 across 16 GPUs. Differences are recorded rather than smoothed: MMDetection uses AdamW with gradient clipping at 0.1 where the paper specifies Adam, and its size buckets move by about a point in both directions, with AP_S at 28.0 and 26.8 against the paper's 26.4 and AP_L at 58.8 against 58.0. The 10x fewer epochs comparison with DETR is a separate claim about training cost and is not part of this entry.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "Table 1, Deformable DETR base row at 50 epochs: 43.8 AP, 62.6 AP50, 47.7 AP75, 26.4 AP_S, 47.1 AP_M, 58.0 AP_L, 40M parameters, 173G FLOPs, 325 GPU hours",
+     "url": "https://arxiv.org/abs/2010.04159",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Authors' repository main results table: Deformable DETR at 50 epochs, 44.5 AP with 27.1 AP_S, 47.6 AP_M and 59.6 AP_L, 40M parameters and 173G FLOPs",
+     "url": "https://github.com/fundamentalvision/Deformable-DETR",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection config and results page: Deformable DETR R-50 at 50e, 44.3 box AP, batch 32, with a note that this model may fluctuate about 0.3 mAP",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/deformable_detr/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "MMDetection 2021 training log: 50 per-epoch validation rows, epoch 50 at bbox_mAP 0.445, AP50 0.632, AP75 0.489, AP_S 0.280, AP_M 0.478, AP_L 0.588, run on eight V100-32GB GPUs",
+     "url": "https://download.openmmlab.com/mmdetection/v2.0/deformable_detr/deformable_detr_r50_16x2_50e_coco/deformable_detr_r50_16x2_50e_coco_20210419_220030-a12b9512.log.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "MMDetection 2022 rerun log: 50 validation rows, final step 50 at coco/bbox_mAP 0.443, AP50 0.632, AP75 0.486, AP_S 0.268, AP_M 0.477, AP_L 0.588",
+     "url": "https://download.openmmlab.com/mmdetection/v3.0/deformable_detr/deformable-detr_r50_16xb2-50e_coco/deformable-detr_r50_16xb2-50e_coco_20221029_210934.log.json",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO val2017 box AP for the base multi-scale ResNet-50 configuration at the 50-epoch schedule: 300 object queries, four feature levels, no iterative box refinement and no two-stage module. The refinement and two-stage rows are different models and are excluded, as is the separate claim about training fewer epochs than DETR.",
+    "setup": "Paper: Adam with learning rate 2e-4, weight decay 1e-4, linear projections at 0.1x, 50 epochs with the rate dropped at epoch 40, batch of 32 across 16 GPUs. MMDetection: AdamW at the same rate and decay with gradient clipping at 0.1 and the backbone and offset projections at 0.1x, 50 epochs with a milestone at 40, batch 32 as 16 GPUs by 2 images, eight V100-32GB cards for the 2021 run. Both MMDetection logs carry 50 per-epoch validation rows beginning at epoch 1, so both are training runs rather than evaluations of released weights.",
+    "author_overlap": "The paper's authors are Zhu, Su, Lu, Li, Wang and Dai; MMDetection is OpenMMLab, with no author overlap. The reproduction is therefore an independent retrain, and the README figure it partly matches is the same authors' own second number rather than outside evidence."
+   },
+   "last_checked": "2026-12-28",
+   "checked_by": "Claim Ledger, checked against the paper's Table 1 in the PDF, the authors' repository results table, the MMDetection config and README, and both MMDetection training logs"
   }
  ],
  "collections": {
