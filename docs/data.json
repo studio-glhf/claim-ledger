@@ -2858,6 +2858,49 @@
    },
    "last_checked": "2026-12-29",
    "checked_by": "Claim Ledger, checked against the DINO paper's Table 1, the MMDetection config and results page, pull request 9149 and the training log"
+  },
+  {
+   "id": "CL-0067",
+   "title": "Detectron2's Mask R-CNN R50-FPN 1x baseline reports 38.6 box AP and 35.2 mask AP on COCO val2017",
+   "claim": "Detectron2's model zoo reports its Mask R-CNN R50-FPN 1x baseline at 38.6 box AP and 35.2 mask AP on COCO instance segmentation, model id 137260431, among the baselines it documents as trained with detectron2 in September and October 2019. The 3x row of the same table is 41.0 box and 37.2 mask with model id 137849600. These are Detectron2's own trained baselines and are not the Mask R-CNN paper's table.",
+   "method": "Mask R-CNN, ResNet-50-FPN backbone, 1x schedule, Detectron2 model zoo baseline",
+   "benchmark": "COCO val2017 box AP and mask AP",
+   "source": {
+    "label": "Detectron2 MODEL_ZOO.md, COCO Instance Segmentation Baselines with Mask R-CNN",
+    "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md"
+   },
+   "paper": null,
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A model zoo baseline is a checkpoint plus a protocol, and box AP and mask AP are separate columns that have to be checked separately. An outside evaluator running the same official code on the same official weights shows the published numbers are reproducible; it does not show that another implementation or the original 2017 paper's table would land there.",
+   "summary": "One outside evaluator reproduces both columns exactly. Arcon Corporation's research page loads the zoo checkpoint through model_zoo.get_checkpoint_url for mask_rcnn_R_50_FPN_1x.yaml, evaluates it with Detectron2's own COCOEvaluator on coco_2017_val, and prints 0.386 box AP and 0.352 mask AP, matching the zoo's 38.6 and 35.2; the page also shows 0.410 and 0.372 for the 3x checkpoint, matching 41.0 and 37.2, with the 3x output labelled but no separate config printed. Because that evaluation uses the same official code and the same official weights, it establishes that the published baseline numbers reproduce with the published code rather than that they port to another implementation. The cross-implementation context is MMDetection's own Mask R-CNN R50-FPN training, 38.2 box and 34.7 mask at 1x and 40.9 and 37.1 at 3x, which sits 0.4 to 0.5 below the Detectron2 baselines; its 3x config trains with multi-scale and poly schedules, so the 3x pair is not like-for-like and neither MMDetection row is a rerun of this checkpoint. Nothing here reproduces the 2017 Mask R-CNN paper's table, and no claim is made about it.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "MODEL_ZOO.md, COCO Instance Segmentation Baselines with Mask R-CNN: R50-FPN 1x at 38.6 box and 35.2 mask AP with model id 137260431, and R50-FPN 3x at 41.0 and 37.2 with model id 137849600, from baselines trained in September and October 2019",
+     "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Arcon Corporation research page: loads mask_rcnn_R_50_FPN_1x.yaml through model_zoo.get_checkpoint_url, evaluates with COCOEvaluator on coco_2017_val, and shows abridged COCO output of 0.386 box and 0.352 mask for 1x and 0.410 and 0.372 for 3x",
+     "url": "https://arconcorporation.github.io/reproduce-rcnn-metrics.html",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection Mask R-CNN R-50-FPN PyTorch rows: 38.2 box and 34.7 mask at 1x, and 40.9 and 37.1 for the multi-scale poly 3x config, both from MMDetection's own training",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/mask_rcnn/README.md",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO instance segmentation box AP and mask AP for the exact 1x release of the R50-FPN baseline. The 3x row is recorded as context for the same table, and the MMDetection numbers are a different implementation and training run rather than tests of this checkpoint. The 2017 Mask R-CNN paper is outside the claim.",
+    "setup": "The zoo baselines were trained with detectron2 in September and October 2019 on eight V100 GPUs. The outside evaluation loads the published checkpoint through model_zoo and runs Detectron2's COCOEvaluator on coco_2017_val, so the code, weights and evaluator are all official and no portability to another codebase is tested. MMDetection's rows come from its own training, and its 3x config uses multi-scale training with a poly schedule where Detectron2's 3x does not, so the 3x comparison is not like-for-like.",
+    "author_overlap": "The Mask R-CNN authors are He, Gkioxari, Dollár and Girshick, and Detectron2 is a Facebook AI project. The outside evaluation is by Arcon Corporation's research page, with no author overlap, and MMDetection is OpenMMLab. Since the evaluator uses the official code and weights, the independence is in who ran it, not in the implementation."
+   },
+   "last_checked": "2026-12-29",
+   "checked_by": "Claim Ledger, checked against MODEL_ZOO.md, the Arcon Corporation evaluation page and the MMDetection Mask R-CNN config page"
   }
  ],
  "collections": {
