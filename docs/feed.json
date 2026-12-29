@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0068",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0068.html",
+   "title": "[replicated] FCOS's improved ResNet-50-FPN 1x release reports 38.7 box AP in the authors' model zoo",
+   "content_text": "One outside implementation retrains the same named recipe and reaches the same score. MMDetection's FCOS row with the GN head and the improved tricks is 38.7 box AP, and its training log carries 12 per-epoch validation rows from a first-epoch loss, ending at epoch 12 with 0.387 box AP, 0.574 AP50, 0.418 AP75, 0.229 AP_S, 0.425 AP_M and 0.501 AP_L. Its config matches the recipe flags the authors use, with normalized regression targets, centerness on the regression branch, center sampling and GIoU loss, initialised from the caffe-style ImageNet ResNet-50. The protocols are close but not identical, and the entry says so: the authors' table labels its AP column minival and its config trains on the 2014 train and valminusminival sets with 90,000 iterations, while the reproduction uses the COCO 2017 dataset config over 12 epochs, and nobody has compared the two annotation manifests or every schedule setting. So this is one logged retrain in a separate codebase whose score matches the zoo's, not a rerun of the released checkpoint and not a reproduction of the ICCV paper's table, which the entry does not cite as a claim source.",
+   "date_modified": "2026-12-30T00:00:00Z"
+  },
+  {
    "id": "CL-0066",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html",
    "title": "[replicated] DINO's 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs",

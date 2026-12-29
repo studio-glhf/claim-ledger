@@ -77,6 +77,7 @@
 - [CL-0065: Deformable DETR's base ResNet-50 configuration reaches 43.8 box AP on COCO val2017 in 50 epochs, 44.5 in the authors' README](https://studio-glhf.github.io/claim-ledger/claims/CL-0065.html): Replicated
 - [CL-0066: DINO's 4-scale ResNet-50 configuration reaches 49.0 box AP on COCO val2017 in 12 epochs](https://studio-glhf.github.io/claim-ledger/claims/CL-0066.html): Replicated
 - [CL-0067: Detectron2's Mask R-CNN R50-FPN 1x baseline reports 38.6 box AP and 35.2 mask AP on COCO val2017](https://studio-glhf.github.io/claim-ledger/claims/CL-0067.html): Replicated
+- [CL-0068: FCOS's improved ResNet-50-FPN 1x release reports 38.7 box AP in the authors' model zoo](https://studio-glhf.github.io/claim-ledger/claims/CL-0068.html): Replicated
 
 ## Corrections
 

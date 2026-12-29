@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "claims": [
   {
    "id": "CL-0001",
@@ -2901,6 +2901,55 @@
    },
    "last_checked": "2026-12-29",
    "checked_by": "Claim Ledger, checked against MODEL_ZOO.md, the Arcon Corporation evaluation page and the MMDetection Mask R-CNN config page"
+  },
+  {
+   "id": "CL-0068",
+   "title": "FCOS's improved ResNet-50-FPN 1x release reports 38.7 box AP in the authors' model zoo",
+   "claim": "The FCOS authors' repository lists FCOS_imprv_R_50_FPN_1x at 38.7 AP, without multi-scale training, at 44ms per image, in a table whose AP column is labelled minival. The configuration behind it enables normalized regression targets, centerness on the regression branch, center sampling with radius 1.5 and GIoU loss, trains on coco_2014_train plus coco_2014_valminusminival and tests on coco_2014_minival, with 16 images per batch and 90,000 iterations, initialised from an ImageNet MSRA ResNet-50. This is the zoo's released-checkpoint result and is not a row from the original paper's table.",
+   "method": "FCOS with the improved recipe, ResNet-50-FPN, 1x schedule, authors' released checkpoint",
+   "benchmark": "COCO box AP (authors' zoo reports it on minival)",
+   "source": {
+    "label": "FCOS repository, trained models table and configs/fcos/fcos_imprv_R_50_FPN_1x.yaml",
+    "url": "https://github.com/tianzhi0549/FCOS"
+   },
+   "paper": null,
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "A zoo number and a retrain in another codebase can agree on the score and still differ on the split. Here the authors' AP column is labelled minival and its config trains on the 2014 train and valminusminival sets, while the reproduction uses the COCO 2017 config, so the agreement is on a matched score in a separate implementation, not on an identical protocol.",
+   "summary": "One outside implementation retrains the same named recipe and reaches the same score. MMDetection's FCOS row with the GN head and the improved tricks is 38.7 box AP, and its training log carries 12 per-epoch validation rows from a first-epoch loss, ending at epoch 12 with 0.387 box AP, 0.574 AP50, 0.418 AP75, 0.229 AP_S, 0.425 AP_M and 0.501 AP_L. Its config matches the recipe flags the authors use, with normalized regression targets, centerness on the regression branch, center sampling and GIoU loss, initialised from the caffe-style ImageNet ResNet-50. The protocols are close but not identical, and the entry says so: the authors' table labels its AP column minival and its config trains on the 2014 train and valminusminival sets with 90,000 iterations, while the reproduction uses the COCO 2017 dataset config over 12 epochs, and nobody has compared the two annotation manifests or every schedule setting. So this is one logged retrain in a separate codebase whose score matches the zoo's, not a rerun of the released checkpoint and not a reproduction of the ICCV paper's table, which the entry does not cite as a claim source.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "Authors' trained-models table: FCOS_imprv_R_50_FPN_1x, no multi-scale training, 44ms per image, 38.7 AP, in a column labelled minival; config sets normalized regression targets, centerness on regression, center sampling radius 1.5, GIoU, and trains on coco_2014_train plus valminusminival, testing minival",
+     "url": "https://github.com/tianzhi0549/FCOS",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection FCOS results page: R-50 caffe with GN head and tricks at 1x, 38.7 box AP, config fcos_r50-caffe_fpn_gn-head-center-normbbox-centeronreg-giou_1x_coco",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/fcos/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection config: norm_on_bbox, centerness_on_reg, center_sampling, GIoULoss and an open-mmlab detectron2 resnet50_caffe initialisation",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/fcos/fcos_r50-caffe_fpn_gn-head-center-normbbox-centeronreg-giou_1x_coco.py",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "MMDetection training log: 12 per-epoch validation rows with first-epoch losses, final epoch 12 at bbox_mAP 0.387, AP50 0.574, AP75 0.418, AP_S 0.229, AP_M 0.425, AP_L 0.501",
+     "url": "https://download.openmmlab.com/mmdetection/v2.0/fcos/fcos_center-normbbox-centeronreg-giou_r50_caffe_fpn_gn-head_1x_coco/20210105_135818.log.json",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO box AP for the improved ResNet-50-FPN 1x recipe. The plain FCOS row at 36.6, the DCN variant at 42.3, the multi-scale 2x rows, the R-101 and X-101 rows and the authors' other zoo entries are different configurations and are excluded.",
+    "setup": "Authors: ImageNet MSRA ResNet-50, frozen batch norm, 16 images per batch, normalized regression targets, centerness on regression, center sampling radius 1.5, GIoU loss, 90,000 iterations with steps at 60,000 and 80,000, trained on the 2014 train and valminusminival sets and tested on minival. MMDetection: caffe-style detectron2 ResNet-50 initialisation, the same trick flags, a 1x schedule over 12 epochs on the COCO 2017 dataset config, with 12 validation rows in its log from epoch 1. The splits are named differently, no manifest comparison was made, and the iteration and epoch schedules differ, so the protocol match is close but not exact.",
+    "author_overlap": "The FCOS authors are Tian, Shen, Chen and He; MMDetection is OpenMMLab, with no shared authors. The reproduction is therefore an independent retrain, and it is a single logged run rather than several teams."
+   },
+   "last_checked": "2026-12-30",
+   "checked_by": "Claim Ledger, checked against the FCOS repository table and config, the MMDetection FCOS config and results page, and the training log"
   }
  ],
  "collections": {
