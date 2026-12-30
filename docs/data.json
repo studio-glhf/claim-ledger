@@ -2915,8 +2915,8 @@
    "paper": null,
    "status": "replicated",
    "collection": "landmark",
-   "landmark_note": "A zoo number and a retrain in another codebase can agree on the score and still differ on the split. Here the authors' AP column is labelled minival and its config trains on the 2014 train and valminusminival sets, while the reproduction uses the COCO 2017 config, so the agreement is on a matched score in a separate implementation, not on an identical protocol.",
-   "summary": "One outside implementation retrains the same named recipe and reaches the same score. MMDetection's FCOS row with the GN head and the improved tricks is 38.7 box AP, and its training log carries 12 per-epoch validation rows from a first-epoch loss, ending at epoch 12 with 0.387 box AP, 0.574 AP50, 0.418 AP75, 0.229 AP_S, 0.425 AP_M and 0.501 AP_L. Its config matches the recipe flags the authors use, with normalized regression targets, centerness on the regression branch, center sampling and GIoU loss, initialised from the caffe-style ImageNet ResNet-50. The protocols are close but not identical, and the entry says so: the authors' table labels its AP column minival and its config trains on the 2014 train and valminusminival sets with 90,000 iterations, while the reproduction uses the COCO 2017 dataset config over 12 epochs, and nobody has compared the two annotation manifests or every schedule setting. So this is one logged retrain in a separate codebase whose score matches the zoo's, not a rerun of the released checkpoint and not a reproduction of the ICCV paper's table, which the entry does not cite as a claim source.",
+   "landmark_note": "A zoo number and a retrain in another codebase can agree on the score and still differ on the split. Here the authors' AP column is labelled minival, and that manifest holds the same 5,000 images and 36,781 records as COCO 2017 val, so the evaluation side lines up; the training data, the iteration budget and the code still differ, so the agreement is a matched score on the same evaluation set rather than a protocol rerun.",
+   "summary": "One outside implementation retrains the same named recipe and reaches the same score. MMDetection's FCOS row with the GN head and the improved tricks is 38.7 box AP, and its training log carries 12 per-epoch validation rows from a first-epoch loss, ending at epoch 12 with 0.387 box AP, 0.574 AP50, 0.418 AP75, 0.229 AP_S, 0.425 AP_M and 0.501 AP_L. Its config matches the recipe flags the authors use, with normalized regression targets, centerness on the regression branch, center sampling and GIoU loss, initialised from the caffe-style ImageNet ResNet-50. The evaluation sets turn out to be the same: the minival manifest the authors' config names and the official instances_val2017.json hold the same 5,000 image IDs and the same 36,781 records as an unordered multiset of image, category, box coordinates and crowd flag, with identical counts in each of COCO's small, medium and large area buckets, 15,315, 12,569 and 8,897, and 416 records whose area differs only in the fifth decimal. The training side and the schedule still differ: the authors train on the 2014 train and valminusminival sets for 90,000 iterations, while the reproduction uses the COCO 2017 training config over 12 epochs, so the agreement is a matched score on the same evaluation set, not identical training data, code or schedule. So this is one logged retrain in a separate codebase whose score matches the zoo's, not a rerun of the released checkpoint and not a reproduction of the ICCV paper's table, which the entry does not cite as a claim source.",
    "evidence": [
     {
      "type": "repo",
@@ -2941,15 +2941,27 @@
      "label": "MMDetection training log: 12 per-epoch validation rows with first-epoch losses, final epoch 12 at bbox_mAP 0.387, AP50 0.574, AP75 0.418, AP_S 0.229, AP_M 0.425, AP_L 0.501",
      "url": "https://download.openmmlab.com/mmdetection/v2.0/fcos/fcos_center-normbbox-centeronreg-giou_r50_caffe_fpn_gn-head_1x_coco/20210105_135818.log.json",
      "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Manifest comparison made for this entry: Detectron's instances_minival2014.json and the official instances_val2017.json both hold 5,000 images and 36,781 annotations, with identical image IDs, identical multisets of image, category, box and crowd flag, identical small/medium/large counts of 15,315/12,569/8,897, and 416 area values differing by about 5e-5",
+     "url": "https://dl.fbaipublicfiles.com/detectron/coco/coco_annotations_minival.tgz",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "COCO 2017 annotations archive used for the comparison: annotations_trainval2017.zip, instances_val2017.json",
+     "url": "https://cocodataset.org/#download",
+     "role": "adjacent"
     }
    ],
    "checks": {
     "task_match": "COCO box AP for the improved ResNet-50-FPN 1x recipe. The plain FCOS row at 36.6, the DCN variant at 42.3, the multi-scale 2x rows, the R-101 and X-101 rows and the authors' other zoo entries are different configurations and are excluded.",
-    "setup": "Authors: ImageNet MSRA ResNet-50, frozen batch norm, 16 images per batch, normalized regression targets, centerness on regression, center sampling radius 1.5, GIoU loss, 90,000 iterations with steps at 60,000 and 80,000, trained on the 2014 train and valminusminival sets and tested on minival. MMDetection: caffe-style detectron2 ResNet-50 initialisation, the same trick flags, a 1x schedule over 12 epochs on the COCO 2017 dataset config, with 12 validation rows in its log from epoch 1. The splits are named differently, no manifest comparison was made, and the iteration and epoch schedules differ, so the protocol match is close but not exact.",
+    "setup": "Authors: ImageNet MSRA ResNet-50, frozen batch norm, 16 images per batch, normalized regression targets, centerness on regression, center sampling radius 1.5, GIoU loss, 90,000 iterations with steps at 60,000 and 80,000, trained on the 2014 train and valminusminival sets and tested on minival. MMDetection: caffe-style detectron2 ResNet-50 initialisation, the same trick flags, a 1x schedule over 12 epochs on the COCO 2017 dataset config, with 12 validation rows in its log from epoch 1. The evaluation manifests are equivalent for box AP at the level checked here: both hold 5,000 images and 36,781 annotations, the image ID sets are identical, the annotation multisets match on image, category, box and crowd flag, the small, medium and large counts match at 15,315, 12,569 and 8,897, and 416 area values differ by about 5e-5. What still differs is the training data, the 90,000-iteration schedule against 12 epochs, and the codebase, and the comparison covers box records only, not segmentation masks or every raw annotation field.",
     "author_overlap": "The FCOS authors are Tian, Shen, Chen and He; MMDetection is OpenMMLab, with no shared authors. The reproduction is therefore an independent retrain, and it is a single logged run rather than several teams."
    },
    "last_checked": "2026-12-30",
-   "checked_by": "Claim Ledger, checked against the FCOS repository table and config, the MMDetection FCOS config and results page, and the training log"
+   "checked_by": "Claim Ledger, checked against the FCOS repository table and config, the MMDetection FCOS config and results page, the training log, and a manifest comparison of instances_minival2014.json against instances_val2017.json"
   }
  ],
  "collections": {
