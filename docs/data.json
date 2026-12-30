@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "claims": [
   {
    "id": "CL-0001",
@@ -2962,6 +2962,49 @@
    },
    "last_checked": "2026-12-30",
    "checked_by": "Claim Ledger, checked against the FCOS repository table and config, the MMDetection FCOS config and results page, the training log, and a manifest comparison of instances_minival2014.json against instances_val2017.json"
+  },
+  {
+   "id": "CL-0069",
+   "title": "Detectron2's RetinaNet R50-FPN 1x baseline reports 37.4 box AP on COCO val2017",
+   "claim": "Detectron2's model zoo reports its RetinaNet R50-FPN 1x baseline at 37.4 box AP, model id 190397773, among the baselines it documents as trained with detectron2 in September and October 2019, from configs/COCO-Detection/retinanet_R_50_FPN_1x.yaml. This is the zoo baseline and not a row from the Focal Loss for Dense Object Detection paper's table.",
+   "method": "RetinaNet, ResNet-50-FPN backbone, 1x schedule, Detectron2 model zoo baseline",
+   "benchmark": "COCO val2017 box AP",
+   "source": {
+    "label": "Detectron2 MODEL_ZOO.md, COCO Detection Baselines with RetinaNet",
+    "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md"
+   },
+   "paper": null,
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "Two different questions hide under whether a result reproduced: does the published checkpoint still score what the zoo says, and can the recipe be retrained to that score. Here the first was answered and the second was attempted under a changed budget and did not match, so the verdict covers the released checkpoint and the retrain stays context.",
+   "summary": "An outside user reproduced the checkpoint's score and failed to match it with a retrain, and the two results are kept apart. Running the official config with --eval-only on the published weights model_final_bfca0b.pkl, they report 37.424 box AP with 56.715 AP50, 40.272 AP75, 23.132 AP_S, 41.593 AP_M and 48.300 AP_L, which matches the zoo's 37.4. Their separate training run started from the ImageNet ResNet-50 with IMS_PER_BATCH 8 and BASE_LR 0.005 on four GPUs over the same 90,000 steps and reached 34.353 box AP, 53.280 AP50 and 36.583 AP75. A maintainer replied that a halved batch needs twice the iterations to reach similar results and pointed at the auto-scaling helper, and no corrected run was posted, so the roughly 3.07 point gap has no established cause and the entry does not attribute one. What the evidence supports is narrow: the published checkpoint scores what the zoo says when evaluated with the official code, which is a reproducibility check on the same code and weights rather than a portability check, while the retrain with a changed budget is context and not a verdict on the training recipe.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "MODEL_ZOO.md, COCO Detection Baselines with RetinaNet: R50 at 1x with 37.4 box AP and model id 190397773, from the September-October 2019 baselines",
+     "url": "https://github.com/facebookresearch/detectron2/blob/main/MODEL_ZOO.md",
+     "role": "adjacent"
+    },
+    {
+     "type": "issue",
+     "label": "Issue #2098: an outside user evaluates the published weights model_final_bfca0b.pkl with --eval-only and reports 37.424 AP with 56.715/40.272/23.132/41.593/48.300, and separately reports 34.353 AP from a run with IMS_PER_BATCH 8 and BASE_LR 0.005 over the same 90,000 steps; a maintainer replies that half the batch needs twice the iterations, with no corrected run posted",
+     "url": "https://github.com/facebookresearch/detectron2/issues/2098",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "Official config the baseline and the reproduction both name: configs/COCO-Detection/retinanet_R_50_FPN_1x.yaml",
+     "url": "https://github.com/facebookresearch/detectron2/blob/main/configs/COCO-Detection/retinanet_R_50_FPN_1x.yaml",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO val2017 box AP for the RetinaNet R50-FPN 1x baseline. The 3x row, the other backbones in the same section and the Focal Loss paper's own tables are outside this claim. The retrain at 34.353 is the same benchmark and config family but a different budget, so it is recorded as context rather than folded into the verdict.",
+    "setup": "The zoo baseline was trained with detectron2 in September and October 2019 on eight V100 GPUs. The outside evaluation ran the official config with --eval-only on the published checkpoint, so code, weights and evaluator are official. The retrain used four RTX 2080 Ti GPUs with IMS_PER_BATCH 8 and BASE_LR 0.005 over the same 90,000 iterations, half the batch and half the base learning rate of the baseline config, so its image exposure and schedule differ; no corrected run appears in the thread.",
+    "author_overlap": "The zoo and the config are Facebook AI's Detectron2. The reporter is an outside user with no documented link to Detectron2 or to the Focal Loss authors, and the reply in the thread is from a project maintainer, which is the project's own side rather than independent evidence. Since the evaluation used the official code and weights, the independence is in who ran it."
+   },
+   "last_checked": "2026-12-31",
+   "checked_by": "Claim Ledger, checked against MODEL_ZOO.md, the RetinaNet config and issue #2098 with its reported metrics tables"
   }
  ],
  "collections": {

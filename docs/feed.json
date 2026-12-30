@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0069",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0069.html",
+   "title": "[replicated] Detectron2's RetinaNet R50-FPN 1x baseline reports 37.4 box AP on COCO val2017",
+   "content_text": "An outside user reproduced the checkpoint's score and failed to match it with a retrain, and the two results are kept apart. Running the official config with --eval-only on the published weights model_final_bfca0b.pkl, they report 37.424 box AP with 56.715 AP50, 40.272 AP75, 23.132 AP_S, 41.593 AP_M and 48.300 AP_L, which matches the zoo's 37.4. Their separate training run started from the ImageNet ResNet-50 with IMS_PER_BATCH 8 and BASE_LR 0.005 on four GPUs over the same 90,000 steps and reached 34.353 box AP, 53.280 AP50 and 36.583 AP75. A maintainer replied that a halved batch needs twice the iterations to reach similar results and pointed at the auto-scaling helper, and no corrected run was posted, so the roughly 3.07 point gap has no established cause and the entry does not attribute one. What the evidence supports is narrow: the published checkpoint scores what the zoo says when evaluated with the official code, which is a reproducibility check on the same code and weights rather than a portability check, while the retrain with a changed budget is context and not a verdict on the training recipe.",
+   "date_modified": "2026-12-31T00:00:00Z"
+  },
+  {
    "id": "CL-0068",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0068.html",
    "title": "[replicated] FCOS's improved ResNet-50-FPN 1x release reports 38.7 box AP in the authors' model zoo",
