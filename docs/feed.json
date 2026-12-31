@@ -12,6 +12,13 @@
    "date_modified": "2026-12-31T00:00:00Z"
   },
   {
+   "id": "CL-0070",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0070.html",
+   "title": "[partial] YOLOX-S at 640 pixels reports 40.5 AP in the Megvii model zoo",
+   "content_text": "Three outside looks land near 40.5 without any of them landing on it cleanly. MMDetection's YOLOX-s row in its README states 40.5 and links a training log, but that log's 44 validation rows peak at 40.3, at epoch 295, and end at 40.3 at epoch 300, so the README figure is not corroborated by its own log. The same page says a retrain with the official Megvii code at commit 38c633 reached 40.3 for YOLOX-s and describes a 0.3 to 0.8 AP gap against the Megvii README across the model sizes. A separate parity project re-evaluates the converted weights on all 5,000 COCO val2017 images with its own fp32 per-image evaluator and reports 40.45, shown as 40.5 with a delta of -0.05 against the claimed number, but the page does not document which checkpoint file or conversion produced those weights, so it supports the number without pinning the artifact. A user issue reporting 38.0 with the same config is context only: the linked log was not inspected here and a maintainer replied that the project's own tests are correct, so no cause is attributed. The paper's 39.6 row is a different measurement and stays apart. The honest reading is a near match from one retrain and one re-evaluation, with no run landing on 40.5 and the remaining gap unexplained.",
+   "date_modified": "2026-12-31T00:00:00Z"
+  },
+  {
    "id": "CL-0068",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0068.html",
    "title": "[replicated] FCOS's improved ResNet-50-FPN 1x release reports 38.7 box AP in the authors' model zoo",

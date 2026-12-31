@@ -3005,6 +3005,67 @@
    },
    "last_checked": "2026-12-31",
    "checked_by": "Claim Ledger, checked against MODEL_ZOO.md, the RetinaNet config and issue #2098 with its reported metrics tables"
+  },
+  {
+   "id": "CL-0070",
+   "title": "YOLOX-S at 640 pixels reports 40.5 AP in the Megvii model zoo",
+   "claim": "The YOLOX repository's Standard Models table lists YOLOX-s at a 640 input size with 40.5 AP and 40.5 AP50, 9.8M parameters, 9.0 GFLOPs and 26.8 FPS. The paper's comparison table (v2) reports 39.6 AP for YOLOX-S against YOLOv5-S at 36.7, which is a different table and a different measurement, and it is kept separate from the zoo figure.",
+   "method": "YOLOX-S, 640-pixel input, COCO 2017, Megvii released checkpoint",
+   "benchmark": "COCO val2017 box AP",
+   "source": {
+    "label": "YOLOX repository, Standard Models table",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX"
+   },
+   "paper": "https://arxiv.org/abs/2107.08430",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "A zoo cell and a paper table can differ by almost a point for the same named model, and a project's own README can disagree with the log it links. Read the log rather than the table cell, and keep a re-evaluation of converted weights apart from a retrain.",
+   "summary": "Three outside looks land near 40.5 without any of them landing on it cleanly. MMDetection's YOLOX-s row in its README states 40.5 and links a training log, but that log's 44 validation rows peak at 40.3, at epoch 295, and end at 40.3 at epoch 300, so the README figure is not corroborated by its own log. The same page says a retrain with the official Megvii code at commit 38c633 reached 40.3 for YOLOX-s and describes a 0.3 to 0.8 AP gap against the Megvii README across the model sizes. A separate parity project re-evaluates the converted weights on all 5,000 COCO val2017 images with its own fp32 per-image evaluator and reports 40.45, shown as 40.5 with a delta of -0.05 against the claimed number, but the page does not document which checkpoint file or conversion produced those weights, so it supports the number without pinning the artifact. A user issue reporting 38.0 with the same config is context only: the linked log was not inspected here and a maintainer replied that the project's own tests are correct, so no cause is attributed. The paper's 39.6 row is a different measurement and stays apart. The honest reading is a near match from one retrain and one re-evaluation, with no run landing on 40.5 and the remaining gap unexplained.",
+   "evidence": [
+    {
+     "type": "repo",
+     "label": "YOLOX Standard Models table: YOLOX-s at 640 with 40.5 AP and 40.5 AP50, 9.8M parameters, 9.0 GFLOPs, 26.8 FPS, linked to the yolox_s.pth release",
+     "url": "https://github.com/Megvii-BaseDetection/YOLOX",
+     "role": "adjacent"
+    },
+    {
+     "type": "paper",
+     "label": "YOLOX paper v2 comparison table: YOLOX-S at 39.6 AP with 9.0M parameters and 26.8 GFLOPs, against YOLOv5-S at 36.7, a separate measurement from the zoo figure",
+     "url": "https://arxiv.org/abs/2107.08430",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "MMDetection YOLOX page: YOLOX-s row states 40.5 and links a log whose 44 validation rows peak at 40.3 and end at 40.3 at epoch 300; the page also reports 40.3 from a retrain with the official code at commit 38c633 and describes a 0.3 to 0.8 AP gap against the Megvii README",
+     "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/yolox/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "MMDetection YOLOX-s training log: 44 validation rows from an epoch-1 loss, best bbox_mAP 0.403 at epoch 295, final 0.403 at epoch 300 with AP50 0.591 and AP75 0.434",
+     "url": "https://download.openmmlab.com/mmdetection/v2.0/yolox/yolox_s_8x8_300e_coco/yolox_s_8x8_300e_coco_20211121_095711.log.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Vision Analysis port-fidelity page: LibreYOLO fp32 per-image re-evaluation on all 5,000 COCO val2017 images reports yolox-s at 40.5 shown, delta -0.05 against the claimed 40.5, with NMS IoU 0.65 and no documentation of the checkpoint conversion",
+     "url": "https://visionanalysis.org/parity",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "issue",
+     "label": "MMDetection issue #8200: a user reports 38.0 with the yolox_s_8x8_300e_coco config, links a log that was not inspected here, and a maintainer replies that the project's own tests are correct; no cause is established",
+     "url": "https://github.com/open-mmlab/mmdetection/issues/8200",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "COCO val2017 box AP for YOLOX-S at a 640 input. The paper's 39.6 comparison-table row, the other model sizes and the separate YOLOX-Tiny and Nano rows are excluded, as is the 38.0 issue, which is context without a pinned log.",
+    "setup": "Zoo: 640 input, 300-epoch COCO training, NMS IoU 0.65, released yolox_s.pth. MMDetection reimplementation: its linked log runs 44 validation rounds over 300 epochs and peaks at 40.3. MMDetection's official-code retrain at commit 38c633 reports 40.3. The parity project evaluates converted weights on all 5,000 images at fp32 with per-image inference and NMS IoU 0.65, but does not say which file or conversion it evaluated, so the artifact behind its 40.45 is not pinned.",
+    "author_overlap": "YOLOX is a Megvii project by Ge, Liu, Wang, Li and Sun; MMDetection is OpenMMLab and the parity page is a separate project, neither sharing authors with the YOLOX paper. The issue reporter is an outside user. The Megvii zoo figure is therefore first-party and every other number here is outside it."
+   },
+   "last_checked": "2026-12-31",
+   "checked_by": "Claim Ledger, checked against the YOLOX zoo table and paper, the MMDetection YOLOX page and log, the Vision Analysis parity page and issue #8200"
   }
  ],
  "collections": {
