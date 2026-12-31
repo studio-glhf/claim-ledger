@@ -3020,7 +3020,7 @@
    "status": "partially_replicated",
    "collection": "landmark",
    "landmark_note": "A zoo cell and a paper table can differ by almost a point for the same named model, and a project's own README can disagree with the log it links. Read the log rather than the table cell, and keep a re-evaluation of converted weights apart from a retrain.",
-   "summary": "Three outside looks land near 40.5 without any of them establishing it at full precision. MMDetection's YOLOX-s row in its README states 40.5 and links a training log, but that log's 44 validation rows peak at 40.3, at epoch 295, and end at 40.3 at epoch 300, so the README figure is not corroborated by its own log. The same page says a retrain with the official Megvii code at commit 38c633 reached 40.3 for YOLOX-s and describes a 0.3 to 0.8 AP gap against the Megvii README across the model sizes. A separate parity project re-evaluates the converted weights on all 5,000 COCO val2017 images with its own fp32 per-image evaluator and reports 40.45, shown as 40.5 with a delta of -0.05 against the claimed number, but the page does not document which checkpoint file or conversion produced those weights, so it supports the number without pinning the artifact. A user issue reporting 38.0 with the same config is context only: the linked log was not inspected here and a maintainer replied that the project's own tests are correct, so no cause is attributed. The paper's 39.6 row is a different measurement and stays apart. The honest reading is a near match from one retrain and one re-evaluation, with no independently logged run matching the zoo figure at full precision, since the retrain logs 40.3 and the re-evaluation's 40.45 is shown as 40.5 with its artifact unpinned, and with the remaining gap unexplained.",
+   "summary": "Three outside looks land near 40.5 without any of them establishing it at full precision. MMDetection's YOLOX-s row in its README states 40.5 and links a training log, but that log's 44 validation rows peak at 40.3, at epoch 295, and end at 40.3 at epoch 300, so the README figure is not corroborated by its own log. The same page says a retrain with the official Megvii code at commit 38c633 reached 40.3 for YOLOX-s and describes a 0.3 to 0.8 AP gap against the Megvii README across the model sizes. A separate parity project re-evaluates weights on all 5,000 COCO val2017 images with its own fp32 per-image evaluator at batch 1, 640 input, confidence 0.001 and NMS 0.65, and its run record gives mAP at 0.50:0.95 of 0.404489, shown on the site as 40.5 after rounding to hundredths; at one decimal the same score reads 40.4. The record names the downstream file LibreYOLOXs.pt and the software commit 24143e52, and the project's NOTICE says the weights are derived from Megvii YOLOX, but neither source pins the upstream release tag, the conversion or a hash, so the artifact is not tied to a specific upstream checkpoint. A user issue reporting 38.0 with the same config is context only: the linked log was not inspected here and a maintainer replied that the project's own tests are correct, so no cause is attributed. The paper's 39.6 row is a different measurement and stays apart. The honest reading is a near match from one retrain at 40.3 and one re-evaluation at 0.404489, with the score sitting 0.05 below the displayed reference while the zoo publishes no unrounded reference, so the artifact gap rather than decimal equality is the meaningful limit, and with the remaining gap unexplained.",
    "evidence": [
     {
      "type": "repo",
@@ -3048,7 +3048,7 @@
     },
     {
      "type": "other",
-     "label": "Vision Analysis port-fidelity page: LibreYOLO fp32 per-image re-evaluation on all 5,000 COCO val2017 images reports yolox-s at 40.5 shown, delta -0.05 against the claimed 40.5, with NMS IoU 0.65 and no documentation of the checkpoint conversion",
+     "label": "Vision Analysis port-fidelity page: LibreYOLO fp32 per-image re-evaluation on all 5,000 COCO val2017 images shows yolox-s at 40.5 with a delta of -0.05 against the claimed 40.5, at NMS IoU 0.65",
      "url": "https://visionanalysis.org/parity",
      "role": "independent_attempt"
     },
@@ -3056,6 +3056,18 @@
      "type": "issue",
      "label": "MMDetection issue #8200: a user reports 38.0 with the yolox_s_8x8_300e_coco config, links a log that was not inspected here, and a maintainer replies that the project's own tests are correct; no cause is established",
      "url": "https://github.com/open-mmlab/mmdetection/issues/8200",
+     "role": "adjacent"
+    },
+    {
+     "type": "other",
+     "label": "Underlying run record for that re-evaluation: weights file LibreYOLOXs.pt, libreyolo commit 24143e52, coco2017 val2017 over 5,000 images at batch 1, 640 input, confidence 0.001, NMS 0.65, max 300 detections, fp32 on an RTX 5070 Ti, mAP@.50:.95 0.404489 with AP50 0.592505 and AP75 0.437951",
+     "url": "https://raw.githubusercontent.com/LibreYOLO/vision-analysis-benchmark/25c39d6e275722b9c598ba43140f25bb13df777b/results_parity/yolox-s__pytorch__cuda__nvidia_geforce_rtx_5070_ti__20260605T012314007988Z.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "NOTICE for the evaluated weights: LibreYOLOX weights derived from YOLOX (Megvii), Apache 2.0, with no upstream release tag, conversion step or hash named",
+     "url": "https://huggingface.co/LibreYOLO/LibreYOLOXs/raw/main/NOTICE",
      "role": "adjacent"
     }
    ],
