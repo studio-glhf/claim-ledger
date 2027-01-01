@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0072",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0072.html",
+   "title": "[replicated] RT-DETR-R50 with a ResNet-50-vd backbone reports 53.1 box AP on COCO val2017",
+   "content_text": "One outside implementation retrains the model and matches the figure, and its own numbers come with a range worth recording. The port is a separate MMDetection implementation by an outside contributor, still an open pull request, whose released training log runs the R50-vd configuration for 72 epochs from an epoch-1 loss, validating on instances_val2017, and ends at 53.05 box AP at epoch 72 with a best of 53.11 at epoch 64; the final row also gives AP50 71.28, AP75 57.29, AP_S 34.87, AP_M 57.69 and AP_L 70.31. The log reports four RTX 5090 GPUs with a dataloader batch of 4, so 16 images in total, while the release asset is named 1xb16 and the config and work directory are named 8xb2: all three labels agree on a total batch of 16 and disagree on the split, which is recorded rather than resolved. The same contributor reports a separate run in the pull request, one V100 under AMP with total batch 16, where this architecture fluctuates between 52.9 and 53.1, so the two results are grouped as one outside implementation and not as two independent teams. Box AP is the only thing checked here: the 108 FPS on T4 figure and the HGNetv2-L row are not.",
+   "date_modified": "2027-01-02T00:00:00Z"
+  },
+  {
    "id": "CL-0071",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html",
    "title": "[replicated] SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale",

@@ -85,6 +85,7 @@ The ledger currently tracks reproduction status for claims in robot learning, VL
 - **CL-0069** (RetinaNet, ResNet-50-FPN backbone, 1x schedule, Detectron2 model zoo baseline, COCO val2017 box AP): Detectron2's RetinaNet R50-FPN 1x baseline reports 37.4 box AP on COCO val2017 — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0069.html)
 - **CL-0070** (YOLOX-S, 640-pixel input, COCO 2017, Megvii released checkpoint, COCO val2017 box AP): YOLOX-S at 640 pixels reports 40.5 AP in the Megvii model zoo — partially replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0070.html)
 - **CL-0071** (SegFormer-B0 (MiT-B0 encoder), ADE20K semantic segmentation, 512x512 training, single-scale evaluation, ADE20K validation mIoU): SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html)
+- **CL-0072** (RT-DETR-R50 (ResNet-50-vd), 640 input, 6x schedule, COCO 2017, COCO val2017 box AP): RT-DETR-R50 with a ResNet-50-vd backbone reports 53.1 box AP on COCO val2017 — replicated. [Entry](https://studio-glhf.github.io/claim-ledger/claims/CL-0072.html)
 <!-- claims-list:end -->
 
 Models and benchmarks mentioned: OpenVLA, OpenVLA-OFT, Octo (Octo-Small, Octo-Base), RT-1-X, RT-2, RT-2-X, Diffusion Policy, ACT (Action Chunking with Transformers), LeRobot ports of Pi0 and Pi0.5; LIBERO (Spatial, Object, Goal, Long), Push-T, ALOHA sim Cube Transfer and Bimanual Insertion, Open X-Embodiment (OXE), BridgeData V2, SIMPLER real-to-sim evaluation.
