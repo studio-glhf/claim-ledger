@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0071: SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale | Claim Ledger</title>
+<meta name="description" content="An outside port retrains the model and lands on the published single-scale figure. MMSegmentation&#x27;s SegFormer support, added in pull request 599 by an...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0071: SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale">
+<meta property="og:description" content="An outside port retrains the model and lands on the published single-scale figure. MMSegmentation&#x27;s SegFormer support, added in pull request 599 by an...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale", "description": "An outside port retrains the model and lands on the published single-scale figure. MMSegmentation's SegFormer support, added in pull request 599 by an outside contributor and merged in August 2021, tr", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0071</p>
+  <article class="card" id="CL-0071">
+    <div class="meta"><span class="pill replicated">Replicated</span> <span class="pill untested">Landmark</span> CL-0071 &middot; SegFormer-B0 (MiT-B0 encoder), ADE20K semantic segmentation, 512x512 training, single-scale evaluation &middot; ADE20K validation mIoU</div>
+    <h1 class="claim-title">SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale</h1>
+    <p class="claim"><b>Claim:</b> Xie et al. (SegFormer, Table 2 and the ADE20K discussion) report SegFormer-B0, the MiT-B0 encoder with the lightweight MLP decoder, at 37.4 mIoU on ADE20K validation at single scale, with 3.8M parameters and 8.4G FLOPs. Table 1(a) lists the same model at 37.4 single-scale and 38.0 multi-scale. <a href="https://arxiv.org/html/2105.15203v3" rel="noopener">(Xie et al., SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers, Table 2)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> Segmentation scores move with the test-time protocol: single scale, multi-scale with flip, and the resize scheme all change the number. A matching single-scale figure has to be compared only against a single-scale figure with the transform named, or the comparison is between two different measurements.</p>
+    <p class="claim"><b>What independent attempts found:</b> An outside port retrains the model and lands on the published single-scale figure. MMSegmentation&#x27;s SegFormer support, added in pull request 599 by an outside contributor and merged in August 2021, trains a MiT-B0 encoder with the SegFormer head at 512x512 for 160,000 iterations from pretrained backbone weights, and its results page lists 37.41 single-scale against the paper&#x27;s 37.4, with a separate 38.34 for multi-scale plus flip and a 38.1 row for an aligned-resize variant. The linked training log backs the single-scale number: 3,190 training records running from a loss of 4.06 at the first logged iteration, 50, to 0.46 at 159,950, and 10 validation entries rising to mIoU 0.3741 with mAcc 0.4844 and aAcc 0.777. The two higher rows are excluded here because they are different test protocols, and the preprocessing is not asserted to be identical to the authors&#x27; own transforms, only that the port uses its Normal resize setting at the same 512x512 input. This is a retrain of the segmentation model from pretrained MiT-B0 weights, not a reproduction of the backbone pretraining. The official repository&#x27;s issue 54, where a user reports 36.8 with MMSegmentation without pinning the setup, is recorded as context only.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/open-mmlab/mmsegmentation/blob/main/configs/segformer/README.md" rel="noopener">MMSegmentation SegFormer results page: MIT-B0 at 512x512 over 160,000 iterations, 37.41 single-scale and 38.34 multi-scale plus flip, plus an AlignedResize row at 38.1</a></li>
+    <li><a href="https://github.com/open-mmlab/mmsegmentation/pull/599" rel="noopener">Pull request 599 by an outside contributor adding the SegFormer decode head and training configs, merged 2021-08-13</a></li>
+    <li><a href="https://download.openmmlab.com/mmsegmentation/v0.5/segformer/segformer_mit-b0_512x512_160k_ade20k/segformer_mit-b0_512x512_160k_ade20k_20210726_101530.log.json" rel="noopener">Training log for the MIT-B0 run: 3,190 training records from loss 4.06 at iteration 50 to 0.46 at 159,950, and 10 validation entries ending at mIoU 0.3741, mAcc 0.4844, aAcc 0.777</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/html/2105.15203v3" rel="noopener">Table 2 and the ADE20K discussion: SegFormer-B0 at 37.4 mIoU single-scale with 3.8M parameters and 8.4G FLOPs; Table 1(a) gives 37.4 single-scale and 38.0 multi-scale</a></li>
+    <li><a href="https://github.com/NVlabs/SegFormer/issues/54" rel="noopener">Official repository issue 54: a user reports 36.8 mIoU with MMSegmentation on ade160k without pinning the setup, with replies that add no measurement; context only</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> ADE20K validation mIoU for SegFormer-B0 at single scale. The 38.34 multi-scale plus flip row, the 38.1 aligned-resize row, the B1 to B5 sizes and the Cityscapes rows are different measurements or models and are excluded, as is the 36.8 issue, which pins no setup.</li>
+    <li><b>Setup:</b> Paper: 512x512 training on ADE20K for 160,000 iterations, evaluated at single scale, 3.8M parameters and 8.4G FLOPs. MMSegmentation: 8 GPUs by 2 images, 160,000 iterations, 512x512 input, Normal resize, MiT-B0 pretrained backbone, with 3,190 training records and 10 validation entries in the log. The port&#x27;s transforms are not asserted identical to the authors&#x27; own pipeline, only that the input size and the single-scale evaluation match.</li>
+    <li><b>Author overlap:</b> SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port was contributed by clownrat6, so no author overlap exists and the retrain is independent of the paper&#x27;s authors. The 36.8 issue is an outside user, not a second measurement.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0071](https://studio-glhf.github.io/claim-ledger/badges/CL-0071.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html)</code>
+    <p class="meta">Last checked 2027-01-01. Claim Ledger, checked against the SegFormer paper, the MMSegmentation SegFormer page, pull request 599, the training log and issue 54.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>

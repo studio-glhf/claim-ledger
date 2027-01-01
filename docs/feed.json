@@ -5,6 +5,13 @@
  "feed_url": "https://studio-glhf.github.io/claim-ledger/feed.json",
  "items": [
   {
+   "id": "CL-0071",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html",
+   "title": "[replicated] SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale",
+   "content_text": "An outside port retrains the model and lands on the published single-scale figure. MMSegmentation's SegFormer support, added in pull request 599 by an outside contributor and merged in August 2021, trains a MiT-B0 encoder with the SegFormer head at 512x512 for 160,000 iterations from pretrained backbone weights, and its results page lists 37.41 single-scale against the paper's 37.4, with a separate 38.34 for multi-scale plus flip and a 38.1 row for an aligned-resize variant. The linked training log backs the single-scale number: 3,190 training records running from a loss of 4.06 at the first logged iteration, 50, to 0.46 at 159,950, and 10 validation entries rising to mIoU 0.3741 with mAcc 0.4844 and aAcc 0.777. The two higher rows are excluded here because they are different test protocols, and the preprocessing is not asserted to be identical to the authors' own transforms, only that the port uses its Normal resize setting at the same 512x512 input. This is a retrain of the segmentation model from pretrained MiT-B0 weights, not a reproduction of the backbone pretraining. The official repository's issue 54, where a user reports 36.8 with MMSegmentation without pinning the setup, is recorded as context only.",
+   "date_modified": "2027-01-01T00:00:00Z"
+  },
+  {
    "id": "CL-0069",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0069.html",
    "title": "[replicated] Detectron2's RetinaNet R50-FPN 1x baseline reports 37.4 box AP on COCO val2017",

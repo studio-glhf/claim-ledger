@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "claims": [
   {
    "id": "CL-0001",
@@ -3078,6 +3078,61 @@
    },
    "last_checked": "2026-12-31",
    "checked_by": "Claim Ledger, checked against the YOLOX zoo table and paper, the MMDetection YOLOX page and log, the Vision Analysis parity page and issue #8200"
+  },
+  {
+   "id": "CL-0071",
+   "title": "SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale",
+   "claim": "Xie et al. (SegFormer, Table 2 and the ADE20K discussion) report SegFormer-B0, the MiT-B0 encoder with the lightweight MLP decoder, at 37.4 mIoU on ADE20K validation at single scale, with 3.8M parameters and 8.4G FLOPs. Table 1(a) lists the same model at 37.4 single-scale and 38.0 multi-scale.",
+   "method": "SegFormer-B0 (MiT-B0 encoder), ADE20K semantic segmentation, 512x512 training, single-scale evaluation",
+   "benchmark": "ADE20K validation mIoU",
+   "source": {
+    "label": "Xie et al., SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers, Table 2",
+    "url": "https://arxiv.org/html/2105.15203v3"
+   },
+   "paper": "https://arxiv.org/abs/2105.15203",
+   "status": "replicated",
+   "collection": "landmark",
+   "landmark_note": "Segmentation scores move with the test-time protocol: single scale, multi-scale with flip, and the resize scheme all change the number. A matching single-scale figure has to be compared only against a single-scale figure with the transform named, or the comparison is between two different measurements.",
+   "summary": "An outside port retrains the model and lands on the published single-scale figure. MMSegmentation's SegFormer support, added in pull request 599 by an outside contributor and merged in August 2021, trains a MiT-B0 encoder with the SegFormer head at 512x512 for 160,000 iterations from pretrained backbone weights, and its results page lists 37.41 single-scale against the paper's 37.4, with a separate 38.34 for multi-scale plus flip and a 38.1 row for an aligned-resize variant. The linked training log backs the single-scale number: 3,190 training records running from a loss of 4.06 at the first logged iteration, 50, to 0.46 at 159,950, and 10 validation entries rising to mIoU 0.3741 with mAcc 0.4844 and aAcc 0.777. The two higher rows are excluded here because they are different test protocols, and the preprocessing is not asserted to be identical to the authors' own transforms, only that the port uses its Normal resize setting at the same 512x512 input. This is a retrain of the segmentation model from pretrained MiT-B0 weights, not a reproduction of the backbone pretraining. The official repository's issue 54, where a user reports 36.8 with MMSegmentation without pinning the setup, is recorded as context only.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "Table 2 and the ADE20K discussion: SegFormer-B0 at 37.4 mIoU single-scale with 3.8M parameters and 8.4G FLOPs; Table 1(a) gives 37.4 single-scale and 38.0 multi-scale",
+     "url": "https://arxiv.org/html/2105.15203v3",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "MMSegmentation SegFormer results page: MIT-B0 at 512x512 over 160,000 iterations, 37.41 single-scale and 38.34 multi-scale plus flip, plus an AlignedResize row at 38.1",
+     "url": "https://github.com/open-mmlab/mmsegmentation/blob/main/configs/segformer/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "issue",
+     "label": "Pull request 599 by an outside contributor adding the SegFormer decode head and training configs, merged 2021-08-13",
+     "url": "https://github.com/open-mmlab/mmsegmentation/pull/599",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Training log for the MIT-B0 run: 3,190 training records from loss 4.06 at iteration 50 to 0.46 at 159,950, and 10 validation entries ending at mIoU 0.3741, mAcc 0.4844, aAcc 0.777",
+     "url": "https://download.openmmlab.com/mmsegmentation/v0.5/segformer/segformer_mit-b0_512x512_160k_ade20k/segformer_mit-b0_512x512_160k_ade20k_20210726_101530.log.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "issue",
+     "label": "Official repository issue 54: a user reports 36.8 mIoU with MMSegmentation on ade160k without pinning the setup, with replies that add no measurement; context only",
+     "url": "https://github.com/NVlabs/SegFormer/issues/54",
+     "role": "adjacent"
+    }
+   ],
+   "checks": {
+    "task_match": "ADE20K validation mIoU for SegFormer-B0 at single scale. The 38.34 multi-scale plus flip row, the 38.1 aligned-resize row, the B1 to B5 sizes and the Cityscapes rows are different measurements or models and are excluded, as is the 36.8 issue, which pins no setup.",
+    "setup": "Paper: 512x512 training on ADE20K for 160,000 iterations, evaluated at single scale, 3.8M parameters and 8.4G FLOPs. MMSegmentation: 8 GPUs by 2 images, 160,000 iterations, 512x512 input, Normal resize, MiT-B0 pretrained backbone, with 3,190 training records and 10 validation entries in the log. The port's transforms are not asserted identical to the authors' own pipeline, only that the input size and the single-scale evaluation match.",
+    "author_overlap": "SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port was contributed by clownrat6, so no author overlap exists and the retrain is independent of the paper's authors. The 36.8 issue is an outside user, not a second measurement."
+   },
+   "last_checked": "2027-01-01",
+   "checked_by": "Claim Ledger, checked against the SegFormer paper, the MMSegmentation SegFormer page, pull request 599, the training log and issue 54"
   }
  ],
  "collections": {
