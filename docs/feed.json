@@ -19,6 +19,13 @@
    "date_modified": "2027-01-02T00:00:00Z"
   },
   {
+   "id": "CL-0074",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0074.html",
+   "title": "[not reproduced] Swin-T with a UPerNet head reports 46.1 mIoU on ADE20K validation under six-resolution multi-scale inference",
+   "content_text": "No released run reaches 46.1, and the authors' own released implementation lands 0.29 below it on the comparable protocol. The paper's appendix names mmsegmentation as its segmentation framework and states the recipe plainly: AdamW at 6e-5, weight decay 0.01, linear learning-rate decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160,000 iterations, mmsegmentation's default random flip, rescale between 0.5 and 2 and photometric distortion, stochastic depth 0.2, and Swin-T at a 512 input from ImageNet-1K weights. The authors' own semantic-segmentation repository lists Swin-T at 44.51 single scale and 45.81 multi-scale plus flip, and its released log backs the single-scale figure: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4451, aAcc 0.8109 and mAcc 0.5561. MMSegmentation's own retrain is a near copy: 44.41 single scale and 45.79 multi-scale plus flip, and its log carries the same shape, 3,190 training records from 50 to 159,950 and 10 validation entries ending at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596. The two single-scale runs therefore agree within 0.10 of each other while both sit 1.59 to 1.69 below the paper, and their multi-scale-plus-flip rows sit 0.29 to 0.31 below it. Two stated differences could account for part of that: the paper gives stochastic depth 0.2 for all Swin models while both released configs set drop path rate 0.3, and the paper's multi-scale pass is not stated to include a horizontal flip, which the 45.79 and 45.81 rows do include. Nothing here shows the claim false, and no erratum or author comment on the 46.1 was found; the gap is recorded as unexplained. The scope is a retrain of the segmentation model from ImageNet-1K Swin-T weights, not of the backbone pretraining.",
+   "date_modified": "2027-01-02T00:00:00Z"
+  },
+  {
    "id": "CL-0071",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html",
    "title": "[replicated] SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale",

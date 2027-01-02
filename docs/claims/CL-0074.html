@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CL-0074: Swin-T with a UPerNet head reports 46.1 mIoU on ADE20K validation under six-resolution multi-scale inference | Claim Ledger</title>
+<meta name="description" content="No released run reaches 46.1, and the authors&#x27; own released implementation lands 0.29 below it on the comparable protocol. The paper&#x27;s appendix names...">
+<link rel="canonical" href="https://studio-glhf.github.io/claim-ledger/claims/CL-0074.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Claim Ledger">
+<meta property="og:title" content="CL-0074: Swin-T with a UPerNet head reports 46.1 mIoU on ADE20K validation under six-resolution multi-scale inference">
+<meta property="og:description" content="No released run reaches 46.1, and the authors&#x27; own released implementation lands 0.29 below it on the comparable protocol. The paper&#x27;s appendix names...">
+<meta property="og:url" content="https://studio-glhf.github.io/claim-ledger/claims/CL-0074.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Swin-T with a UPerNet head reports 46.1 mIoU on ADE20K validation under six-resolution multi-scale inference", "description": "No released run reaches 46.1, and the authors' own released implementation lands 0.29 below it on the comparable protocol. The paper's appendix names mmsegmentation as its segmentation framework and s", "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0074.html", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "studio-glhf"}, "isPartOf": {"@type": "WebSite", "name": "Claim Ledger", "url": "https://studio-glhf.github.io/claim-ledger/"}}</script>
+</head>
+<body>
+<main class="wrap">
+  <p class="meta" style="margin-top:16px"><a href="../">Claim Ledger</a> / CL-0074</p>
+  <article class="card" id="CL-0074">
+    <div class="meta"><span class="pill not_reproduced">Not reproduced</span> <span class="pill untested">Landmark</span> CL-0074 &middot; UPerNet with a Swin-T backbone, ADE20K semantic segmentation, 512x512 training, multi-scale evaluation over six resolutions &middot; ADE20K validation mIoU</div>
+    <h1 class="claim-title">Swin-T with a UPerNet head reports 46.1 mIoU on ADE20K validation under six-resolution multi-scale inference</h1>
+    <p class="claim"><b>Claim:</b> Liu et al. (Swin Transformer, Table 3) report Swin-T with a UPerNet head at 46.1 mIoU on ADE20K validation, with 60M parameters, 945G FLOPs and 18.5 FPS, and appendix A2.3 states that inference uses a multi-scale test over 0.5, 0.75, 1.0, 1.25, 1.5 and 1.75 times the training resolution. Table 3 lists no test-set score for this row. The Swin-S row at 49.3, the ImageNet-22K Swin-B and Swin-L rows at 51.6 and 53.5, the abstract&#x27;s 53.5 headline and the classification and detection tables are different models or measurements and sit outside this claim. <a href="https://arxiv.org/abs/2103.14030" rel="noopener">(Liu et al., Swin Transformer: Hierarchical Vision Transformer using Shifted Windows, Table 3 and appendix A2.3)</a></p>
+    <p class="claim"><b>Why this landmark matters:</b> A segmentation table with no protocol column invites the wrong comparison: this 46.1 is a six-resolution multi-scale number stated only in the appendix, while every released retrain reports 44.4 to 44.5 single scale. Compare like protocol to like, and when even the authors&#x27; own released run sits below the published figure, record the gap rather than splitting it.</p>
+    <p class="claim"><b>What independent attempts found:</b> No released run reaches 46.1, and the authors&#x27; own released implementation lands 0.29 below it on the comparable protocol. The paper&#x27;s appendix names mmsegmentation as its segmentation framework and states the recipe plainly: AdamW at 6e-5, weight decay 0.01, linear learning-rate decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160,000 iterations, mmsegmentation&#x27;s default random flip, rescale between 0.5 and 2 and photometric distortion, stochastic depth 0.2, and Swin-T at a 512 input from ImageNet-1K weights. The authors&#x27; own semantic-segmentation repository lists Swin-T at 44.51 single scale and 45.81 multi-scale plus flip, and its released log backs the single-scale figure: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4451, aAcc 0.8109 and mAcc 0.5561. MMSegmentation&#x27;s own retrain is a near copy: 44.41 single scale and 45.79 multi-scale plus flip, and its log carries the same shape, 3,190 training records from 50 to 159,950 and 10 validation entries ending at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596. The two single-scale runs therefore agree within 0.10 of each other while both sit 1.59 to 1.69 below the paper, and their multi-scale-plus-flip rows sit 0.29 to 0.31 below it. Two stated differences could account for part of that: the paper gives stochastic depth 0.2 for all Swin models while both released configs set drop path rate 0.3, and the paper&#x27;s multi-scale pass is not stated to include a horizontal flip, which the 45.79 and 45.81 rows do include. Nothing here shows the claim false, and no erratum or author comment on the 46.1 was found; the gap is recorded as unexplained. The scope is a retrain of the segmentation model from ImageNet-1K Swin-T weights, not of the backbone pretraining.</p>
+    <h2 class="evh">Independent attempts</h2>
+  <ul class="ev">
+    <li><a href="https://github.com/open-mmlab/mmsegmentation/blob/main/configs/swin/README.md" rel="noopener">MMSegmentation Swin page and metafile: UPerNet Swin-T at 512x512, batch 16 over 160,000 iterations, 44.41 mIoU single scale and 45.79 multi-scale plus flip</a></li>
+    <li><a href="https://download.openmmlab.com/mmsegmentation/v0.5/swin/upernet_swin_tiny_patch4_window7_512x512_160k_ade20k_pretrain_224x224_1K/upernet_swin_tiny_patch4_window7_512x512_160k_ade20k_pretrain_224x224_1K_20210531_112542.log.json" rel="noopener">MMSegmentation training log for that run: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596, on eight V100-32GB cards with PyTorch 1.8.0</a></li>
+    <li><a href="https://github.com/open-mmlab/mmsegmentation/blob/main/configs/swin/swin-tiny-patch4-window7-in1k-pre_upernet_8xb2-160k_ade20k-512x512.py" rel="noopener">MMSegmentation config for that run: AdamW at 6e-5 with weight decay 0.01 and no decay on position embeddings and norms, LinearLR warmup for 1,500 iterations then PolyLR power 1.0 to 160,000, drop path rate 0.3, Swin-T at a 512 crop from ImageNet-1K weights</a></li>
+  </ul>
+  <h2 class="evh">Related evidence</h2>
+  <ul class="ev">
+    <li><a href="https://arxiv.org/abs/2103.14030" rel="noopener">Table 3: UPerNet with Swin-T at 46.1 mIoU on ADE20K val, 60M parameters, 945G FLOPs, 18.5 FPS, with no test-set score; appendix A2.3 gives AdamW 6e-5, weight decay 0.01, linear decay, 1,500-iteration warmup, 8 GPUs by 2 images for 160K iterations, stochastic depth 0.2 and a six-resolution multi-scale test</a></li>
+    <li><a href="https://github.com/SwinTransformer/Swin-Transformer-Semantic-Segmentation" rel="noopener">Authors&#x27; Swin semantic-segmentation repository: Swin-T UPerNet at 44.51 single scale and 45.81 multi-scale plus flip, 60M parameters, 945G FLOPs, with the config setting drop path rate 0.3 and AdamW 6e-5 over 160K iterations</a></li>
+    <li><a href="https://github.com/SwinTransformer/storage/releases/download/v1.0.1/upernet_swin_tiny_patch4_window7_512x512.log.json" rel="noopener">Authors&#x27; released training log for Swin-T UPerNet: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4451, aAcc 0.8109 and mAcc 0.5561, on eight V100-16GB cards</a></li>
+  </ul>
+  <h2 class="evh">Task, setup and author-overlap notes</h2>
+  <ul class="ev">
+    <li><b>Task match:</b> ADE20K validation mIoU for UPerNet with a Swin-T backbone. The Swin-S, Swin-B and Swin-L rows, the ImageNet-22K variants at a 640 input, the 53.5 abstract headline, and the classification and detection tables are different models or measurements and are excluded, as are the single-scale rows of the released configs, which the paper does not publish a counterpart to.</li>
+    <li><b>Setup:</b> Paper: mmsegmentation as the base framework, AdamW 6e-5, weight decay 0.01, linear decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160K iterations, mmsegmentation default augmentation of random flip, rescale 0.5 to 2 and photometric distortion, stochastic depth 0.2, Swin-T at 512 from ImageNet-1K, and a six-resolution multi-scale test at inference. Authors&#x27; repository: the same optimizer, schedule and augmentation at 512, but drop path rate 0.3, and its reported rows are 44.51 single scale and 45.81 multi-scale plus flip. MMSegmentation: the same optimizer, warmup, schedule and augmentation, drop path rate 0.3, a converted ImageNet-1K Swin-T checkpoint, and 44.41 single scale and 45.79 multi-scale plus flip. The paper states no single-scale figure, so the closest comparable pair is 46.1 against 45.79 to 45.81, with the flip in the released rows unstated in the paper.</li>
+    <li><b>Author overlap:</b> Swin Transformer is by Liu, Lin, Cao, Hu, Wei, Zhang, Lin and Guo, and the paper&#x27;s segmentation numbers were produced in mmsegmentation, which the authors also credit as their framework. The released 44.51 run is the authors&#x27; own, so it is first-party rather than an independent attempt; MMSegmentation&#x27;s 44.41 run is OpenMMLab&#x27;s, a different team working in the framework the paper used, so it is recorded as one outside retrain rather than as a separate codebase.</li>
+  </ul>
+    <h2 class="evh">Embed this status badge</h2>
+    <code>[![Claim Ledger CL-0074](https://studio-glhf.github.io/claim-ledger/badges/CL-0074.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0074.html)</code>
+    <p class="meta">Last checked 2027-01-02. Claim Ledger, checked against the Swin Transformer paper and its appendix, the authors&#x27; segmentation repository and its released log, and the MMSegmentation Swin page, config and log.</p>
+  </article>
+  <p class="meta"><a href="../">All claims</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="https://github.com/studio-glhf/claim-ledger">Source and data on GitHub</a></p>
+</main>
+<footer class="wrap">
+  <p class="muted">This site sets no cookies and makes no analytics or third-party requests.</p>
+</footer>
+</body>
+</html>
