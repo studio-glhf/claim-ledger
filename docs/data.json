@@ -3188,6 +3188,73 @@
    },
    "last_checked": "2027-01-02",
    "checked_by": "Claim Ledger, checked against the RT-DETR paper, the official Paddle benchmark table, the port's results page, its released log and pull request 11395"
+  },
+  {
+   "id": "CL-0073",
+   "title": "PSPNet with a ResNet-50 backbone reports 41.68 mIoU and 80.04 pixel accuracy on ADE20K validation at single scale",
+   "claim": "Zhao et al. (PSPNet, Table 3) report PSPNet with a ResNet-50 backbone at 41.68 mIoU and 80.04 pixel accuracy on ADE20K validation with single-scale input, and Table 4 repeats 41.68/80.04 for its ResNet50+DA+AL+PSP row. The multi-scale row, PSPNet(50)+MS at 42.78/80.76, the deeper backbones at 41.96, 42.62 and 43.81, and the ImageNet scene-parsing challenge test-set scores are different measurements and sit outside this claim.",
+   "method": "PSPNet (ResNet-50 backbone with dilated stage, pyramid pooling, auxiliary loss), ADE20K semantic segmentation, single-scale evaluation",
+   "benchmark": "ADE20K validation mIoU and pixel accuracy",
+   "source": {
+    "label": "Zhao et al., Pyramid Scene Parsing Network, Table 3 and Table 4",
+    "url": "https://arxiv.org/abs/1612.01105"
+   },
+   "paper": "https://arxiv.org/abs/1612.01105",
+   "status": "partially_replicated",
+   "collection": "landmark",
+   "landmark_note": "A retrain can land within half a point of a segmentation number while running a different recipe, so a near match shows the figure is reproducible in kind, not that its configuration was rerun. When a paper leaves its crop size and test transform unstated, no rerun can close that gap.",
+   "summary": "Two outside codebases retrain the model from pretrained ResNet-50 weights and land within half a point of the published single-scale figure, and neither runs the paper's configuration. MMSegmentation's PSPNet page lists R-50-D8 at 512x512 over 80,000 iterations at 41.13 mIoU, with a separate 41.94 for multi-scale plus flip and a newer 160k schedule at 42.48. The linked training log backs the 41.13: 1,590 training records running to iteration 79,950 and 10 validation entries, the first at iteration 8,000 with mIoU 0.25135 and the last at 80,000 with mIoU 0.41134, mAcc 0.51415 and aAcc 0.79919, so its pixel accuracy sits 0.12 below the paper's 80.04. GluonCV's segmentation zoo lists psp_resnet50_ade at 41.5 mIoU and 80.1 pixel accuracy, and its linked 120-epoch log peaks at 41.4 mIoU, at zero-based epochs 114 and 119, ending at 41.4 mIoU with 78.6 pixel accuracy; the zoo row and the log are two different statements and are recorded as such rather than merged. The training recipes are not the paper's: the paper trains in Caffe with base learning rate 0.01, poly power 0.9, weight decay 0.0001 and batch 16 for 150,000 iterations on the ImageNet scene-parsing experiment, with random mirror and random resize between 0.5 and 2, and it never states its ADE20K crop size or its test transform. MMSegmentation runs four GPUs by batch 4 for 80,000 iterations with weight decay 0.0005, a 512 crop and a keep-ratio test resize, and GluonCV runs 120 epochs with weight decay 0.0001 at the script's default 480 crop and 520 base size. The authors' own repository repeats 41.68/80.04 single-scale and offers pspnet50_ADE20K.caffemodel for evaluation, but no log of an outside re-evaluation of that Caffe checkpoint was found in this pass, so nothing here tests the released artifact. The reading is two independent retrains landing 0.3 to 0.6 mIoU below the paper on protocols that differ from it in ways the paper does not let a rerun match, with the pixel-accuracy half of the claim supported closely by one log and missed by the other.",
+   "evidence": [
+    {
+     "type": "paper",
+     "label": "Table 3: PSPNet(50) at 41.68 mIoU and 80.04 pixel accuracy with single-scale input, against 42.78/80.76 for PSPNet(50)+MS; Table 4 gives the same 41.68/80.04 for ResNet50+DA+AL+PSP, and section 5.2 defines the ADE20K 20K/2K/3K split and the two metrics",
+     "url": "https://arxiv.org/abs/1612.01105",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "Authors' PSPNet repository: results section repeats PSPNet50 on ADE20K val at 41.68/80.04 single-scale and 42.78/80.76 multi-scale, and offers pspnet50_ADE20K.caffemodel on Google Drive for evaluation, with no evaluation log published",
+     "url": "https://github.com/hszhao/PSPNet",
+     "role": "adjacent"
+    },
+    {
+     "type": "repo",
+     "label": "MMSegmentation PSPNet page: ADE20K R-50-D8 at 512x512 over 80,000 iterations, 41.13 mIoU single-scale and 41.94 multi-scale plus flip, with a separate 42.48/43.44 row for the 160k schedule",
+     "url": "https://github.com/open-mmlab/mmsegmentation/blob/main/configs/pspnet/README.md",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "MMSegmentation training log for that run: 1,590 training records from iteration 50 to 79,950 and 10 validation entries, the first at iteration 8,000 with mIoU 0.25135, the last at 80,000 with mIoU 0.41134, mAcc 0.51415 and aAcc 0.79919",
+     "url": "https://download.openmmlab.com/mmsegmentation/v0.5/pspnet/pspnet_r50-d8_512x512_80k_ade20k/pspnet_r50-d8_512x512_80k_ade20k_20200615_014128.log.json",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "Config for that run: pspnet_r50-d8_4xb4-80k_ade20k-512x512, four GPUs by batch 4, 512x512 crops, SGD at 0.01 with weight decay 0.0005, PolyLR power 0.9 over 80,000 iterations, ADE20K RandomResize 0.5 to 2 with random crop, flip and photometric distortion, and a keep-ratio single-scale test with mIoU as the only metric",
+     "url": "https://github.com/open-mmlab/mmsegmentation/blob/main/configs/pspnet/pspnet_r50-d8_4xb4-80k_ade20k-512x512.py",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "repo",
+     "label": "GluonCV segmentation zoo, ADE20K table: psp_resnet50_ade at 41.5 mIoU and 80.1 pixel accuracy, linked to a training log",
+     "url": "https://cv.gluon.ai/model_zoo/segmentation.html",
+     "role": "independent_attempt"
+    },
+    {
+     "type": "other",
+     "label": "GluonCV training log for psp_resnet50_ade: 120 epochs of validation, from 0.191 mIoU at zero-based epoch 0 to a peak of 0.414 at epochs 114 and 119, ending at 41.4 mIoU and 78.6 pixel accuracy; recorded arguments show 120 epochs, batch 16 on four GPUs, lr 0.01, weight decay 0.0001, auxiliary loss weight 0.5, sync batch norm and no crop or base-size override",
+     "url": "https://raw.githubusercontent.com/dmlc/web-data/master/gluoncv/logs/segmentation/psp_resnet50_ade.log",
+     "role": "independent_attempt"
+    }
+   ],
+   "checks": {
+    "task_match": "ADE20K validation mIoU and pixel accuracy for a ResNet-50 PSPNet at single scale. The paper's multi-scale row at 42.78/80.76, the ResNet-101/152/269 rows, the challenge test-set scores, MMSegmentation's 41.94 multi-scale-plus-flip and 42.48/43.44 160k rows, and the other backbones and datasets in the GluonCV table are different models or measurements and are excluded.",
+    "setup": "Paper: Caffe implementation, base learning rate 0.01, poly power 0.9, momentum 0.9, weight decay 0.0001, batch size 16, 150,000 iterations for the ImageNet scene-parsing experiment, random mirror and random resize between 0.5 and 2, auxiliary loss weight 0.4, over the 20K/2K/3K ADE20K split; it does not state its ADE20K crop size or test transform. MMSegmentation: four GPUs by batch 4, 512x512 crops, SGD 0.01 with weight decay 0.0005, PolyLR power 0.9 to 80,000 iterations, a ResNet-50-v1c backbone pretrained on ImageNet with dilations 1/1/2/4, pyramid pool scales 1/2/3/6 and an auxiliary head weighted 0.4, tested at a keep-ratio single scale with mIoU only. Its log's env block reports four Tesla V100-SXM2-32GB cards and PyTorch 1.5.0 but names MMSegmentation 1.1.0+a96915e, which does not match the 2020 timestamp on the artifact; that is recorded rather than resolved. GluonCV: 120 epochs, batch 16 on four GPUs, lr 0.01, weight decay 0.0001, auxiliary loss weight 0.5, sync batch norm, and no crop or base-size override in the recorded arguments, so the script defaults of a 480 crop and 520 base apply to both training and the 125-batch validation pass.",
+    "author_overlap": "PSPNet is by Zhao, Shi, Qi, Wang and Jia. MMSegmentation is OpenMMLab and GluonCV is the Apache MXNet project, and neither shares authors with the paper, so both runs are outside attempts. Both are retrains in different frameworks from ImageNet-pretrained ResNet-50 weights, not re-evaluations of the authors' Caffe checkpoint."
+   },
+   "last_checked": "2027-01-02",
+   "checked_by": "Claim Ledger, checked against the PSPNet paper, the authors' repository, the MMSegmentation PSPNet page with its config and log, and the GluonCV segmentation zoo and training log"
   }
  ],
  "collections": {

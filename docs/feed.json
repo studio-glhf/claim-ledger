@@ -12,6 +12,13 @@
    "date_modified": "2027-01-02T00:00:00Z"
   },
   {
+   "id": "CL-0073",
+   "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0073.html",
+   "title": "[partial] PSPNet with a ResNet-50 backbone reports 41.68 mIoU and 80.04 pixel accuracy on ADE20K validation at single scale",
+   "content_text": "Two outside codebases retrain the model from pretrained ResNet-50 weights and land within half a point of the published single-scale figure, and neither runs the paper's configuration. MMSegmentation's PSPNet page lists R-50-D8 at 512x512 over 80,000 iterations at 41.13 mIoU, with a separate 41.94 for multi-scale plus flip and a newer 160k schedule at 42.48. The linked training log backs the 41.13: 1,590 training records running to iteration 79,950 and 10 validation entries, the first at iteration 8,000 with mIoU 0.25135 and the last at 80,000 with mIoU 0.41134, mAcc 0.51415 and aAcc 0.79919, so its pixel accuracy sits 0.12 below the paper's 80.04. GluonCV's segmentation zoo lists psp_resnet50_ade at 41.5 mIoU and 80.1 pixel accuracy, and its linked 120-epoch log peaks at 41.4 mIoU, at zero-based epochs 114 and 119, ending at 41.4 mIoU with 78.6 pixel accuracy; the zoo row and the log are two different statements and are recorded as such rather than merged. The training recipes are not the paper's: the paper trains in Caffe with base learning rate 0.01, poly power 0.9, weight decay 0.0001 and batch 16 for 150,000 iterations on the ImageNet scene-parsing experiment, with random mirror and random resize between 0.5 and 2, and it never states its ADE20K crop size or its test transform. MMSegmentation runs four GPUs by batch 4 for 80,000 iterations with weight decay 0.0005, a 512 crop and a keep-ratio test resize, and GluonCV runs 120 epochs with weight decay 0.0001 at the script's default 480 crop and 520 base size. The authors' own repository repeats 41.68/80.04 single-scale and offers pspnet50_ADE20K.caffemodel for evaluation, but no log of an outside re-evaluation of that Caffe checkpoint was found in this pass, so nothing here tests the released artifact. The reading is two independent retrains landing 0.3 to 0.6 mIoU below the paper on protocols that differ from it in ways the paper does not let a rerun match, with the pixel-accuracy half of the claim supported closely by one log and missed by the other.",
+   "date_modified": "2027-01-02T00:00:00Z"
+  },
+  {
    "id": "CL-0071",
    "url": "https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html",
    "title": "[replicated] SegFormer-B0 reports 37.4 mIoU on ADE20K validation at single scale",
