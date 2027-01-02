@@ -3254,6 +3254,12 @@
      "role": "independent_attempt"
     },
     {
+     "type": "other",
+     "label": "MMSegmentation initial commit b2724da8 on 2020-07-07, attributed by GitHub to xvjiarui (Jiarui XU), which added the PSPNet configs including the R-50-D8 512x512 80k ADE20K one behind this run; it establishes the config's provenance, not who ran the training",
+     "url": "https://github.com/open-mmlab/mmsegmentation/commit/b2724da80bf2dc203b3db69497541ad52ce74ba0",
+     "role": "independent_attempt"
+    },
+    {
      "type": "repo",
      "label": "GluonCV segmentation zoo, ADE20K table: psp_resnet50_ade at 41.5 mIoU and 80.1 pixel accuracy, linked to a training log",
      "url": "https://cv.gluon.ai/model_zoo/segmentation.html",
@@ -3269,7 +3275,7 @@
    "checks": {
     "task_match": "ADE20K validation mIoU and pixel accuracy for a ResNet-50 PSPNet at single scale. The paper's multi-scale row at 42.78/80.76, the ResNet-101/152/269 rows, the challenge test-set scores, MMSegmentation's 41.94 multi-scale-plus-flip and 42.48/43.44 160k rows, and the other backbones and datasets in the GluonCV table are different models or measurements and are excluded.",
     "setup": "Paper: Caffe implementation, base learning rate 0.01, poly power 0.9, momentum 0.9, weight decay 0.0001, batch size 16, 150,000 iterations for the ImageNet scene-parsing experiment, random mirror and random resize between 0.5 and 2, auxiliary loss weight 0.4, over the 20K/2K/3K ADE20K split; it does not state its ADE20K crop size or test transform. MMSegmentation: four GPUs by batch 4, 512x512 crops, SGD 0.01 with weight decay 0.0005, PolyLR power 0.9 to 80,000 iterations, a ResNet-50-v1c backbone pretrained on ImageNet with dilations 1/1/2/4, pyramid pool scales 1/2/3/6 and an auxiliary head weighted 0.4, tested at a keep-ratio single scale with mIoU only. Its log's env block reports four Tesla V100-SXM2-32GB cards and PyTorch 1.5.0 but names MMSegmentation 1.1.0+a96915e, which does not match the 2020 timestamp on the artifact; that is recorded rather than resolved. GluonCV: 120 epochs, batch 16 on four GPUs, lr 0.01, weight decay 0.0001, auxiliary loss weight 0.5, sync batch norm, and no crop or base-size override in the recorded arguments, so the script defaults of a 480 crop and 520 base apply to both training and the 125-batch validation pass.",
-    "author_overlap": "PSPNet is by Zhao, Shi, Qi, Wang and Jia. MMSegmentation is OpenMMLab and GluonCV is the Apache MXNet project, and neither shares authors with the paper, so both runs are outside attempts. Both are retrains in different frameworks from ImageNet-pretrained ResNet-50 weights, not re-evaluations of the authors' Caffe checkpoint."
+    "author_overlap": "PSPNet is by Zhao, Shi, Qi, Wang and Jia. MMSegmentation is OpenMMLab and GluonCV is the Apache MXNet project, and neither shares authors with the paper, so both runs are outside attempts. The PSPNet config used here entered MMSegmentation in the repository's initial commit, b2724da8 on 2020-07-07, attributed by GitHub to xvjiarui (Jiarui XU), a name that does not appear among the paper's authors; that establishes the config's provenance and not who executed the training run behind the log. Both runs are retrains in different frameworks from ImageNet-pretrained ResNet-50 weights, not re-evaluations of the authors' Caffe checkpoint."
    },
    "last_checked": "2027-01-02",
    "checked_by": "Claim Ledger, checked against the PSPNet paper, the authors' repository, the MMSegmentation PSPNet page with its config and log, and the GluonCV segmentation zoo and training log"
