@@ -2784,6 +2784,12 @@
      "role": "adjacent"
     },
     {
+     "type": "issue",
+     "label": "MMDetection pull request 4778, 'Reimplement Deformable-detr', opened 2021-04-28 by GitHub user jshilong (ZhangShilong), which introduced the Deformable DETR implementation and configs; no Deformable DETR author is named among its authors",
+     "url": "https://github.com/open-mmlab/mmdetection/pull/4778",
+     "role": "independent_attempt"
+    },
+    {
      "type": "repo",
      "label": "MMDetection config and results page: Deformable DETR R-50 at 50e, 44.3 box AP, batch 32, with a note that this model may fluctuate about 0.3 mAP",
      "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/deformable_detr/README.md",
@@ -2805,7 +2811,7 @@
    "checks": {
     "task_match": "COCO val2017 box AP for the base multi-scale ResNet-50 configuration at the 50-epoch schedule: 300 object queries, four feature levels, no iterative box refinement and no two-stage module. The refinement and two-stage rows are different models and are excluded, as is the separate claim about training fewer epochs than DETR.",
     "setup": "Paper: Adam with learning rate 2e-4, weight decay 1e-4, linear projections at 0.1x, 50 epochs with the rate dropped at epoch 40, batch of 32 across 16 GPUs. MMDetection: AdamW at the same rate and decay with gradient clipping at 0.1 and the backbone and offset projections at 0.1x, 50 epochs with a milestone at 40, batch 32 as 16 GPUs by 2 images, eight V100-32GB cards for the 2021 run. Both MMDetection logs carry 50 per-epoch validation rows beginning at epoch 1, so both are training runs rather than evaluations of released weights.",
-    "author_overlap": "The paper's authors are Zhu, Su, Lu, Li, Wang and Dai; MMDetection is OpenMMLab, with no author overlap. The reproduction is therefore an independent retrain, and the README figure it partly matches is the same authors' own second number rather than outside evidence."
+    "author_overlap": "The paper's authors are Zhu, Su, Lu, Li, Wang and Dai; MMDetection is OpenMMLab, with no author overlap. The implementation used here was introduced in pull request 4778, 'Reimplement Deformable-detr', opened 2021-04-28 by GitHub user jshilong (ZhangShilong), a name that does not appear among the paper's authors, so it counts as outside the authors. The reproduction is therefore an independent retrain, and the README figure it partly matches is the same authors' own second number rather than outside evidence."
    },
    "last_checked": "2026-12-28",
    "checked_by": "Claim Ledger, checked against the paper's Table 1 in the PDF, the authors' repository results table, the MMDetection config and README, and both MMDetection training logs"
@@ -2925,6 +2931,12 @@
      "role": "adjacent"
     },
     {
+     "type": "issue",
+     "label": "MMDetection pull request 586, 'Reimplement FCOS', opened 2019-05-17 by GitHub user yhcao6 (Cao Yuhang), which introduced the FCOS implementation and configs; no FCOS author is named among its authors",
+     "url": "https://github.com/open-mmlab/mmdetection/pull/586",
+     "role": "independent_attempt"
+    },
+    {
      "type": "repo",
      "label": "MMDetection FCOS results page: R-50 caffe with GN head and tricks at 1x, 38.7 box AP, config fcos_r50-caffe_fpn_gn-head-center-normbbox-centeronreg-giou_1x_coco",
      "url": "https://github.com/open-mmlab/mmdetection/blob/main/configs/fcos/README.md",
@@ -2958,7 +2970,7 @@
    "checks": {
     "task_match": "COCO box AP for the improved ResNet-50-FPN 1x recipe. The plain FCOS row at 36.6, the DCN variant at 42.3, the multi-scale 2x rows, the R-101 and X-101 rows and the authors' other zoo entries are different configurations and are excluded.",
     "setup": "Authors: ImageNet MSRA ResNet-50, frozen batch norm, 16 images per batch, normalized regression targets, centerness on regression, center sampling radius 1.5, GIoU loss, 90,000 iterations with steps at 60,000 and 80,000, trained on the 2014 train and valminusminival sets and tested on minival. MMDetection: caffe-style detectron2 ResNet-50 initialisation, the same trick flags, a 1x schedule over 12 epochs on the COCO 2017 dataset config, with 12 validation rows in its log from epoch 1. The evaluation manifests are equivalent for box AP at the level checked here: both hold 5,000 images and 36,781 annotations, the image ID sets are identical, the annotation multisets match on image, category, box and crowd flag, the small, medium and large counts match at 15,315, 12,569 and 8,897, and 416 area values differ by about 5e-5. What still differs is the training configuration, the 90,000-iteration schedule against 12 epochs, and the codebase; the training manifests were not compared, so nothing here says whether the two training sets hold the same images, and the comparison covers box records only, not segmentation masks or every raw annotation field.",
-    "author_overlap": "The FCOS authors are Tian, Shen, Chen and He; MMDetection is OpenMMLab, with no shared authors. The reproduction is therefore an independent retrain, and it is a single logged run rather than several teams."
+    "author_overlap": "The FCOS authors are Tian, Shen, Chen and He; MMDetection is OpenMMLab, with no shared authors. The implementation used here was introduced in pull request 586, 'Reimplement FCOS', opened 2019-05-17 by GitHub user yhcao6 (Cao Yuhang), a name that does not appear among the paper's authors, so it counts as outside the authors. The reproduction is therefore an independent retrain, and it is a single logged run rather than several teams."
    },
    "last_checked": "2026-12-30",
    "checked_by": "Claim Ledger, checked against the FCOS repository table and config, the MMDetection FCOS config and results page, the training log, and a manifest comparison of instances_minival2014.json against instances_val2017.json"
@@ -3041,6 +3053,12 @@
      "role": "independent_attempt"
     },
     {
+     "type": "issue",
+     "label": "MMDetection pull request 5808, 'Add YOLOX config', opened 2021-08-11 by GitHub user hhaAndroid (Haian Huang), an OpenMMLab maintainer, which introduced the YOLOX configs; no Megvii YOLOX author is named among its authors",
+     "url": "https://github.com/open-mmlab/mmdetection/pull/5808",
+     "role": "independent_attempt"
+    },
+    {
      "type": "other",
      "label": "MMDetection YOLOX-s training log: 44 validation rows from an epoch-1 loss, best bbox_mAP 0.403 at epoch 295, final 0.403 at epoch 300 with AP50 0.591 and AP75 0.434",
      "url": "https://download.openmmlab.com/mmdetection/v2.0/yolox/yolox_s_8x8_300e_coco/yolox_s_8x8_300e_coco_20211121_095711.log.json",
@@ -3074,7 +3092,7 @@
    "checks": {
     "task_match": "COCO val2017 box AP for YOLOX-S at a 640 input. The paper's 39.6 comparison-table row, the other model sizes and the separate YOLOX-Tiny and Nano rows are excluded, as is the 38.0 issue, which is context without a pinned log.",
     "setup": "Zoo: 640 input, 300-epoch COCO training, NMS IoU 0.65, released yolox_s.pth. MMDetection reimplementation: its linked log runs 44 validation rounds over 300 epochs and peaks at 40.3. MMDetection's official-code retrain at commit 38c633 reports 40.3. The parity project evaluates converted weights on all 5,000 images at fp32 with per-image inference and NMS IoU 0.65, but does not say which file or conversion it evaluated, so the artifact behind its 40.45 is not pinned.",
-    "author_overlap": "YOLOX is a Megvii project by Ge, Liu, Wang, Li and Sun; MMDetection is OpenMMLab and the parity page is a separate project, neither sharing authors with the YOLOX paper. The issue reporter is an outside user. The Megvii zoo figure is therefore first-party and every other number here is outside it."
+    "author_overlap": "YOLOX is a Megvii project by Ge, Liu, Wang, Li and Sun; MMDetection is OpenMMLab and the parity page is a separate project, neither sharing authors with the YOLOX paper. The MMDetection configs were introduced in pull request 5808, 'Add YOLOX config', opened 2021-08-11 by GitHub user hhaAndroid (Haian Huang), an OpenMMLab maintainer whose name does not appear among the YOLOX authors. The issue reporter is an outside user. The Megvii zoo figure is therefore first-party and every other number here is outside it."
    },
    "last_checked": "2026-12-31",
    "checked_by": "Claim Ledger, checked against the YOLOX zoo table and paper, the MMDetection YOLOX page and log, the Vision Analysis parity page and issue #8200"
@@ -3129,7 +3147,7 @@
    "checks": {
     "task_match": "ADE20K validation mIoU for SegFormer-B0 at single scale. The 38.34 multi-scale plus flip row, the 38.1 aligned-resize row, the B1 to B5 sizes and the Cityscapes rows are different measurements or models and are excluded, as is the 36.8 issue, which pins no setup.",
     "setup": "Paper: 512x512 training on ADE20K for 160,000 iterations, evaluated at single scale, 3.8M parameters and 8.4G FLOPs. MMSegmentation: 8 GPUs by 2 images, 160,000 iterations, 512x512 input, Normal resize, MiT-B0 pretrained backbone, with 3,190 training records and 10 validation entries in the log. The port's transforms are not asserted identical to the authors' own pipeline, only that the input size and the single-scale evaluation match.",
-    "author_overlap": "SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port was contributed by clownrat6, so no author overlap exists and the retrain is independent of the paper's authors. The 36.8 issue is an outside user, not a second measurement."
+    "author_overlap": "SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port arrived in pull request 599, opened 2021-08-13 by GitHub user clownrat6 (sennnnn), a name that does not appear among the paper's authors, so no author overlap exists and the retrain is independent of the paper's authors. The 36.8 issue is an outside user, not a second measurement."
    },
    "last_checked": "2027-01-01",
    "checked_by": "Claim Ledger, checked against the SegFormer paper, the MMSegmentation SegFormer page, pull request 599, the training log and issue 54"

@@ -39,7 +39,7 @@
   <ul class="ev">
     <li><b>Task match:</b> ADE20K validation mIoU for SegFormer-B0 at single scale. The 38.34 multi-scale plus flip row, the 38.1 aligned-resize row, the B1 to B5 sizes and the Cityscapes rows are different measurements or models and are excluded, as is the 36.8 issue, which pins no setup.</li>
     <li><b>Setup:</b> Paper: 512x512 training on ADE20K for 160,000 iterations, evaluated at single scale, 3.8M parameters and 8.4G FLOPs. MMSegmentation: 8 GPUs by 2 images, 160,000 iterations, 512x512 input, Normal resize, MiT-B0 pretrained backbone, with 3,190 training records and 10 validation entries in the log. The port&#x27;s transforms are not asserted identical to the authors&#x27; own pipeline, only that the input size and the single-scale evaluation match.</li>
-    <li><b>Author overlap:</b> SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port was contributed by clownrat6, so no author overlap exists and the retrain is independent of the paper&#x27;s authors. The 36.8 issue is an outside user, not a second measurement.</li>
+    <li><b>Author overlap:</b> SegFormer is by Xie, Wang, Yu, Anandkumar, Alvarez and Luo. MMSegmentation is OpenMMLab and the port arrived in pull request 599, opened 2021-08-13 by GitHub user clownrat6 (sennnnn), a name that does not appear among the paper&#x27;s authors, so no author overlap exists and the retrain is independent of the paper&#x27;s authors. The 36.8 issue is an outside user, not a second measurement.</li>
   </ul>
     <h2 class="evh">Embed this status badge</h2>
     <code>[![Claim Ledger CL-0071](https://studio-glhf.github.io/claim-ledger/badges/CL-0071.svg)](https://studio-glhf.github.io/claim-ledger/claims/CL-0071.html)</code>
