@@ -3267,10 +3267,10 @@
     "url": "https://arxiv.org/abs/2103.14030"
    },
    "paper": "https://arxiv.org/abs/2103.14030",
-   "status": "not_reproduced",
+   "status": "untested",
    "collection": "landmark",
-   "landmark_note": "A segmentation table with no protocol column invites the wrong comparison: this 46.1 is a six-resolution multi-scale number stated only in the appendix, while every released retrain reports 44.4 to 44.5 single scale. Compare like protocol to like, and when even the authors' own released run sits below the published figure, record the gap rather than splitting it.",
-   "summary": "No released run reaches 46.1, and the authors' own released implementation lands 0.29 below it on the comparable protocol. The paper's appendix names mmsegmentation as its segmentation framework and states the recipe plainly: AdamW at 6e-5, weight decay 0.01, linear learning-rate decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160,000 iterations, mmsegmentation's default random flip, rescale between 0.5 and 2 and photometric distortion, stochastic depth 0.2, and Swin-T at a 512 input from ImageNet-1K weights. The authors' own semantic-segmentation repository lists Swin-T at 44.51 single scale and 45.81 multi-scale plus flip, and its released log backs the single-scale figure: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4451, aAcc 0.8109 and mAcc 0.5561. MMSegmentation's own retrain is a near copy: 44.41 single scale and 45.79 multi-scale plus flip, and its log carries the same shape, 3,190 training records from 50 to 159,950 and 10 validation entries ending at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596. The two single-scale runs therefore agree within 0.10 of each other while both sit 1.59 to 1.69 below the paper, and their multi-scale-plus-flip rows sit 0.29 to 0.31 below it. Two stated differences could account for part of that: the paper gives stochastic depth 0.2 for all Swin models while both released configs set drop path rate 0.3, and the paper's multi-scale pass is not stated to include a horizontal flip, which the 45.79 and 45.81 rows do include. Nothing here shows the claim false, and no erratum or author comment on the 46.1 was found; the gap is recorded as unexplained. The scope is a retrain of the segmentation model from ImageNet-1K Swin-T weights, not of the backbone pretraining.",
+   "landmark_note": "A segmentation table with no protocol column invites the wrong comparison: this 46.1 is a six-resolution multi-scale number stated only in the appendix, while both released configs report 44.4 to 44.5 single scale. Compare like protocol to like, and check who produced a port before counting it as an outside test: the MMSegmentation Swin configs arrived in a pull request by the paper's first author.",
+   "summary": "The claim stays untested: both released runs that come close to it trace to the paper's own side. The appendix names mmsegmentation as the segmentation framework and states the recipe, AdamW at 6e-5, weight decay 0.01, linear learning-rate decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160,000 iterations, mmsegmentation's default random flip, rescale between 0.5 and 2 and photometric distortion, stochastic depth 0.2, and Swin-T at a 512 input from ImageNet-1K weights. The authors' own semantic-segmentation repository lists Swin-T at 44.51 single scale and 45.81 multi-scale plus flip, and its released log backs the single-scale figure: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4451, aAcc 0.8109 and mAcc 0.5561. The MMSegmentation counterpart is not an outside check: pull request 511, which added the Swin backbone and these ADE20K configs, was opened and merged by GitHub user zeliu98, whose profile names Ze Liu, the paper's first author, and the config and log in question are the ones that pull request introduced. Its numbers are 44.41 single scale and 45.79 multi-scale plus flip, and its log carries the same shape, 3,190 training records from 50 to 159,950 and 10 validation entries ending at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596. So the two released runs agree within 0.10 single scale while sitting 1.59 to 1.69 below the paper, and 0.29 to 0.31 below it on the multi-scale protocol, and neither is independent of the authors. Two stated differences could account for part of the gap: the paper gives stochastic depth 0.2 for all Swin models while both released configs set drop path rate 0.3, and the paper's multi-scale pass is not stated to include a horizontal flip, which the 45.79 and 45.81 rows do include. A search for an outside logged run found only a user issue reporting 31.58 with the config and no diagnosis, which is not a comparable attempt. Nothing here shows the claim false, and no erratum or author comment on the 46.1 was found, so the entry records the gap and stays untested.",
    "evidence": [
     {
      "type": "paper",
@@ -3291,31 +3291,37 @@
      "role": "adjacent"
     },
     {
+     "type": "issue",
+     "label": "MMSegmentation pull request 511, '[WIP] Add Swin Transformer', opened and merged 2021-07-01 by GitHub user zeliu98, whose profile names Ze Liu, the paper's first author; it adds the Swin backbone, configs/_base_/models/upernet_swin.py and the ADE20K UPerNet configs including the Swin-T one",
+     "url": "https://github.com/open-mmlab/mmsegmentation/pull/511",
+     "role": "adjacent"
+    },
+    {
      "type": "repo",
-     "label": "MMSegmentation Swin page and metafile: UPerNet Swin-T at 512x512, batch 16 over 160,000 iterations, 44.41 mIoU single scale and 45.79 multi-scale plus flip",
+     "label": "MMSegmentation Swin page and metafile: UPerNet Swin-T at 512x512, batch 16 over 160,000 iterations, 44.41 mIoU single scale and 45.79 multi-scale plus flip, produced by the config and log that pull request 511 introduced",
      "url": "https://github.com/open-mmlab/mmsegmentation/blob/main/configs/swin/README.md",
-     "role": "independent_attempt"
+     "role": "adjacent"
     },
     {
      "type": "other",
      "label": "MMSegmentation training log for that run: 3,190 training records from iteration 50 to 159,950 and 10 validation entries, the last at iteration 160,000 with mIoU 0.4441, aAcc 0.8109 and mAcc 0.5596, on eight V100-32GB cards with PyTorch 1.8.0",
      "url": "https://download.openmmlab.com/mmsegmentation/v0.5/swin/upernet_swin_tiny_patch4_window7_512x512_160k_ade20k_pretrain_224x224_1K/upernet_swin_tiny_patch4_window7_512x512_160k_ade20k_pretrain_224x224_1K_20210531_112542.log.json",
-     "role": "independent_attempt"
+     "role": "adjacent"
     },
     {
-     "type": "other",
-     "label": "MMSegmentation config for that run: AdamW at 6e-5 with weight decay 0.01 and no decay on position embeddings and norms, LinearLR warmup for 1,500 iterations then PolyLR power 1.0 to 160,000, drop path rate 0.3, Swin-T at a 512 crop from ImageNet-1K weights",
-     "url": "https://github.com/open-mmlab/mmsegmentation/blob/main/configs/swin/swin-tiny-patch4-window7-in1k-pre_upernet_8xb2-160k_ade20k-512x512.py",
-     "role": "independent_attempt"
+     "type": "issue",
+     "label": "MMSegmentation issue 3867: a user reports 31.58 mIoU from the Swin-T config without a diagnosis, against the 44.5 they expected; not a comparable attempt and recorded as context only",
+     "url": "https://github.com/open-mmlab/mmsegmentation/issues/3867",
+     "role": "adjacent"
     }
    ],
    "checks": {
-    "task_match": "ADE20K validation mIoU for UPerNet with a Swin-T backbone. The Swin-S, Swin-B and Swin-L rows, the ImageNet-22K variants at a 640 input, the 53.5 abstract headline, and the classification and detection tables are different models or measurements and are excluded, as are the single-scale rows of the released configs, which the paper does not publish a counterpart to.",
-    "setup": "Paper: mmsegmentation as the base framework, AdamW 6e-5, weight decay 0.01, linear decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160K iterations, mmsegmentation default augmentation of random flip, rescale 0.5 to 2 and photometric distortion, stochastic depth 0.2, Swin-T at 512 from ImageNet-1K, and a six-resolution multi-scale test at inference. Authors' repository: the same optimizer, schedule and augmentation at 512, but drop path rate 0.3, and its reported rows are 44.51 single scale and 45.81 multi-scale plus flip. MMSegmentation: the same optimizer, warmup, schedule and augmentation, drop path rate 0.3, a converted ImageNet-1K Swin-T checkpoint, and 44.41 single scale and 45.79 multi-scale plus flip. The paper states no single-scale figure, so the closest comparable pair is 46.1 against 45.79 to 45.81, with the flip in the released rows unstated in the paper.",
-    "author_overlap": "Swin Transformer is by Liu, Lin, Cao, Hu, Wei, Zhang, Lin and Guo, and the paper's segmentation numbers were produced in mmsegmentation, which the authors also credit as their framework. The released 44.51 run is the authors' own, so it is first-party rather than an independent attempt; MMSegmentation's 44.41 run is OpenMMLab's, a different team working in the framework the paper used, so it is recorded as one outside retrain rather than as a separate codebase."
+    "task_match": "ADE20K validation mIoU for UPerNet with a Swin-T backbone. The Swin-S, Swin-B and Swin-L rows, the ImageNet-22K variants at a 640 input, the 53.5 abstract headline, and the classification and detection tables are different models or measurements and are excluded, as are the single-scale rows of the released configs, which the paper publishes no counterpart to.",
+    "setup": "Paper: mmsegmentation as the base framework, AdamW 6e-5, weight decay 0.01, linear decay after a 1,500-iteration warmup, 8 GPUs by 2 images for 160K iterations, mmsegmentation default augmentation of random flip, rescale 0.5 to 2 and photometric distortion, stochastic depth 0.2, Swin-T at 512 from ImageNet-1K, and a six-resolution multi-scale test at inference. Authors' repository: the same optimizer, schedule and augmentation at 512, but drop path rate 0.3, reported as 44.51 single scale and 45.81 multi-scale plus flip. MMSegmentation: the same optimizer, warmup, schedule and augmentation, drop path rate 0.3, a converted ImageNet-1K Swin-T checkpoint, reported as 44.41 single scale and 45.79 multi-scale plus flip, and contributed by the paper's first author. The paper states no single-scale figure, so the closest comparable pair is 46.1 against 45.79 to 45.81, with the flip in the released rows unstated in the paper.",
+    "author_overlap": "Swin Transformer is by Liu, Lin, Cao, Hu, Wei, Zhang, Lin and Guo, and the paper's segmentation numbers were produced in mmsegmentation, which it credits as its framework. Both released runs are author-side. The 44.51 comes from the authors' own semantic-segmentation repository, and the 44.41 comes from pull request 511, opened and merged by GitHub user zeliu98, whose profile names Ze Liu, the paper's first author, and which introduced the Swin backbone and these ADE20K configs into mmsegmentation. No outside logged run was found, so there is no independent attempt and the claim stays untested."
    },
    "last_checked": "2027-01-02",
-   "checked_by": "Claim Ledger, checked against the Swin Transformer paper and its appendix, the authors' segmentation repository and its released log, and the MMSegmentation Swin page, config and log"
+   "checked_by": "Claim Ledger, checked against the Swin Transformer paper and its appendix, the authors' segmentation repository and released log, and the MMSegmentation Swin pull request 511, page, config and log"
   }
  ],
  "collections": {
